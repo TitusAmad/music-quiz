@@ -1,10 +1,36 @@
 import { createClient } from "@supabase/supabase-js";
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-const supabasePublishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+type SupabaseEnvironment = "local" | "cloud";
 
-if (!supabaseUrl || !supabasePublishableKey) {
-  throw new Error("Missing Supabase environment variables.");
+const environment = import.meta.env.VITE_SUPABASE_ENV as SupabaseEnvironment;
+
+const configurations = {
+  local: {
+    url: import.meta.env.VITE_SUPABASE_LOCAL_URL,
+    key: import.meta.env.VITE_SUPABASE_LOCAL_KEY,
+  },
+  cloud: {
+    url: import.meta.env.VITE_SUPABASE_CLOUD_URL,
+    key: import.meta.env.VITE_SUPABASE_CLOUD_KEY,
+  },
+};
+
+if (!environment || !(environment in configurations)) {
+  throw new Error("Invalid VITE_SUPABASE_ENV. Use 'local' or 'cloud'.");
 }
 
-export const supabase = createClient(supabaseUrl, supabasePublishableKey);
+const config = configurations[environment];
+
+if (!config.url || !config.key) {
+  throw new Error(
+    `Missing Supabase configuration for environment: ${environment}`,
+  );
+}
+
+export const supabase = createClient(config.url, config.key);
+
+console.log("Supabase configuration:", {
+  environment,
+  url: config.url,
+  mode: import.meta.env.MODE,
+});
