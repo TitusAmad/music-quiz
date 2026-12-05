@@ -1,45 +1,56 @@
-import { useAuth } from "../app/useAuth";
-import { signOut } from "../features/auth/authService";
 import { useNavigate } from "react-router-dom";
+import DashboardHeader from "../features/dashboard/components/DashboardHeader";
+import WelcomeSection from "../features/dashboard/components/WelcomeSection";
+import GameModeCard from "../features/dashboard/components/GameModeCard";
 
 export default function DashboardPage() {
-  const { user } = useAuth();
   const navigate = useNavigate();
-
-  async function handleSignOut() {
-    try {
-      await signOut();
-      navigate("/login", { replace: true });
-    } catch (error) {
-      console.error("Sign out error:", error);
-    }
-  }
-
   return (
-    <main className="min-h-screen bg-[#0D0D14] text-white flex items-center justify-center px-4">
-      <div className="max-w-lg w-full bg-[#171721] border border-white/10 rounded-2xl p-8 text-center shadow-2xl">
-        <div className="text-5xl mb-5">🎵</div>
+    <main className="min-h-screen bg-[#0D0D14] text-white">
+      <DashboardHeader />
 
-        <h1 className="text-3xl font-bold">
-          Welcome to <span className="text-purple-400">Music Quiz</span>
-        </h1>
+      <div className="max-w-7xl mx-auto px-6 py-10">
+        <WelcomeSection />
 
-        <p className="text-gray-400 mt-4">Tu es connecté avec :</p>
+        {/* Game modes */}
+        <section className="mb-12">
+          <h2 className="text-xl font-bold mb-6">Choisis ton mode de jeu</h2>
 
-        <p className="text-purple-400 font-medium mt-2 break-all">
-          {user?.email}
-        </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <GameModeCard
+              title="Mode Solo"
+              description="Teste tes connaissances musicales, améliore ton score et bats tes records personnels."
+              icon="🎧"
+              available={true}
+              onClick={() => navigate("/solo/setup")}
+            />
 
-        <p className="text-gray-500 text-sm mt-6">
-          Ton espace joueur sera bientôt disponible !
-        </p>
+            <GameModeCard
+              title="Mode Multijoueur"
+              description="Défie tes amis et découvre qui possède la meilleure culture musicale."
+              icon="👥"
+              available={false}
+            />
+          </div>
+        </section>
 
-        <button
-          onClick={handleSignOut}
-          className="mt-8 w-full bg-purple-600 hover:bg-purple-500 text-white font-semibold rounded-lg py-3 transition"
-        >
-          Se déconnecter
-        </button>
+        {/* Statistics placeholder */}
+        <section className="mb-12">
+          <h2 className="text-xl font-bold mb-6">Mes statistiques</h2>
+
+          <p className="text-gray-500 text-sm">
+            Tes statistiques apparaîtront ici prochainement.
+          </p>
+        </section>
+
+        {/* History placeholder */}
+        <section>
+          <h2 className="text-xl font-bold mb-6">Historique des parties</h2>
+
+          <p className="text-gray-500 text-sm">
+            Tu n'as pas encore de partie enregistrée.
+          </p>
+        </section>
       </div>
     </main>
   );

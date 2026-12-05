@@ -1,0 +1,30 @@
+import type { GameConfig } from "../../game-setup/types/gameConfig";
+import type { QuizQuestion } from "./question";
+
+export type GameStatus = "ready" | "in_progress" | "finished";
+
+export type AnswerResult = "correct" | "incorrect" | "unanswered";
+
+export interface PlayerAnswer {
+  questionId: string;
+  selectedAnswer: string | null;
+  isCorrect: boolean;
+  pointsEarned: number;
+  answeredAt: string;
+}
+
+export interface GameState {
+  id: string;
+  config: GameConfig;
+  status: GameStatus;
+
+  questions: QuizQuestion[];
+  currentQuestionIndex: number;
+
+  answers: PlayerAnswer[];
+
+  score: number;
+
+  startedAt: string | null;
+  finishedAt: string | null;
+}

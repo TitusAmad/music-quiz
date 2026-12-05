@@ -1,0 +1,487 @@
+[
+  {
+    "id": "track-001",
+    "title": "Je ne veux pas partir",
+    "artists": [
+      {
+        "artistId": "artist-001",
+        "name": "Jul",
+        "role": "main"
+      }
+    ],
+    "album": "La tete dans les nuages",
+    "releaseYear": 2017,
+    "genre": "Rap français",
+    "audioUrl": "/audio/track-001.mp3"
+  },
+  {
+    "id": "track-002",
+    "title": "Cómo Te Llamas",
+    "artists": [
+      {
+        "artistId": "artist-001",
+        "name": "Jul",
+        "role": "main"
+      }
+    ],
+    "album": "L'ovni",
+    "releaseYear": 2016,
+    "genre": "Rap français",
+    "audioUrl": "/audio/track-002.mp3"
+  },
+  {
+    "id": "track-003",
+    "title": "Pitbull",
+    "artists": [
+      {
+        "artistId": "artist-002",
+        "name": "Booba",
+        "role": "main"
+      }
+    ],
+    "album": "Ouest Side",
+    "releaseYear": 2006,
+    "genre": "Rap français",
+    "audioUrl": "/audio/track-003.mp3"
+  },
+  {
+    "id": "track-004",
+    "title": "Une époque formidable",
+    "artists": [
+      {
+        "artistId": "artist-003",
+        "name": "Sinik",
+        "role": "main"
+      }
+    ],
+    "album": "La main sur le cœur",
+    "releaseYear": 2005,
+    "genre": "Rap français",
+    "audioUrl": "/audio/track-004.mp3"
+  },
+  {
+    "id": "track-005",
+    "title": "Au bout des rêves",
+    "artists": [
+      {
+        "artistId": "artist-002",
+        "name": "Booba",
+        "role": "main"
+      }
+    ],
+    "album": "Ouest Side",
+    "releaseYear": 2006,
+    "genre": "Rap français",
+    "audioUrl": "/audio/track-005.mp3"
+  },
+  {
+    "id": "track-006",
+    "title": "Filon",
+    "artists": [
+      {
+        "artistId": "artist-004",
+        "name": "Ninho",
+        "role": "main"
+      }
+    ],
+    "album": "M.I.L.S 3",
+    "releaseYear": 2020,
+    "genre": "Rap français",
+    "audioUrl": "/audio/track-006.mp3"
+  },
+  {
+    "id": "track-007",
+    "title": "Passat",
+    "artists": [
+      {
+        "artistId": "artist-005",
+        "name": "SDM",
+        "role": "main"
+      },
+      {
+        "artistId": "artist-006",
+        "name": "Maes",
+        "role": "featured"
+      }
+    ],
+    "album": "Ocho",
+    "releaseYear": 2021,
+    "genre": "Rap français",
+    "audioUrl": "/audio/track-007.mp3"
+  },
+  {
+    "id": "track-008",
+    "title": "Mr.Ocho",
+    "artists": [
+      {
+        "artistId": "artist-005",
+        "name": "SDM",
+        "role": "main"
+      }
+    ],
+    "album": "Liens du 100",
+    "releaseYear": 2022,
+    "genre": "Rap français",
+    "audioUrl": "/audio/track-008.mp3"
+  },
+  {
+    "id": "track-009",
+    "title": "Elle m'a eu",
+    "artists": [
+      {
+        "artistId": "artist-004",
+        "name": "Ninho",
+        "role": "main"
+      }
+    ],
+    "album": "Comme prévu",
+    "releaseYear": 2017,
+    "genre": "Rap français",
+    "audioUrl": "/audio/track-009.mp3"
+  },
+  {
+    "id": "track-010",
+    "title": "Luz de Luna",
+    "artists": [
+      {
+        "artistId": "artist-007",
+        "name": "PNL",
+        "role": "main"
+      }
+    ],
+    "album": "Dans la légende",
+    "releaseYear": 2016,
+    "genre": "Rap français",
+    "audioUrl": "/audio/track-010.mp3"
+  },
+  {
+    "id": "track-011",
+    "title": "Déstabilisé",
+    "artists": [
+      {
+        "artistId": "artist-008",
+        "name": "Djadja & Dinaz",
+        "role": "main"
+      }
+    ],
+    "album": "Dans l'arène",
+    "releaseYear": 2017,
+    "genre": "Rap français",
+    "audioUrl": "/audio/track-011.mp3"
+  },
+  {
+    "id": "track-012",
+    "title": "Cracklanders",
+    "artists": [
+      {
+        "artistId": "artist-009",
+        "name": "Guy2Bezbar",
+        "role": "main"
+      }
+    ],
+    "album": "Coco Jojo",
+    "releaseYear": 2021,
+    "genre": "Rap français",
+    "audioUrl": "/audio/track-012.mp3"
+  },
+  {
+    "id": "track-013",
+    "title": "Bebeto",
+    "artists": [
+      {
+        "artistId": "artist-009",
+        "name": "Guy2Bezbar",
+        "role": "main"
+      }
+    ],
+    "album": "Bebeto",
+    "releaseYear": 2020,
+    "genre": "Rap français",
+    "audioUrl": "/audio/track-013.mp3"
+  },
+  {
+    "id": "track-014",
+    "title": "Fusil",
+    "artists": [
+      {
+        "artistId": "artist-010",
+        "name": "SCH",
+        "role": "main"
+      }
+    ],
+    "album": "A7",
+    "releaseYear": 2015,
+    "genre": "Rap français",
+    "audioUrl": "/audio/track-014.mp3"
+  },
+  {
+    "id": "track-015",
+    "title": "J'commence tout doux",
+    "artists": [
+      {
+        "artistId": "artist-011",
+        "name": "Mister You",
+        "role": "main"
+      }
+    ],
+    "album": "Présumé coupable",
+    "releaseYear": 2010,
+    "genre": "Rap français",
+    "audioUrl": "/audio/track-015.mp3"
+  },
+  {
+    "id": "track-016",
+    "title": "La rue puis la prison",
+    "artists": [
+      {
+        "artistId": "artist-011",
+        "name": "Mister You",
+        "role": "main"
+      }
+    ],
+    "album": "Cocktail De Rue",
+    "releaseYear": 2007,
+    "genre": "Rap français",
+    "audioUrl": "/audio/track-016.mp3"
+  },
+  {
+    "id": "track-017",
+    "title": "L'unité",
+    "artists": [
+      {
+        "artistId": "artist-012",
+        "name": "La Fouine",
+        "role": "main"
+      }
+    ],
+    "album": "Bourré au son",
+    "releaseYear": 2005,
+    "genre": "Rap français",
+    "audioUrl": "/audio/track-017.mp3"
+  },
+  {
+    "id": "track-018",
+    "title": "Gravé dans la roche",
+    "artists": [
+      {
+        "artistId": "artist-013",
+        "name": "Sniper",
+        "role": "main"
+      }
+    ],
+    "album": "Gravé dans la roche",
+    "releaseYear": 2003,
+    "genre": "Rap français",
+    "audioUrl": "/audio/track-018.mp3"
+  },
+  {
+    "id": "track-019",
+    "title": "Réveillons-nous",
+    "artists": [
+      {
+        "artistId": "artist-014",
+        "name": "Aketo",
+        "role": "main"
+      },
+      {
+        "artistId": "artist-015",
+        "name": "Salif",
+        "role": "featured"
+      },
+      {
+        "artistId": "artist-016",
+        "name": "Soprano",
+        "role": "featured"
+      }
+    ],
+    "album": "Cracheur 2 Venin",
+    "releaseYear": 2007,
+    "genre": "Rap français",
+    "audioUrl": "/audio/track-019.mp3"
+  },
+  {
+    "id": "track-020",
+    "title": "Prendre le large",
+    "artists": [
+      {
+        "artistId": "artist-015",
+        "name": "Salif",
+        "role": "main"
+      }
+    ],
+    "album": "Prendre le large",
+    "releaseYear": 2008,
+    "genre": "Rap français",
+    "audioUrl": "/audio/track-020.mp3"
+  },
+  {
+    "id": "track-021",
+    "title": "Testament",
+    "artists": [
+      {
+        "artistId": "artist-017",
+        "name": "Rohff",
+        "role": "main"
+      }
+    ],
+    "album": "Le Code de l'horreur",
+    "releaseYear": 2008,
+    "genre": "Rap français",
+    "audioUrl": "/audio/track-021.mp3"
+  },
+  {
+    "id": "track-022",
+    "title": "Banlieusards",
+    "artists": [
+      {
+        "artistId": "artist-018",
+        "name": "Kery James",
+        "role": "main"
+      }
+    ],
+    "album": "À l'ombre du show business",
+    "releaseYear": 2008,
+    "genre": "Rap français",
+    "audioUrl": "/audio/track-022.mp3"
+  },
+  {
+    "id": "track-023",
+    "title": "Le son des bandits",
+    "artists": [
+      {
+        "artistId": "artist-019",
+        "name": "Psy 4 de la rime",
+        "role": "main"
+      },
+      {
+        "artistId": "artist-020",
+        "name": "Saleem",
+        "role": "featured"
+      }
+    ],
+    "album": "Block Party",
+    "releaseYear": 2002,
+    "genre": "Rap français",
+    "audioUrl": "/audio/track-023.mp3"
+  },
+  {
+    "id": "track-024",
+    "title": "Fille à Papa",
+    "artists": [
+      {
+        "artistId": "artist-021",
+        "name": "Vacra",
+        "role": "main"
+      },
+      {
+        "artistId": "artist-022",
+        "name": "La Rvfleuze",
+        "role": "featured"
+      }
+    ],
+    "album": "Fille à Papa",
+    "releaseYear": 2026,
+    "genre": "Rap français",
+    "audioUrl": "/audio/track-024.mp3"
+  },
+  {
+    "id": "track-025",
+    "title": "Argent sale",
+    "artists": [
+      {
+        "artistId": "artist-022",
+        "name": "La Rvfleuze",
+        "role": "main"
+      }
+    ],
+    "album": "Numéro d'écrou",
+    "releaseYear": 2026,
+    "genre": "Rap français",
+    "audioUrl": "/audio/track-025.mp3"
+  },
+  {
+    "id": "track-026",
+    "title": "Coffre plein",
+    "artists": [
+      {
+        "artistId": "artist-023",
+        "name": "Koba LaD",
+        "role": "main"
+      },
+      {
+        "artistId": "artist-024",
+        "name": "Zed",
+        "role": "featured"
+      },
+      {
+        "artistId": "artist-006",
+        "name": "Maes",
+        "role": "featured"
+      }
+    ],
+    "album": "Détail",
+    "releaseYear": 2020,
+    "genre": "Rap français",
+    "audioUrl": "/audio/track-026.mp3"
+  },
+  {
+    "id": "track-027",
+    "title": "Feu de bois",
+    "artists": [
+      {
+        "artistId": "artist-025",
+        "name": "Damso",
+        "role": "main"
+      }
+    ],
+    "album": "Lithopédion",
+    "releaseYear": 2018,
+    "genre": "Rap français",
+    "audioUrl": "/audio/track-027.mp3"
+  },
+  {
+    "id": "track-028",
+    "title": "Brouillon",
+    "artists": [
+      {
+        "artistId": "artist-026",
+        "name": "Danyl",
+        "role": "main"
+      }
+    ],
+    "album": "ZMIG",
+    "releaseYear": 2026,
+    "genre": "Rap français",
+    "audioUrl": "/audio/track-028.mp3"
+  },
+  {
+    "id": "track-029",
+    "title": "Nothing Personal",
+    "artists": [
+      {
+        "artistId": "artist-027",
+        "name": "Tif",
+        "role": "main"
+      }
+    ],
+    "album": "A COLORS SHOW",
+    "releaseYear": 2024,
+    "genre": "Rap français",
+    "audioUrl": "/audio/track-029.mp3"
+  },
+  {
+    "id": "track-030",
+    "title": "Hinata",
+    "artists": [
+      {
+        "artistId": "artist-027",
+        "name": "Tif",
+        "role": "main"
+      }
+    ],
+    "album": "1.6",
+    "releaseYear": 2023,
+    "genre": "Rap français",
+    "audioUrl": "/audio/track-030.mp3"
+  }
+]

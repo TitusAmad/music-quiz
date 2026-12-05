@@ -8,6 +8,8 @@ import ResetPasswordPage from "./pages/ResetPasswordPage";
 
 import AuthLayout from "./components/auth/AuthLayout";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
+import SoloSetupPage from "./pages/SoloSetupPage";
+import SoloPlayPage from "./pages/SoloPlayPage";
 
 function AuthCallbackPage() {
   return (
@@ -41,6 +43,9 @@ function App() {
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route path="/auth/callback" element={<AuthCallbackPage />} />
+
+        <Route path="/solo/setup" element={<SoloSetupPage />} />
+        <Route path="/solo/play" element={<SoloPlayPage />} />
 
         {/* Protected routes */}
         <Route element={<ProtectedRoute />}>
