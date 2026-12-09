@@ -1,7 +1,5 @@
-import { getAllTracks, getTrackById } from "./localMusicProvider";
+import { catalogProvider } from "../providers/catalogProvider";
 
 export const musicService = {
-  getAllTracks,
-
-  getTrackById,
+  getAvailableGenres: catalogProvider.getAvailableGenres,
 };

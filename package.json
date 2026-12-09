@@ -11,7 +11,8 @@
     "test": "vitest",
     "test:run": "vitest run",
     "validate:music": "node scripts/validateMusicCatalog.mjs",
-    "music:import": "node scripts/importDeezerCatalog.mjs"
+    "music:import": "node scripts/importDeezerCatalog.mjs",
+    "supabase:types": "npx supabase gen types typescript --project-id jfmkjleyqxhandompcex --schema public > src/features/music/types/database.types.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

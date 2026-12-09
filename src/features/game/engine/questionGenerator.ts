@@ -1,4 +1,4 @@
-import type { Track } from "../../music/types/music";
+import type { Track } from "../../music/types/LocalMusic";
 import type { QuizQuestion, QuestionType } from "../types/question";
 
 import { questionConfig } from "./questionConfig";

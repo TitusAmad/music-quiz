@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import type { Database } from "../features/music/types/database.types";
 
 type SupabaseEnvironment = "local" | "cloud";
 
@@ -27,7 +28,7 @@ if (!config.url || !config.key) {
   );
 }
 
-export const supabase = createClient(config.url, config.key);
+export const supabase = createClient<Database>(config.url, config.key);
 
 console.log("Supabase configuration:", {
   environment,

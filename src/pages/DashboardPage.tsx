@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import DashboardHeader from "../features/dashboard/components/DashboardHeader";
 import WelcomeSection from "../features/dashboard/components/WelcomeSection";
 import GameModeCard from "../features/dashboard/components/GameModeCard";
+import TestSection from "../features/dashboard/components/TestSection";
 
 export default function DashboardPage() {
   const navigate = useNavigate();
@@ -51,6 +52,8 @@ export default function DashboardPage() {
             Tu n'as pas encore de partie enregistrée.
           </p>
         </section>
+
+        <TestSection />
       </div>
     </main>
   );

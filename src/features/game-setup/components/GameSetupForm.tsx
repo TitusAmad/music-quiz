@@ -24,6 +24,7 @@ export default function GameSetupForm({ mode, onSubmit }: Props) {
     toggleQuestionType,
   } = useGameSetup(mode);
 
+  // EN MODE SUPABASE -- ASYNC -- AJOUTER await
   const tracks = musicService.getAllTracks();
 
   const genres = [

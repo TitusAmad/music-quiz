@@ -1,4 +1,4 @@
-import type { Track } from "../../music/types/music";
+import type { Track } from "../../music/types/LocalMusic";
 import type { GameConfig } from "../types/gameConfig";
 
 export function validateGameConfig(

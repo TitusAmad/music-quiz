@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { validateGameConfig } from "./validateGameConfig";
 import { getDefaultGameConfig } from "./defaultGameConfig";
-import type { Track } from "../../music/types/music";
+import type { Track } from "../../music/types/LocalMusic";
 
 const tracks = [
   {
