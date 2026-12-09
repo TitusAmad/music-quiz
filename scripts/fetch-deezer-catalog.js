@@ -194,22 +194,116 @@ async function loadArtists(artistName) {
 // ------------------------------------------
 
 function normalizeAlbum(album) {
-  const { tracks, ...normalizedAlbum } = album;
-
-  return normalizedAlbum;
-}
-
-function normalizeTrack(track) {
-  const { available_countries, artist, album, ...normalizedTrack } = track;
+  const { tracks, artist, contributors, ...normalizedAlbum } = album;
 
   return {
-    ...normalizedTrack,
+    ...normalizedAlbum,
     artist: {
       id: artist?.id,
     },
+  };
+}
+
+function normalizeTrack(track) {
+  const {
+    available_countries,
+    artist,
+    album,
+    contributors,
+    ...normalizedTrack
+  } = track;
+
+  return {
+    ...normalizedTrack,
+
+    artist: {
+      id: artist?.id,
+    },
+
     album: {
       id: album?.id,
     },
+
+    contributors: Array.isArray(contributors)
+      ? contributors.map(({ id, type, role }) => ({
+          id,
+          type,
+          role,
+        }))
+      : [],
+  };
+}
+
+// ------------------------------------------
+// Traitement d'un artiste
+// ------------------------------------------
+
+async function fetchArtistInfo(artistId) {
+  return requestDeezer(`artist/${artistId}`);
+}
+
+// ------------------------------------------
+// Extraction des IDs uniques des contributeurs
+// ------------------------------------------
+
+function extractContributorIds(tracks) {
+  const contributorIds = new Set();
+
+  for (const track of tracks) {
+    if (!Array.isArray(track.contributors)) continue;
+
+    for (const contributor of track.contributors) {
+      if (Number.isSafeInteger(contributor.id) && contributor.id > 0) {
+        contributorIds.add(contributor.id);
+      }
+    }
+  }
+
+  return [...contributorIds];
+}
+
+// ------------------------------------------
+// Récupération des informations des contributeurs
+// ------------------------------------------
+
+async function fetchContributorsData(tracks) {
+  const contributorIds = extractContributorIds(tracks);
+
+  console.log("\n====================================");
+  console.log("RÉCUPÉRATION DES CONTRIBUTEURS");
+  console.log("====================================");
+  console.log(`Contributeurs uniques : ${contributorIds.length}`);
+
+  const errors = [];
+
+  const artistResults = await mapWithConcurrency(
+    contributorIds,
+    CONCURRENCY,
+    async (artistId) => {
+      try {
+        return await fetchArtistInfo(artistId);
+      } catch (error) {
+        errors.push({
+          type: "contributor",
+          artist_id: artistId,
+          message: error.message,
+        });
+
+        console.error(`Erreur artiste ${artistId} : ${error.message}`);
+
+        return null;
+      }
+    },
+  );
+
+  const artists = artistResults.filter(Boolean);
+
+  console.log(`Artistes récupérés : ${artists.length}`);
+  console.log(`Erreurs : ${errors.length}`);
+
+  return {
+    artists,
+    errors,
   };
 }
 
@@ -220,6 +314,8 @@ function normalizeTrack(track) {
 async function fetchAlbumData(albumId, expectedTitle) {
   console.log(`Album ${albumId} : ${expectedTitle}`);
 
+  const errors = [];
+
   // 1. Détail de l'album
   const album = await requestDeezer(`album/${albumId}`);
 
@@ -229,6 +325,7 @@ async function fetchAlbumData(albumId, expectedTitle) {
     return {
       album: normalizeAlbum(album),
       tracks: [],
+      errors: [],
     };
   }
 
@@ -236,19 +333,38 @@ async function fetchAlbumData(albumId, expectedTitle) {
   const tracklist = await fetchPaginated(`album/${albumId}/tracks`);
 
   // 4. Récupération détaillée des morceaux
-  const tracks = await mapWithConcurrency(
+  const trackResults = await mapWithConcurrency(
     tracklist,
     CONCURRENCY,
     async (trackInfo) => {
-      return requestDeezer(`track/${trackInfo.id}`);
+      try {
+        return await requestDeezer(`track/${trackInfo.id}`);
+      } catch (error) {
+        errors.push({
+          type: "track",
+          track_id: trackInfo.id,
+          album_id: albumId,
+          message: error.message,
+        });
+
+        console.error(`  Erreur track ${trackInfo.id} : ${error.message}`);
+
+        return null;
+      }
     },
   );
 
-  console.log(`  -> ${tracks.length} tracks récupérés`);
+  // 5. Conservation des tracks récupérés
+  const successfulTracks = trackResults.filter(Boolean);
+
+  console.log(
+    `  -> ${successfulTracks.length}/${tracklist.length} tracks récupérés`,
+  );
 
   return {
     album: normalizeAlbum(album),
-    tracks: tracks.map(normalizeTrack),
+    tracks: successfulTracks.map(normalizeTrack),
+    errors,
   };
 }
 
@@ -272,6 +388,7 @@ async function fetchArtistData(artist) {
         return await fetchAlbumData(Number(albumId), albumTitle);
       } catch (error) {
         errors.push({
+          type: "album",
           album_id: Number(albumId),
           message: error.message,
         });
@@ -285,6 +402,11 @@ async function fetchArtistData(artist) {
 
   const successfulAlbums = albumResults.filter(Boolean);
 
+  // Récupération des erreurs des tracks
+  for (const result of successfulAlbums) {
+    errors.push(...result.errors);
+  }
+
   // Albums récupérés
   const albums = successfulAlbums.map((result) => result.album);
 
@@ -295,10 +417,6 @@ async function fetchArtistData(artist) {
   );
 
   return {
-    artist: {
-      id: artist.id,
-      name: artist.name,
-    },
     albums,
     tracks,
     errors,
@@ -309,55 +427,91 @@ async function fetchArtistData(artist) {
 // Collecte globale
 // ------------------------------------------
 
-async function fetchCatalog(artistName = null) {
-  const artists = await loadArtists(artistName);
+async function fetchCatalog(sourceArtists) {
+  const errors = [];
+
+  console.log("\n====================================");
+  console.log("RÉCUPÉRATION DU CATALOGUE");
+  console.log("====================================");
+
+  // 1. Récupération des artistes sources
 
   const artistResults = await mapWithConcurrency(
-    artists,
+    sourceArtists,
     CONCURRENCY,
-    fetchArtistData,
+    async (artist) => {
+      try {
+        return await fetchArtistData(artist);
+      } catch (error) {
+        errors.push({
+          type: "artist",
+          artist_id: artist.id,
+          message: error.message,
+        });
+
+        console.error(`Erreur artiste ${artist.name} : ${error.message}`);
+
+        return null;
+      }
+    },
   );
 
-  const allTracks = uniqueBy(
-    artistResults.flatMap((result) => result.tracks),
+  const successfulArtists = artistResults.filter(Boolean);
+
+  // 2. Regroupement des albums
+
+  const albums = uniqueBy(
+    successfulArtists.flatMap((result) => result.albums),
     "id",
   );
 
-  const allAlbums = uniqueBy(
-    artistResults.flatMap((result) => result.albums),
+  // 3. Regroupement des tracks
+
+  const tracks = uniqueBy(
+    successfulArtists.flatMap((result) => result.tracks),
     "id",
   );
 
-  const errors = artistResults.flatMap((result) =>
-    result.errors.map((error) => ({
-      artist: result.artist.name,
-      ...error,
-    })),
-  );
+  // 4. Regroupement des erreurs albums et artistes
 
-  const result = {
+  for (const result of successfulArtists) {
+    errors.push(...result.errors);
+  }
+
+  // 5. Récupération globale des contributeurs
+
+  const contributorResults = await fetchContributorsData(tracks);
+
+  const contributors = uniqueBy(contributorResults.artists, "id");
+
+  errors.push(...contributorResults.errors);
+
+  const catalog = {
     metadata: {
       generated_at: new Date().toISOString(),
       complete: errors.length === 0,
-      artist_count: artistResults.length,
-      album_count: allAlbums.length,
-      track_count: allTracks.length,
+      artist_count: successfulArtists.length,
+      contributor_count: contributors.length,
+      album_count: albums.length,
+      track_count: tracks.length,
       error_count: errors.length,
     },
-    artists: artistResults.map((result) => result.artist),
-    albums: allAlbums,
-    tracks: allTracks,
+    source: sourceArtists,
+    albums,
+    tracks,
+    contributors,
     errors,
   };
 
-  await writeFile(OUTPUT_FILE, JSON.stringify(result, null, 2), "utf-8");
+  await writeFile(OUTPUT_FILE, JSON.stringify(catalog, null, 2), "utf-8");
 
   console.log("\n==================================");
-  console.log("COLLECTE TERMINEE");
+  console.log("CATALOGUE RÉCUPÉRÉ");
   console.log("==================================");
-  console.log(`Artistes : ${artistResults.length}`);
-  console.log(`Albums : ${allAlbums.length}`);
-  console.log(`Tracks : ${allTracks.length}`);
+  console.log(`Artists : ${successfulArtists.length}`);
+  console.log(`Albums : ${albums.length}`);
+  console.log(`Tracks : ${tracks.length}`);
+  console.log(`Contributors : ${catalog.contributors.length}`);
   console.log(`Erreurs : ${errors.length}`);
   console.log(`Collecte complète : ${errors.length === 0}`);
   console.log(`Fichier : ${OUTPUT_FILE}`);
@@ -370,7 +524,8 @@ async function fetchCatalog(artistName = null) {
 const artistName = process.argv[2] || null;
 
 try {
-  await fetchCatalog(artistName);
+  const artists = await loadArtists(artistName);
+  await fetchCatalog(artists);
 } catch (error) {
   console.error("ERREUR :", error.message);
   process.exitCode = 1;

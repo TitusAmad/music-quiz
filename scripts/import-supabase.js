@@ -1,5 +1,6 @@
 import process from "node:process";
 import { readFile } from "node:fs/promises";
+import { resolve } from "node:path";
 import { config } from "dotenv";
 import { createClient } from "@supabase/supabase-js";
 
@@ -9,8 +10,8 @@ import { createClient } from "@supabase/supabase-js";
 
 config({ path: ".env.import" });
 
-const INPUT_FILE = "./data/deezer-catalog.json";
 const BATCH_SIZE = 100;
+const DEFAULT_JSON_FILE = "./deezer-catalog.json";
 
 const ENVIRONMENTS = {
   local: {
@@ -32,9 +33,8 @@ function getArguments() {
 
   const options = {
     env: null,
-    theme: "hits-populaires",
+    file: DEFAULT_JSON_FILE,
     dryRun: false,
-    allowIncomplete: false,
   };
 
   for (let i = 0; i < args.length; i++) {
@@ -42,30 +42,23 @@ function getArguments() {
       case "--env":
         options.env = args[++i];
         break;
-
-      case "--theme":
-        options.theme = args[++i];
+      case "--file":
+        options.file = args[++i];
         break;
-
       case "--dry-run":
         options.dryRun = true;
         break;
-
-      case "--allow-incomplete":
-        options.allowIncomplete = true;
-        break;
-
       default:
         throw new Error(`Argument inconnu : ${args[i]}`);
     }
   }
 
   if (!["local", "cloud"].includes(options.env)) {
-    throw new Error("--env local ou cloud obligatoire.");
+    throw new Error("Utilisation obligatoire de --env local ou cloud.");
   }
 
-  if (!/^[a-z0-9-]+$/.test(options.theme)) {
-    throw new Error("Slug de thématique invalide.");
+  if (!options.file) {
+    throw new Error("Le chemin du fichier JSON est obligatoire.");
   }
 
   return options;
@@ -75,7 +68,7 @@ function getArguments() {
 // UTILITAIRES
 // ==========================================
 
-function chunks(items, size) {
+function chunks(items, size = BATCH_SIZE) {
   const result = [];
 
   for (let i = 0; i < items.length; i += size) {
@@ -102,109 +95,241 @@ function validateReleaseDate(value) {
     : null;
 }
 
-// ==========================================
-// LECTURE DU CATALOGUE
-// ==========================================
-
-async function loadCatalog(allowIncomplete) {
-  const content = await readFile(INPUT_FILE, "utf-8");
-  const catalog = JSON.parse(content);
-
-  if (!Array.isArray(catalog.tracks)) {
-    throw new Error("Catalogue invalide : tracks.");
+function getGenres(album) {
+  if (Array.isArray(album.genres?.data)) {
+    return album.genres.data;
   }
 
-  if (catalog.metadata?.complete !== true && !allowIncomplete) {
+  if (Array.isArray(album.genres)) {
+    return album.genres;
+  }
+
+  return [];
+}
+
+function validateDeezerId(value, label) {
+  if (!Number.isSafeInteger(value) || value <= 0) {
+    throw new Error(`Identifiant Deezer invalide : ${label} (${value}).`);
+  }
+
+  return value;
+}
+
+// ==========================================
+// LECTURE DU JSON
+// ==========================================
+
+async function loadCatalog(file) {
+  const filePath = resolve(file);
+
+  console.log(`Fichier source : ${filePath}`);
+
+  let content;
+
+  try {
+    content = await readFile(filePath, "utf8");
+  } catch (error) {
+    throw new Error(`Impossible de lire le fichier JSON : ${error.message}`);
+  }
+
+  let catalog;
+
+  try {
+    catalog = JSON.parse(content);
+  } catch {
+    throw new Error("Le fichier JSON est invalide.");
+  }
+
+  if (
+    !catalog ||
+    !Array.isArray(catalog.artists) ||
+    !Array.isArray(catalog.albums) ||
+    !Array.isArray(catalog.tracks)
+  ) {
     throw new Error(
-      "Le catalogue est incomplet. " +
-        "Vérifie les erreurs ou utilise --allow-incomplete.",
+      "Structure JSON invalide : artists, albums et tracks sont obligatoires.",
     );
   }
-
-  console.log("\nCatalogue chargé :");
-  console.log(`Artistes : ${catalog.artists?.length || 0}`);
-  console.log(`Albums : ${catalog.albums?.length || 0}`);
-  console.log(`Tracks : ${catalog.tracks.length}`);
-  console.log(`Collecte complète : ${catalog.metadata?.complete}`);
 
   return catalog;
 }
 
 // ==========================================
-// NORMALISATION
+// NORMALISATION : ARTISTS
 // ==========================================
 
-function normalizeTracks(tracks) {
-  for (const track of tracks) {
-    if (
-      !Number.isSafeInteger(track.id) ||
-      track.id <= 0 ||
-      !track.artist ||
-      !Number.isSafeInteger(track.artist.id) ||
-      track.artist.id <= 0 ||
-      !track.album ||
-      !Number.isSafeInteger(track.album.id) ||
-      track.album.id <= 0 ||
-      typeof track.title !== "string" ||
-      !track.title.trim()
-    ) {
-      throw new Error(`Données Deezer invalides pour le morceau ${track.id}.`);
+function normalizeArtists(artists) {
+  const normalized = artists.map((artist) => ({
+    deezer_id: validateDeezerId(artist.id, "artist.id"),
+    name: artist.name,
+
+    picture_url: artist.picture || null,
+    picture_small_url: artist.picture_small || null,
+    picture_medium_url: artist.picture_medium || null,
+    picture_big_url: artist.picture_big || null,
+    picture_xl_url: artist.picture_xl || null,
+
+    link_url: artist.link || null,
+    tracklist_url: artist.tracklist || null,
+
+    nb_album: Number.isInteger(artist.nb_album) ? artist.nb_album : null,
+
+    nb_fan: Number.isInteger(artist.nb_fan) ? artist.nb_fan : null,
+  }));
+
+  for (const artist of normalized) {
+    if (typeof artist.name !== "string" || !artist.name.trim()) {
+      throw new Error(`Nom manquant pour l'artiste ${artist.deezer_id}.`);
     }
   }
 
-  const artists = uniqueBy(
-    tracks.map((track) => ({
-      deezer_id: track.artist.id,
-      name: track.artist.name,
-      picture_url: track.artist.picture_medium || null,
-    })),
-    "deezer_id",
-  );
+  return uniqueBy(normalized, "deezer_id");
+}
 
-  const albums = uniqueBy(
-    tracks.map((track) => ({
-      deezer_id: track.album.id,
-      title: track.album.title,
-      cover_url: track.album.cover_medium || null,
-      release_date: validateReleaseDate(track.album.release_date),
-      artist_deezer_id: track.artist.id,
-    })),
-    "deezer_id",
-  );
+// ==========================================
+// NORMALISATION : ALBUMS
+// ==========================================
 
-  const normalizedTracks = tracks.map((track) => ({
-    deezer_id: track.id,
-    title: track.title,
-    duration: Number.isInteger(track.duration) ? track.duration : null,
-    rank: Number.isInteger(track.rank) ? track.rank : null,
-    preview_url: track.preview || null,
-    artist_deezer_id: track.artist.id,
-    album_deezer_id: track.album.id,
+function normalizeAlbums(albums) {
+  const normalized = albums.map((album) => ({
+    deezer_id: validateDeezerId(album.id, "album.id"),
+
+    artist_deezer_id: validateDeezerId(
+      album.artist?.id,
+      `album ${album.id} artist.id`,
+    ),
+
+    title: album.title,
+
+    cover_url: album.cover || null,
+    cover_small_url: album.cover_small || null,
+    cover_medium_url: album.cover_medium || null,
+    cover_big_url: album.cover_big || null,
+    cover_xl_url: album.cover_xl || null,
+
+    label: album.label || null,
+    upc: album.upc || null,
+
+    nb_tracks: Number.isInteger(album.nb_tracks) ? album.nb_tracks : null,
+
+    duration: Number.isInteger(album.duration) ? album.duration : null,
+
+    fans: Number.isInteger(album.fans) ? album.fans : null,
+
+    release_date: validateReleaseDate(album.release_date),
+
+    record_type: album.record_type || null,
+
+    explicit_lyrics:
+      typeof album.explicit_lyrics === "boolean" ? album.explicit_lyrics : null,
+
+    link_url: album.link || null,
+    tracklist_url: album.tracklist || null,
   }));
 
-  return {
-    artists,
-    albums,
-    tracks: normalizedTracks,
-  };
+  for (const album of normalized) {
+    if (typeof album.title !== "string" || !album.title.trim()) {
+      throw new Error(`Titre manquant pour l'album ${album.deezer_id}.`);
+    }
+  }
+
+  return uniqueBy(normalized, "deezer_id");
 }
+
+// ==========================================
+// NORMALISATION : TRACKS
+// ==========================================
+
+function normalizeTracks(tracks) {
+  const normalized = tracks.map((track) => ({
+    deezer_id: validateDeezerId(track.id, "track.id"),
+
+    artist_deezer_id: validateDeezerId(
+      track.artist?.id,
+      `track ${track.id} artist.id`,
+    ),
+
+    album_deezer_id: validateDeezerId(
+      track.album?.id,
+      `track ${track.id} album.id`,
+    ),
+
+    title: track.title,
+
+    duration: Number.isInteger(track.duration) ? track.duration : null,
+
+    track_position: Number.isInteger(track.track_position)
+      ? track.track_position
+      : null,
+
+    disk_number: Number.isInteger(track.disk_number) ? track.disk_number : null,
+
+    rank: Number.isInteger(track.rank) ? track.rank : null,
+
+    release_date: validateReleaseDate(track.release_date),
+
+    contributors: Array.isArray(track.contributors) ? track.contributors : [],
+
+    isrc: track.isrc || null,
+
+    preview_url: track.preview || null,
+    link_url: track.link || null,
+
+    explicit_lyrics:
+      typeof track.explicit_lyrics === "boolean" ? track.explicit_lyrics : null,
+  }));
+
+  for (const track of normalized) {
+    if (typeof track.title !== "string" || !track.title.trim()) {
+      throw new Error(`Titre manquant pour le morceau ${track.deezer_id}.`);
+    }
+  }
+
+  return uniqueBy(normalized, "deezer_id");
+}
+
+// ==========================================
+// EXTRACTION : GENRES
+// ==========================================
+
+function extractGenres(albums) {
+  const genres = albums.flatMap((album) =>
+    getGenres(album).map((genre) => ({
+      deezer_id: validateDeezerId(genre.id, `genre de l'album ${album.id}`),
+      name: genre.name,
+    })),
+  );
+
+  for (const genre of genres) {
+    if (typeof genre.name !== "string" || !genre.name.trim()) {
+      throw new Error(`Nom manquant pour le genre ${genre.deezer_id}.`);
+    }
+  }
+
+  return uniqueBy(genres, "deezer_id");
+}
+
+// ==========================================
+// IMPORT SUPABASE
+// ==========================================
 
 // ==========================================
 // SUPABASE : INSERTION PAR LOT
 // ==========================================
 
 async function upsertBatches(supabase, table, rows, conflict) {
-  for (const batch of chunks(rows, BATCH_SIZE)) {
+  for (const [index, batch] of chunks(rows).entries()) {
     const { error } = await supabase.from(table).upsert(batch, {
       onConflict: conflict,
-      // Par défaut, Supabase ignore les doublons sur la clé de conflit.
-      // Pour forcer la mise à jour, on peut utiliser ignoreDuplicates: false.
-      ignoreDuplicates: false,
     });
 
     if (error) {
-      throw new Error(`${table} : ${error.message}`);
+      throw new Error(`${table} : ${error.message} (lot ${index + 1})`);
     }
+
+    console.log(
+      `${table} : ${Math.min((index + 1) * BATCH_SIZE, rows.length)}/${rows.length}`,
+    );
   }
 }
 
@@ -213,16 +338,11 @@ async function upsertBatches(supabase, table, rows, conflict) {
 // ==========================================
 
 async function fetchIdMap(supabase, table, deezerIds) {
-  const uniqueIds = [...new Set(deezerIds)];
-
-  if (uniqueIds.length === 0) {
-    return new Map();
-  }
-
   const result = new Map();
 
-  // Eviter les limites de paramètres SQL/API
-  for (const batch of chunks(uniqueIds, BATCH_SIZE)) {
+  for (const batch of chunks(deezerIds)) {
+    if (batch.length === 0) continue;
+
     const { data, error } = await supabase
       .from(table)
       .select("id, deezer_id")
@@ -241,41 +361,178 @@ async function fetchIdMap(supabase, table, deezerIds) {
 }
 
 // ==========================================
+// VALIDATION DES RELATIONS
+// ==========================================
+
+function getInternalId(map, deezerId, label) {
+  const id = map.get(deezerId);
+
+  if (!id) {
+    throw new Error(`${label} introuvable pour le Deezer ID ${deezerId}.`);
+  }
+
+  return id;
+}
+
+// ==========================================
+// PREPARATION DES ASSOCIATIONS
+// ==========================================
+
+function buildAlbumGenres(albums, albumMap, genreMap) {
+  const associations = [];
+
+  for (const album of albums) {
+    const albumId = getInternalId(albumMap, album.id, "Album");
+
+    for (const genre of getGenres(album)) {
+      const genreId = getInternalId(genreMap, genre.id, "Genre");
+
+      associations.push({
+        album_id: albumId,
+        genre_id: genreId,
+      });
+    }
+  }
+
+  return [
+    ...new Map(
+      associations.map((association) => [
+        `${association.album_id}-${association.genre_id}`,
+        association,
+      ]),
+    ).values(),
+  ];
+}
+
+// ==========================================
+// SYNCHRONISATION ALBUM_GENRES
+// ==========================================
+
+async function syncAlbumGenres(supabase, albums, associations) {
+  if (albums.length === 0) {
+    console.log("Aucun album à synchroniser.");
+    return;
+  }
+
+  console.log("\nSynchronisation album_genres...");
+
+  // 1. Insertion des associations souhaitées
+
+  await upsertBatches(
+    supabase,
+    "album_genres",
+    associations,
+    "album_id,genre_id",
+  );
+
+  // 2. Nettoyage des anciennes associations
+
+  const associationsByAlbum = new Map();
+
+  for (const association of associations) {
+    if (!associationsByAlbum.has(association.album_id)) {
+      associationsByAlbum.set(association.album_id, []);
+    }
+
+    associationsByAlbum.get(association.album_id).push(association.genre_id);
+  }
+
+  const albumIds = [...new Set(albums.map((album) => album.internal_id))];
+
+  for (const albumId of albumIds) {
+    const genreIds = [...new Set(associationsByAlbum.get(albumId) || [])];
+
+    let query = supabase.from("album_genres").delete().eq("album_id", albumId);
+
+    if (genreIds.length > 0) {
+      query = query.not("genre_id", "in", `(${genreIds.join(",")})`);
+    }
+
+    const { error } = await query;
+
+    if (error) {
+      throw new Error(
+        `album_genres : nettoyage de l'album ${albumId} : ${error.message}`,
+      );
+    }
+  }
+
+  console.log(
+    `Associations album_genres synchronisées : ${associations.length}`,
+  );
+}
+
+// ==========================================
 // IMPORTATION
 // ==========================================
 
 async function importCatalog(options) {
   const environment = ENVIRONMENTS[options.env];
 
-  if (!environment.url || !environment.key) {
+  if (!options.dryRun && (!environment.url || !environment.key)) {
     throw new Error(`Configuration Supabase manquante pour ${options.env}.`);
   }
 
+  console.log("\n====================================");
+  console.log("IMPORT DEEZER - SUPABASE");
+  console.log("====================================");
+  console.log(`Environnement : ${options.env}`);
+  console.log(`Fichier : ${options.file}`);
+  console.log(`Simulation : ${options.dryRun ? "Oui" : "Non"}`);
+  console.log("====================================\n");
+
   // 1. Lecture JSON
 
-  const catalog = await loadCatalog(options.allowIncomplete);
-
-  if (catalog.tracks.length === 0) {
-    console.log("Aucun morceau à importer.");
-    return;
-  }
+  const catalog = await loadCatalog(options.file);
 
   // 2. Normalisation
 
-  const data = normalizeTracks(catalog.tracks);
+  const artists = normalizeArtists(catalog.artists);
+  const albums = normalizeAlbums(catalog.albums);
+  const tracks = normalizeTracks(catalog.tracks);
+  const genres = extractGenres(catalog.albums);
 
-  console.log("\nDonnées normalisées :");
-  console.log(`Artistes : ${data.artists.length}`);
-  console.log(`Albums : ${data.albums.length}`);
-  console.log(`Tracks : ${data.tracks.length}`);
+  console.log("\nDonnées détectées :");
+  console.log(`Artistes : ${artists.length}`);
+  console.log(`Albums : ${albums.length}`);
+  console.log(`Morceaux : ${tracks.length}`);
+  console.log(`Genres : ${genres.length}`);
 
-  // 3. Simulation
+  // 3. Vérification des relations
+
+  const artistIds = new Set(artists.map((artist) => artist.deezer_id));
+
+  const albumIds = new Set(albums.map((album) => album.deezer_id));
+
+  for (const album of albums) {
+    if (!artistIds.has(album.artist_deezer_id)) {
+      throw new Error(
+        `Artiste ${album.artist_deezer_id} absent du JSON pour l'album ${album.deezer_id}.`,
+      );
+    }
+  }
+
+  for (const track of tracks) {
+    if (!artistIds.has(track.artist_deezer_id)) {
+      throw new Error(
+        `Artiste ${track.artist_deezer_id} absent du JSON pour le morceau ${track.deezer_id}.`,
+      );
+    }
+
+    if (!albumIds.has(track.album_deezer_id)) {
+      throw new Error(
+        `Album ${track.album_deezer_id} absent du JSON pour le morceau ${track.deezer_id}.`,
+      );
+    }
+  }
+
+  // 4. Mode simulation
 
   if (options.dryRun) {
-    console.log("\nMode simulation : aucune écriture.");
+    console.log("\nMode simulation : aucune écriture effectuée.");
 
     console.table(
-      data.tracks.slice(0, 10).map((track) => ({
+      tracks.slice(0, 10).map((track) => ({
         deezer_id: track.deezer_id,
         title: track.title,
         artist_deezer_id: track.artist_deezer_id,
@@ -283,10 +540,12 @@ async function importCatalog(options) {
       })),
     );
 
+    console.table(genres);
+
     return;
   }
 
-  // 4. Client Supabase
+  // 5. Connexion Supabase
 
   const supabase = createClient(environment.url, environment.key, {
     auth: {
@@ -295,140 +554,131 @@ async function importCatalog(options) {
     },
   });
 
-  // 5. Vérification thématique
-
-  const { data: theme, error: themeError } = await supabase
-    .from("themes")
-    .select("id, name, slug")
-    .eq("slug", options.theme)
-    .single();
-
-  if (themeError || !theme) {
-    throw new Error(`Thématique introuvable : ${options.theme}`);
-  }
-
-  console.log(`\nThématique : ${theme.name}`);
-
   // 6. Artistes
 
-  console.log("\nImport des artistes...");
+  console.log("\nIMPORT DES ARTISTES");
 
-  await upsertBatches(supabase, "artists", data.artists, "deezer_id");
+  await upsertBatches(supabase, "artists", artists, "deezer_id");
 
   const artistMap = await fetchIdMap(
     supabase,
     "artists",
-    data.artists.map((item) => item.deezer_id),
+    artists.map((artist) => artist.deezer_id),
   );
 
-  if (artistMap.size !== data.artists.length) {
+  if (artistMap.size !== artists.length) {
     throw new Error("Certains artistes n'ont pas été retrouvés.");
   }
 
   // 7. Albums
 
-  console.log("Import des albums...");
+  console.log("\nIMPORT DES ALBUMS");
 
-  const albumsToInsert = data.albums.map((album) => {
-    const artistId = artistMap.get(album.artist_deezer_id);
-
-    if (!artistId) {
-      throw new Error(`Artiste introuvable pour l'album ${album.deezer_id}.`);
-    }
-
-    return {
-      deezer_id: album.deezer_id,
-      artist_id: artistId,
-      title: album.title,
-      cover_url: album.cover_url,
-      release_date: album.release_date,
-    };
-  });
+  const albumsToInsert = albums.map((album) => ({
+    deezer_id: album.deezer_id,
+    artist_id: getInternalId(artistMap, album.artist_deezer_id, "Artiste"),
+    title: album.title,
+    cover_url: album.cover_url,
+    cover_small_url: album.cover_small_url,
+    cover_medium_url: album.cover_medium_url,
+    cover_big_url: album.cover_big_url,
+    cover_xl_url: album.cover_xl_url,
+    label: album.label,
+    upc: album.upc,
+    nb_tracks: album.nb_tracks,
+    duration: album.duration,
+    fans: album.fans,
+    release_date: album.release_date,
+    record_type: album.record_type,
+    explicit_lyrics: album.explicit_lyrics,
+    link_url: album.link_url,
+    tracklist_url: album.tracklist_url,
+  }));
 
   await upsertBatches(supabase, "albums", albumsToInsert, "deezer_id");
 
   const albumMap = await fetchIdMap(
     supabase,
     "albums",
-    data.albums.map((item) => item.deezer_id),
+    albums.map((album) => album.deezer_id),
   );
 
-  if (albumMap.size !== data.albums.length) {
+  if (albumMap.size !== albums.length) {
     throw new Error("Certains albums n'ont pas été retrouvés.");
   }
 
   // 8. Tracks
 
-  console.log("Import des morceaux...");
+  console.log("\nIMPORT DES MORCEAUX");
 
-  const tracksToInsert = data.tracks.map((track) => {
-    const artistId = artistMap.get(track.artist_deezer_id);
-
-    const albumId = albumMap.get(track.album_deezer_id);
-
-    if (!artistId || !albumId) {
-      throw new Error(
-        `Relations manquantes pour le morceau ${track.deezer_id}.`,
-      );
-    }
-
-    return {
-      deezer_id: track.deezer_id,
-      title: track.title,
-      artist_id: artistId,
-      album_id: albumId,
-      duration: track.duration,
-      rank: track.rank,
-      preview_url: track.preview_url,
-    };
-  });
+  const tracksToInsert = tracks.map((track) => ({
+    deezer_id: track.deezer_id,
+    artist_id: getInternalId(artistMap, track.artist_deezer_id, "Artiste"),
+    album_id: getInternalId(albumMap, track.album_deezer_id, "Album"),
+    title: track.title,
+    duration: track.duration,
+    track_position: track.track_position,
+    disk_number: track.disk_number,
+    rank: track.rank,
+    release_date: track.release_date,
+    contributors: track.contributors,
+    isrc: track.isrc,
+    preview_url: track.preview_url,
+    link_url: track.link_url,
+    explicit_lyrics: track.explicit_lyrics,
+  }));
 
   await upsertBatches(supabase, "tracks", tracksToInsert, "deezer_id");
 
   const trackMap = await fetchIdMap(
     supabase,
     "tracks",
-    data.tracks.map((item) => item.deezer_id),
+    tracks.map((track) => track.deezer_id),
   );
 
-  if (trackMap.size !== data.tracks.length) {
+  if (trackMap.size !== tracks.length) {
     throw new Error("Certains morceaux n'ont pas été retrouvés.");
   }
 
-  // 9. Associations thématiques
+  // 9. Genres
 
-  console.log("Association à la thématique...");
+  console.log("\nIMPORT DES GENRES");
 
-  const associations = data.tracks.map((track) => {
-    const trackId = trackMap.get(track.deezer_id);
+  await upsertBatches(supabase, "genres", genres, "deezer_id");
 
-    if (!trackId) {
-      throw new Error(`Morceau introuvable : ${track.deezer_id}`);
-    }
-
-    return {
-      track_id: trackId,
-      theme_id: theme.id,
-    };
-  });
-
-  await upsertBatches(
+  const genreMap = await fetchIdMap(
     supabase,
-    "track_themes",
-    associations,
-    "track_id,theme_id",
+    "genres",
+    genres.map((genre) => genre.deezer_id),
   );
 
-  // 10. Bilan
+  if (genreMap.size !== genres.length) {
+    throw new Error("Certains genres n'ont pas été retrouvés.");
+  }
 
-  console.log("\n==================================");
-  console.log("IMPORT TERMINE");
-  console.log("==================================");
+  // 10. Associations album_genres
+
+  const associations = buildAlbumGenres(catalog.albums, albumMap, genreMap);
+
+  const albumsWithInternalIds = albums.map((album) => ({
+    ...album,
+    internal_id: getInternalId(albumMap, album.deezer_id, "Album"),
+  }));
+
+  await syncAlbumGenres(supabase, albumsWithInternalIds, associations);
+
+  // 11. Bilan
+
+  console.log("\n====================================");
+  console.log("IMPORT TERMINÉ");
+  console.log("====================================");
   console.log(`Environnement : ${options.env}`);
   console.log(`Artistes : ${artistMap.size}`);
   console.log(`Albums : ${albumMap.size}`);
-  console.log(`Tracks : ${trackMap.size}`);
-  console.log(`Associations : ${associations.length}`);
+  console.log(`Morceaux : ${trackMap.size}`);
+  console.log(`Genres : ${genreMap.size}`);
+  console.log(`Associations album_genres : ${associations.length}`);
+  console.log("====================================\n");
 }
 
 // ==========================================
@@ -437,12 +687,9 @@ async function importCatalog(options) {
 
 try {
   const options = getArguments();
-
   await importCatalog(options);
 } catch (error) {
   console.error("\nERREUR IMPORT :");
-
   console.error(error instanceof Error ? error.message : error);
-
   process.exitCode = 1;
 }
