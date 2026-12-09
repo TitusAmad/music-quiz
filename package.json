@@ -10,11 +10,13 @@
     "preview": "vite preview",
     "test": "vitest",
     "test:run": "vitest run",
-    "validate:music": "node scripts/validateMusicCatalog.mjs"
+    "validate:music": "node scripts/validateMusicCatalog.mjs",
+    "music:import": "node scripts/importDeezerCatalog.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
     "@tailwindcss/vite": "^4.3.5",
+    "dotenv": "^18.0.10",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.7",

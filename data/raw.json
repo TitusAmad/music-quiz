@@ -1,0 +1,35 @@
+{
+  "artists": [
+    {
+      "id": 1191615,
+      "name": "Jul",
+      "albums": {
+        "7518196": "Dans ma paranoïa",
+        "13918914": "Je trouve pas le sommeil",
+        "10628938": "Je tourne en rond",
+        "12321592": "My World",
+        "13246617": "Émotions",
+        "14721048": "L'ovni",
+        "43825781": "Je ne me vois pas briller",
+        "52609982": "La tête dans les nuages",
+        "66939862": "Inspi d'ailleurs",
+        "81044812": "La zone en personne",
+        "113239202": "Rien 100 Rien",
+        "121280012": "C'est pas des LOL",
+        "155212702": "La machine",
+        "197820252": "Loin du monde",
+        "242653802": "Demain ça ira",
+        "277979362": "Indépendance",
+        "323067567": "Extraterrestre",
+        "415094607": "Cœur blanc",
+        "465836775": "C'est quand qu'il s'éteint ?",
+        "519734632": "La route est longue",
+        "535101362": "Décennie",
+        "596232922": "Mise à jour",
+        "678306861": "Inarrêtable",
+        "744315981": "D&P à vie",
+        "867647822": "TP sur TP"
+      }
+    }
+  ]
+}
