@@ -11,6 +11,9 @@ import ProtectedRoute from "./components/auth/ProtectedRoute";
 import SoloSetupPage from "./pages/SoloSetupPage";
 import SoloPlayPage from "./pages/SoloPlayPage";
 
+import GameRoomHome from "./pages/GameRoomHome";
+import GameRoomPage from "./pages/GameRoomPage";
+
 function AuthCallbackPage() {
   return (
     <AuthLayout
@@ -46,6 +49,10 @@ function App() {
 
         <Route path="/solo/setup" element={<SoloSetupPage />} />
         <Route path="/solo/play" element={<SoloPlayPage />} />
+
+        <Route path="/game-room" element={<GameRoomHome />} />
+
+        <Route path="/game-room/:roomId" element={<GameRoomPage />} />
 
         {/* Protected routes */}
         <Route element={<ProtectedRoute />}>

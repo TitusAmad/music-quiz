@@ -176,6 +176,8 @@ async function loadArtists(artistName) {
 
   let artists = json.artists;
 
+  console.log(artistName);
+
   if (artistName) {
     artists = artists.filter(
       (artist) => artist.name.toLowerCase() === artistName.toLowerCase(),

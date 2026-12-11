@@ -1,0 +1,21 @@
+{
+  "artists": [
+    {
+      "id": 12778,
+      "name": "La Fouine",
+      "albums": {
+        "73819": "Aller Retour",
+        "73917": "Bourré Au Son",
+        "282654": "Mes Repères"
+      }
+    },
+    {
+      "id": 750,
+      "name": "Rohff",
+      "albums": {
+        "313647": "Au-Delà De Mes Limites",
+        "301738": "Le Code De L'horreur"
+      }
+    }
+  ]
+}

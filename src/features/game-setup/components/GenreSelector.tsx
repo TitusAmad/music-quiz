@@ -1,12 +1,16 @@
+import type { GenreAvailability } from "../../music/types/music.types";
+
 interface Props {
-  genres: string[];
-  selectedGenres: string[];
-  onToggle: (genre: string) => void;
+  genres: GenreAvailability[];
+  selectedGenreIds: number[];
+  unavailableGenreIds: number[];
+  onToggle: (genreId: number) => void;
 }
 
 export default function GenreSelector({
   genres,
-  selectedGenres,
+  selectedGenreIds,
+  unavailableGenreIds,
   onToggle,
 }: Props) {
   return (
@@ -19,20 +23,43 @@ export default function GenreSelector({
 
       <div className="flex flex-wrap gap-2">
         {genres.map((genre) => {
-          const selected = selectedGenres.includes(genre);
+          const selected = selectedGenreIds.includes(genre.id);
+          const unavailable = unavailableGenreIds.includes(genre.id);
+
+          // Un genre déjà sélectionné reste désélectionnable.
+          // Un genre indisponible ne peut pas être ajouté.
+          //const disabled = unavailable && !selected;
+
+          // On empeche un genre detre indispo pour permettre une exension période
+          const disabled = false;
 
           return (
             <button
-              key={genre}
+              key={genre.id}
               type="button"
-              onClick={() => onToggle(genre)}
-              className={`px-4 py-2 rounded-full border text-sm transition ${
-                selected
-                  ? "bg-purple-600 border-purple-500 text-white"
-                  : "bg-[#171721] border-white/10 text-gray-400 hover:border-purple-500"
-              }`}
+              disabled={disabled}
+              aria-pressed={selected}
+              title={
+                unavailable
+                  ? "Hors de la période actuelle. Cliquez pour l'ajouter et étendre la période."
+                  : undefined
+              }
+              onClick={() => onToggle(genre.id)}
+              className={`
+                px-4 py-2 rounded-full border text-sm transition
+                ${
+                  selected
+                    ? unavailable
+                      ? "bg-purple-900/40 border-purple-500/40 text-purple-300"
+                      : "bg-purple-600 border-purple-500 text-white"
+                    : unavailable
+                      ? "bg-[#171721] border-white/5 text-gray-600 cursor-not-allowed opacity-50"
+                      : "bg-[#171721] border-white/10 text-gray-400 hover:border-purple-500"
+                }
+              `}
             >
-              {genre}
+              {genre.name}
+              {unavailable && " · Indisponible"}
             </button>
           );
         })}

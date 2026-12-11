@@ -72,23 +72,33 @@ Deno.serve(async (req: Request) => {
       },
     });
 
-    // Récupération des genres
-    const { data: genres, error: genresError } = await adminClient
-      .from("genres")
-      .select("id, name")
-      .order("name", { ascending: true });
+    // Récupération de l'action demandée
+    const body = await req.json();
+    const action = body.action ?? "metadata";
 
-    if (genresError) {
-      console.error("Genres query failed:", genresError.message);
-      return jsonResponse(
-        { error: "Impossible de récupérer les genres." },
-        500,
-      );
+    switch (action) {
+      case "metadata": {
+        const { data: metadata, error } = await adminClient.rpc(
+          "get_catalog_metadata",
+        );
+
+        if (error) {
+          console.error("Catalog metadata query failed:", error.message);
+
+          return jsonResponse(
+            { error: "Impossible de récupérer les métadonnées du catalogue." },
+            500,
+          );
+        }
+
+        return jsonResponse({
+          metadata,
+        });
+      }
+
+      default:
+        return jsonResponse({ error: "Action inconnue." }, 400);
     }
-
-    return jsonResponse({
-      genres: genres ?? [],
-    });
   } catch (error) {
     console.error("Catalog error:", error);
     return jsonResponse({ error: "Erreur serveur." }, 500);

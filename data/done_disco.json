@@ -30,6 +30,27 @@
         "744315981": "D&P à vie",
         "867647822": "TP sur TP"
       }
+    },
+    {
+      "id": 569,
+      "name": "The Strokes",
+      "albums": {
+        "139890932": "The New Abnormal"
+      }
+    },
+    {
+      "id": 1001,
+      "name": "Charles Aznavour",
+      "albums": {
+        "9070779": "Entre deux rêves (Remastered 2014)"
+      }
+    },
+    {
+      "id": 719,
+      "name": "Bob Marley & The Wailers",
+      "albums": {
+        "228718": "Kaya"
+      }
     }
   ]
 }

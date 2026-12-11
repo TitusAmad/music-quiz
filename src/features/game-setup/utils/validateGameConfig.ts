@@ -1,40 +1,43 @@
-import type { Track } from "../../music/types/LocalMusic";
 import type { GameConfig } from "../types/gameConfig";
+import { gameProfiles } from "./gameProfiles";
 
-export function validateGameConfig(
-  config: GameConfig,
-  tracks: Track[],
-): string[] {
+export function validateGameConfig(config: GameConfig): string[] {
   const errors: string[] = [];
 
-  if (config.questionCount <= 0) {
-    errors.push("Le nombre de questions doit être positif.");
+  // Cohérence du mode et du profil
+  if (config.setupMode === "manual" && config.profile !== "manual") {
+    errors.push("Le profil de configuration est invalide.");
   }
 
-  if (!Number.isInteger(config.questionCount)) {
-    errors.push("Le nombre de questions doit être un entier.");
+  if (config.setupMode === "preset" && config.profile === "manual") {
+    errors.push("Sélectionne un profil de difficulté.");
   }
 
-  if (config.genres.some((genre) => !genre.trim())) {
-    errors.push("Un genre musical ne peut pas être vide.");
+  // Période musicale
+  if (
+    !Number.isInteger(config.yearRange.min) ||
+    !Number.isInteger(config.yearRange.max) ||
+    config.yearRange.min > config.yearRange.max
+  ) {
+    errors.push("La période musicale est invalide.");
   }
 
-  if (config.questionTypes.length === 0) {
+  // Nombre de questions
+  if (!Number.isInteger(config.questionCount) || config.questionCount <= 0) {
+    errors.push("Le nombre de questions doit être un entier positif.");
+  }
+
+  // Types de questions
+  const questionTypes =
+    config.setupMode === "preset" && config.profile !== "manual"
+      ? gameProfiles[config.profile].questionTypes
+      : config.questionTypes;
+
+  if (questionTypes.length === 0) {
     errors.push("Sélectionne au moins un type de question.");
   }
 
-  const availableTracks =
-    config.genres.length === 0
-      ? tracks
-      : tracks.filter((track) => config.genres.includes(track.genre ?? ""));
-
-  if (config.questionCount > availableTracks.length) {
-    errors.push(
-      `Seulement ${availableTracks.length} morceaux disponibles ` +
-        `pour ${config.questionCount} questions.`,
-    );
-  }
-
+  // Temps par question
   if (
     !Number.isInteger(config.timePerQuestion) ||
     config.timePerQuestion <= 0

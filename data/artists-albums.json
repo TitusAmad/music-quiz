@@ -1,10 +1,24 @@
 {
   "artists": [
     {
-      "id": 1191615,
-      "name": "Jul",
+      "id": 569,
+      "name": "The Strokes",
       "albums": {
-        "7518196": "Dans ma paranoïa"
+        "139890932": "The New Abnormal"
+      }
+    },
+    {
+      "id": 1001,
+      "name": "Charles Aznavour",
+      "albums": {
+        "9070779": "Entre deux rêves (Remastered 2014)"
+      }
+    },
+    {
+      "id": 719,
+      "name": "Bob Marley & The Wailers",
+      "albums": {
+        "228718": "Kaya"
       }
     }
   ]

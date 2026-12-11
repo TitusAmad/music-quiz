@@ -3,7 +3,7 @@ interface Props {
   onChange: (value: number) => void;
 }
 
-const QUESTION_COUNTS = [10, 20, 30, 50];
+import { GAME_SETUP_OPTIONS } from "../utils/defaultGameConfig";
 
 export default function QuestionCountSelector({ value, onChange }: Props) {
   return (
@@ -11,7 +11,7 @@ export default function QuestionCountSelector({ value, onChange }: Props) {
       <h3 className="text-white font-semibold mb-3">Nombre de questions</h3>
 
       <div className="grid grid-cols-4 gap-3">
-        {QUESTION_COUNTS.map((count) => (
+        {GAME_SETUP_OPTIONS.questionCounts.map((count) => (
           <button
             key={count}
             type="button"

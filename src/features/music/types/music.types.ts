@@ -42,3 +42,21 @@ export interface Track {
   // Sera utilisé dans une prochaine étape
   audioUrl?: string;
 }
+
+export interface CatalogYearRange {
+  min: number;
+  max: number;
+}
+
+export interface GenreAvailability {
+  id: number;
+  name: string;
+  minYear: number | null;
+  maxYear: number | null;
+  availableYears: number[];
+}
+
+export interface CatalogMetadata {
+  genres: GenreAvailability[];
+  yearRange: CatalogYearRange | null;
+}

@@ -1,714 +1,1335 @@
 {
   "metadata": {
-    "generated_at": "2026-12-09T13:37:29.405Z",
+    "generated_at": "2026-12-10T16:05:27.041Z",
     "complete": true,
-    "artist_count": 1,
-    "contributor_count": 4,
-    "album_count": 1,
-    "track_count": 17,
+    "artist_count": 3,
+    "contributor_count": 3,
+    "album_count": 3,
+    "track_count": 32,
     "error_count": 0
   },
   "source": [
     {
-      "id": 1191615,
-      "name": "Jul",
+      "id": 569,
+      "name": "The Strokes",
       "albums": {
-        "7518196": "Dans ma paranoïa"
+        "139890932": "The New Abnormal"
+      }
+    },
+    {
+      "id": 1001,
+      "name": "Charles Aznavour",
+      "albums": {
+        "9070779": "Entre deux rêves (Remastered 2014)"
+      }
+    },
+    {
+      "id": 719,
+      "name": "Bob Marley & The Wailers",
+      "albums": {
+        "228718": "Kaya"
       }
     }
   ],
   "albums": [
     {
-      "id": 7518196,
-      "title": "Dans ma paranoïa",
-      "upc": "3700187655792",
-      "link": "https://www.deezer.com/album/7518196",
-      "share": "https://www.deezer.com/album/7518196?utm_source=deezer&utm_content=album-7518196&utm_term=0_1796823449&utm_medium=web",
-      "cover": "https://api.deezer.com/album/7518196/image",
-      "cover_small": "https://cdn-images.dzcdn.net/images/cover/4b706cb4bc491163765f1daf29ce74ac/56x56-000000-80-0-0.jpg",
-      "cover_medium": "https://cdn-images.dzcdn.net/images/cover/4b706cb4bc491163765f1daf29ce74ac/250x250-000000-80-0-0.jpg",
-      "cover_big": "https://cdn-images.dzcdn.net/images/cover/4b706cb4bc491163765f1daf29ce74ac/500x500-000000-80-0-0.jpg",
-      "cover_xl": "https://cdn-images.dzcdn.net/images/cover/4b706cb4bc491163765f1daf29ce74ac/1000x1000-000000-80-0-0.jpg",
-      "md5_image": "4b706cb4bc491163765f1daf29ce74ac",
-      "genre_id": 116,
+      "id": 139890932,
+      "title": "The New Abnormal",
+      "upc": "886448119647",
+      "link": "https://www.deezer.com/album/139890932",
+      "share": "https://www.deezer.com/album/139890932?utm_source=deezer&utm_content=album-139890932&utm_term=0_1796918726&utm_medium=web",
+      "cover": "https://api.deezer.com/album/139890932/image",
+      "cover_small": "https://cdn-images.dzcdn.net/images/cover/523ac3e61759f365b9306fc44dd53eea/56x56-000000-80-0-0.jpg",
+      "cover_medium": "https://cdn-images.dzcdn.net/images/cover/523ac3e61759f365b9306fc44dd53eea/250x250-000000-80-0-0.jpg",
+      "cover_big": "https://cdn-images.dzcdn.net/images/cover/523ac3e61759f365b9306fc44dd53eea/500x500-000000-80-0-0.jpg",
+      "cover_xl": "https://cdn-images.dzcdn.net/images/cover/523ac3e61759f365b9306fc44dd53eea/1000x1000-000000-80-0-0.jpg",
+      "md5_image": "523ac3e61759f365b9306fc44dd53eea",
+      "genre_id": 85,
       "genres": {
         "data": [
           {
-            "id": 116,
-            "name": "Rap/Hip Hop",
-            "picture": "https://api.deezer.com/genre/116/image",
-            "type": "genre"
-          },
-          {
-            "id": 128,
-            "name": "Rap français",
-            "picture": "https://api.deezer.com/genre/128/image",
+            "id": 85,
+            "name": "Alternative",
+            "picture": "https://api.deezer.com/genre/85/image",
             "type": "genre"
           }
         ]
       },
-      "label": "Liga One Industry",
-      "nb_tracks": 17,
-      "duration": 3625,
-      "fans": 644025,
-      "release_date": "2014-02-24",
+      "label": "Cult Records/RCA Records",
+      "nb_tracks": 9,
+      "duration": 2707,
+      "fans": 118671,
+      "release_date": "2020-04-10",
       "record_type": "album",
       "available": true,
-      "tracklist": "https://api.deezer.com/album/7518196/tracks",
+      "tracklist": "https://api.deezer.com/album/139890932/tracks",
       "explicit_lyrics": true,
-      "explicit_content_lyrics": 1,
+      "explicit_content_lyrics": 4,
+      "explicit_content_cover": 2,
+      "type": "album",
+      "artist": {
+        "id": 569
+      }
+    },
+    {
+      "id": 9070779,
+      "title": "Entre deux rêves (Remastered 2014)",
+      "upc": "602547084644",
+      "link": "https://www.deezer.com/album/9070779",
+      "share": "https://www.deezer.com/album/9070779?utm_source=deezer&utm_content=album-9070779&utm_term=0_1796918726&utm_medium=web",
+      "cover": "https://api.deezer.com/album/9070779/image",
+      "cover_small": "https://cdn-images.dzcdn.net/images/cover/fe30e29fd9cf285df42d9c32ab18df26/56x56-000000-80-0-0.jpg",
+      "cover_medium": "https://cdn-images.dzcdn.net/images/cover/fe30e29fd9cf285df42d9c32ab18df26/250x250-000000-80-0-0.jpg",
+      "cover_big": "https://cdn-images.dzcdn.net/images/cover/fe30e29fd9cf285df42d9c32ab18df26/500x500-000000-80-0-0.jpg",
+      "cover_xl": "https://cdn-images.dzcdn.net/images/cover/fe30e29fd9cf285df42d9c32ab18df26/1000x1000-000000-80-0-0.jpg",
+      "md5_image": "fe30e29fd9cf285df42d9c32ab18df26",
+      "genre_id": 132,
+      "genres": {
+        "data": [
+          {
+            "id": 132,
+            "name": "Pop",
+            "picture": "https://api.deezer.com/genre/132/image",
+            "type": "genre"
+          }
+        ]
+      },
+      "label": "Universal Music Division Barclay",
+      "nb_tracks": 12,
+      "duration": 1994,
+      "fans": 2803,
+      "release_date": "2014-11-17",
+      "record_type": "album",
+      "available": true,
+      "tracklist": "https://api.deezer.com/album/9070779/tracks",
+      "explicit_lyrics": false,
+      "explicit_content_lyrics": 0,
       "explicit_content_cover": 0,
       "type": "album",
       "artist": {
-        "id": 1191615
+        "id": 1001
+      }
+    },
+    {
+      "id": 228718,
+      "title": "Kaya",
+      "upc": "731454889926",
+      "link": "https://www.deezer.com/album/228718",
+      "share": "https://www.deezer.com/album/228718?utm_source=deezer&utm_content=album-228718&utm_term=0_1796918726&utm_medium=web",
+      "cover": "https://api.deezer.com/album/228718/image",
+      "cover_small": "https://cdn-images.dzcdn.net/images/cover/6367879e2e914efb1a5e546c7492ca0f/56x56-000000-80-0-0.jpg",
+      "cover_medium": "https://cdn-images.dzcdn.net/images/cover/6367879e2e914efb1a5e546c7492ca0f/250x250-000000-80-0-0.jpg",
+      "cover_big": "https://cdn-images.dzcdn.net/images/cover/6367879e2e914efb1a5e546c7492ca0f/500x500-000000-80-0-0.jpg",
+      "cover_xl": "https://cdn-images.dzcdn.net/images/cover/6367879e2e914efb1a5e546c7492ca0f/1000x1000-000000-80-0-0.jpg",
+      "md5_image": "6367879e2e914efb1a5e546c7492ca0f",
+      "genre_id": 144,
+      "genres": {
+        "data": [
+          {
+            "id": 144,
+            "name": "Reggae",
+            "picture": "https://api.deezer.com/genre/144/image",
+            "type": "genre"
+          }
+        ]
+      },
+      "label": "Island Records",
+      "nb_tracks": 11,
+      "duration": 2538,
+      "fans": 54934,
+      "release_date": "2001-08-06",
+      "record_type": "album",
+      "available": true,
+      "tracklist": "https://api.deezer.com/album/228718/tracks",
+      "explicit_lyrics": false,
+      "explicit_content_lyrics": 0,
+      "explicit_content_cover": 0,
+      "type": "album",
+      "artist": {
+        "id": 719
       }
     }
   ],
   "tracks": [
     {
-      "id": 75867414,
+      "id": 921027292,
       "readable": true,
-      "title": "Winners",
-      "title_short": "Winners",
+      "title": "The Adults Are Talking",
+      "title_short": "The Adults Are Talking",
       "title_version": "",
-      "isrc": "FR2MX1300120",
-      "link": "https://www.deezer.com/track/75867414",
-      "share": "https://www.deezer.com/track/75867414?utm_source=deezer&utm_content=track-75867414&utm_term=0_1796823449&utm_medium=web",
-      "duration": 124,
+      "isrc": "USRC11902726",
+      "link": "https://www.deezer.com/track/921027292",
+      "share": "https://www.deezer.com/track/921027292?utm_source=deezer&utm_content=track-921027292&utm_term=0_1796918727&utm_medium=web",
+      "duration": 309,
       "track_position": 1,
       "disk_number": 1,
-      "rank": 669377,
-      "release_date": "2014-02-24",
-      "explicit_lyrics": true,
-      "explicit_content_lyrics": 1,
-      "explicit_content_cover": 0,
-      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/c/4/1/0/c416b73b2254e391183c6932076ea92b.mp3?hdnea=exp=1796824349~acl=/api/1/1/c/4/1/0/c416b73b2254e391183c6932076ea92b.mp3*~data=user_id=0,application_id=42~hmac=644f1d64ce1dbf04cee0e460ccdcadb3dd4a1edac50de5933517b6d808f37935",
+      "rank": 932793,
+      "release_date": "2020-04-10",
+      "explicit_lyrics": false,
+      "explicit_content_lyrics": 0,
+      "explicit_content_cover": 2,
+      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/d/7/5/0/d759d8d3545ef7d3b6b97e51740e62f2.mp3?hdnea=exp=1796919627~acl=/api/1/1/d/7/5/0/d759d8d3545ef7d3b6b97e51740e62f2.mp3*~data=user_id=0,application_id=42~hmac=2cebb86bbc05335dbb86bf7cee4579054618a82c20fcf3aa2b3fdfa3acd631a3",
       "bpm": 0,
-      "gain": -9.6,
-      "md5_image": "4b706cb4bc491163765f1daf29ce74ac",
-      "track_token": "AAAAAWsZWZlrGnLZ1vpMYV_tpevRuiPxZgY6vUvN88z8Cszem_uz67el1T3Zh9fYO5yJ-z2w7eZMZBYqfjLsM2ksCNd_aM-rmA6o1AhZtErJqM2teGUVRzScBKEI9xOGINHVoFEMj2gxyHowb1H8xMwui7nlaXedqurKIGUJ21Pvm_HG8K5plySke6H5N4KTF4-x-wk1og9S4z7-J7oTWt5IRhgmLRKOOdULk7ZGdqPjiU0JSOk4TNW1nFAhUeoBllfAYPfFX-4r_abHcSeIVxCYN-SAFMDD2dY3A2AJFdZxAG7rAUYSnB5LL7kbNqX9LkPJZTueb_CXqeamcReGc4ZQ3B8KIOj2rH3_Mnoptkca9fDUquwK53j1CBHm0V82AOgB9tFH2P_ujqoskNrmHakEHXAZWTTxeg2hj8WFi4ftX1ZIC6_sHS7SQzW7X7bz332-LJP9taR6P5eAhyHpS9o4GjLLTVRhz0BGi_xrgCmNo3IZUq9_W-GcKJgzng",
+      "gain": -7.1,
+      "md5_image": "523ac3e61759f365b9306fc44dd53eea",
+      "track_token": "AAAAAWsazcdrG-cHeNUlemddjM2CkmhRcvftQC1QqfYL_xHY7u3e7lfawVuBB5qQ6cNrXRzcct7ahwoy8DPUd5rgDdOPboJA35JfmycO25Dk-qjq0Z_gMGW_jIETg-Bzltf4VTxnovk58k9z6HZV08u0sMjpI96VQ0fPICNb5BI01WxiHopfa2fHR6rdqbKiUFeY19jiCltJg_ORlLwN8-5TcfZHTfEbWbqYjxZil3FMCbFotNmYX6wxgJjBDIukg6Ku8CcWq5CyHAwRKhAFkrr5TlFpLwRnXTwSxmXWOZ6tu1CSEeAUbQkUPjg2WUF0mn9OozQ2hiTfuZjlgGfMTha-2dljbzkJKkU4ntomRIwKsI04W6JLQQ8qgj0_4SxHZuLdrd3kIAIM6dlFfQUJSxQAkHVuH55PKkqX6blSm-Te106IAupPGVTdsEMYPed5CFFvHDHuapBrK7rIiX-v6bqirFpo8OEQy105XcyhUqUThW5tzw",
       "type": "track",
       "artist": {
-        "id": 1191615
+        "id": 569
       },
       "album": {
-        "id": 7518196
+        "id": 139890932
       },
       "contributors": [
         {
-          "id": 1191615,
+          "id": 569,
           "type": "artist",
           "role": "Main"
         }
       ]
     },
     {
-      "id": 75867415,
+      "id": 921027302,
       "readable": true,
-      "title": "Malade",
-      "title_short": "Malade",
+      "title": "Selfless",
+      "title_short": "Selfless",
       "title_version": "",
-      "isrc": "FR2MX1300140",
-      "link": "https://www.deezer.com/track/75867415",
-      "share": "https://www.deezer.com/track/75867415?utm_source=deezer&utm_content=track-75867415&utm_term=0_1796823449&utm_medium=web",
-      "duration": 214,
+      "isrc": "USRC11902727",
+      "link": "https://www.deezer.com/track/921027302",
+      "share": "https://www.deezer.com/track/921027302?utm_source=deezer&utm_content=track-921027302&utm_term=0_1796918727&utm_medium=web",
+      "duration": 222,
       "track_position": 2,
       "disk_number": 1,
-      "rank": 644901,
-      "release_date": "2014-02-24",
-      "explicit_lyrics": true,
-      "explicit_content_lyrics": 1,
-      "explicit_content_cover": 0,
-      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/8/7/9/0/87926cd25110679678d1d1e228db950e.mp3?hdnea=exp=1796824349~acl=/api/1/1/8/7/9/0/87926cd25110679678d1d1e228db950e.mp3*~data=user_id=0,application_id=42~hmac=947d9770f34192d449025c35182a3118afec20cf85965305f620cde0e09380e0",
+      "rank": 841972,
+      "release_date": "2020-04-10",
+      "explicit_lyrics": false,
+      "explicit_content_lyrics": 0,
+      "explicit_content_cover": 2,
+      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/5/0/1/0/501a468c9e57580458870ecbe81553f9.mp3?hdnea=exp=1796919627~acl=/api/1/1/5/0/1/0/501a468c9e57580458870ecbe81553f9.mp3*~data=user_id=0,application_id=42~hmac=b204522df3284d8397a39ed78e90c222af8d2e33c846a8b36416341e9cab46f1",
       "bpm": 0,
-      "gain": -10.2,
-      "md5_image": "4b706cb4bc491163765f1daf29ce74ac",
-      "track_token": "AAAAAWsZWZlrGnLZvceNLZ6UCRv-HOYrk-8WlKYoduMpzMPkGqIQgVwQPdLpFriPtrHmao_SPCsr3ssikysE8_1_09DNJcHY3Yc-L1dKyxcYYHCgcjTWNHa2IBUwZXmqGwnDcUUile5XuB6s-Idy-gRVB6Ka8__Ee73PB1kU8-lQoygTXKM1WSCwR9Ed8CcmAGWfmDSrHYmniu6VQXLxbLif5A4LhmYIRLq_vOhBj114jFBm8ZiSHHdINRO4_yRizzYk33djtXuzetyVtGB6eEG1WK9os5hsphRH-Sh-dB9aESAtLfYDCzk8xqdD5lvl0j63cy11hKRiZirkkDbwE7iY6YM4a1ki5RD3_NpGbb9lSB-Z2DTxxYVIHQLAe_gmnMZ1P8awBgijrCwBY-mhtO8WHwfW62Uv-Mn94FNhuwkFZ3E3-LZ583ebJYeYbE-k5nuzx7fY5aAFJl_yaTVC5jxFObMHiiKEinccO324Yn2zQXDhuTvywn9pKQTiAysLiAaMilB8JEthjMbxSo-CGOYqGlfFzngmqQtoGnMhaior",
+      "gain": -6.2,
+      "md5_image": "523ac3e61759f365b9306fc44dd53eea",
+      "track_token": "AAAAAWsazcdrG-cHc3IYjzwGY_1WyoZuQQHDn8Zp1sCSfxcIlgA6FrJF4nv-1Vqs7zD3ITxERwa6RQGO79TU-dwN9B5Qyu-Jdf_grPRA_WcyfxMC1f_1r3uIXLckt2DFjBjBCU9BWbocwrnti4pNAUftKnuY-VsyMx6rbsatLhtWKpo5huq9_ewVLBUDyVcnr3bYgLFRTm1bbKc7J93P7CwW9LvvgpDhG1yVheZtGZg0yE3Q-aqabiCNwDRrlerLoy9P0MzbpIyExcZX723ihktZM6HQPAktH4be4xzZCHHvhWpJjhzVlhc0PTlOj3vDqtCs6qtuDpTg2SPuSsXuJKtEDexs371zehzsU7hUh0ZMylo-YC3ne1q7OG1V6opBDAiFi0-8GFOW0cCf2Cy5J_NdWL3-pG4naelOuUvWv7A7uPpG2fcGGtVD3lWBeTOeAykM3gnfPcQtLfcBiCtvpAAI6K0ft5xgjzadWUe1TXlXzipuNg",
       "type": "track",
       "artist": {
-        "id": 1191615
+        "id": 569
       },
       "album": {
-        "id": 7518196
+        "id": 139890932
       },
       "contributors": [
         {
-          "id": 1191615,
+          "id": 569,
           "type": "artist",
           "role": "Main"
-        },
-        {
-          "id": 1210800,
-          "type": "artist",
-          "role": "Featured"
         }
       ]
     },
     {
-      "id": 75867416,
+      "id": 921027312,
       "readable": true,
-      "title": "Dans mon del",
-      "title_short": "Dans mon del",
+      "title": "Brooklyn Bridge To Chorus",
+      "title_short": "Brooklyn Bridge To Chorus",
       "title_version": "",
-      "isrc": "FR2MX1300030",
-      "link": "https://www.deezer.com/track/75867416",
-      "share": "https://www.deezer.com/track/75867416?utm_source=deezer&utm_content=track-75867416&utm_term=0_1796823449&utm_medium=web",
-      "duration": 209,
+      "isrc": "USRC11902728",
+      "link": "https://www.deezer.com/track/921027312",
+      "share": "https://www.deezer.com/track/921027312?utm_source=deezer&utm_content=track-921027312&utm_term=0_1796918727&utm_medium=web",
+      "duration": 235,
       "track_position": 3,
       "disk_number": 1,
-      "rank": 720479,
-      "release_date": "2014-02-24",
-      "explicit_lyrics": true,
-      "explicit_content_lyrics": 1,
-      "explicit_content_cover": 0,
-      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/3/d/1/0/3d121aa6a8154a2efc69cdc421aaf1de.mp3?hdnea=exp=1796824349~acl=/api/1/1/3/d/1/0/3d121aa6a8154a2efc69cdc421aaf1de.mp3*~data=user_id=0,application_id=42~hmac=524dabb2df9029fa27e6d92a9948854b11adea2d95e3c129a94e1491cd1a3a24",
+      "rank": 695484,
+      "release_date": "2020-04-10",
+      "explicit_lyrics": false,
+      "explicit_content_lyrics": 0,
+      "explicit_content_cover": 2,
+      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/4/2/a/0/42a9d89b78910ed4aeeaa154d8f8fd66.mp3?hdnea=exp=1796919627~acl=/api/1/1/4/2/a/0/42a9d89b78910ed4aeeaa154d8f8fd66.mp3*~data=user_id=0,application_id=42~hmac=a07d2c7c7236444b240534f6f21ccf6a7d2329b59a6cbdc48ec034e6e93f846f",
       "bpm": 0,
-      "gain": -9.2,
-      "md5_image": "4b706cb4bc491163765f1daf29ce74ac",
-      "track_token": "AAAAAWsZWZlrGnLZyQyIXb0aT_zAFZvciwIETMWABzTQHEbtnfV2eEh3pLUvsCLLF8lpmUTKMUGPTdyL7CsAK8r-J3FqcAcas3CE5aIf67K9R_M-xtRx6ZhLc1kUXUHqkQMepabeYMMlJdia0NVLPHYhCIxScCybFUBx8RqKGunXPmOHlroLt32SgE4r5cOgEVYP9dVYIGKovGWMZqPianOgrf6Ma-8nIwz-ZP314dthoS7N9St-PNf9QwKm836b56PG16kPRbASI2tSteTtu3O4_pz49nWD68x50HL5vQZmI8r9X25c0lpE4ZUCWC3TiisRoReJD7-YFoBSPM9E-nIYz6eYIBvprFVfqCOrZsUDz1Jw0ycLhIo5nYiEuvy2D8ScCnnqxHpDe-6-4Yt6x5DRHiRGV-9DnBcKElO_U9e7yOpMmLlWx3i99F6EQ9Jmj9oOM7_TrzY8fXd93pvbqGQobSQjXsGzGwUOq5-qSFj1cK-rrmP8YMy4ZtsMD4sfd9ibZ8vsPy9hyp2J6r0bFXdMdDQuf6_Ic16K6YngVKQY",
+      "gain": -6.5,
+      "md5_image": "523ac3e61759f365b9306fc44dd53eea",
+      "track_token": "AAAAAWsazcdrG-cHzXMSkLAjVFg5WCYNRBGT1YLes0EYGq23EsCPGRSk_CLl27QTlj-tGBJVt8p86_EurBiQMFMl2mT2k-T2bRSn6Y_94Gw8p9I0D3sTMj-kiaEi5l9EzD0K5OYjcVEaChYHTqm3V_Pbzj6InDCvJIWNgkMMNq8OUdxLxMzMGT3r0307DeHw99yYMYo4WvWaoRBc8Kxi_PXoRR4_PkJ4UEJQusZYrmVqGzMv1pN29pqhVzU8rNv_nz5jD81iMKgxzMtK5Oh59pk1jZq6HKBdNvnYlsqe0Ukqd9ZrbTCQepZA9J_fHIIAG7szUdtUK9avIeI9oxAEqDE4aqVGitYp-fQGUnYUUGe4bdOiok8xv0ziwl9Vv0HzOkY47UGnPa63QAdH9ZUR4S2xR6bAvZZjROKt6a_6AVLgrDTvwUWrJVrwB75kv5rDu09Qw-eQG2HKwOSPxi6fd3OLIU4zRBgVbgHWseor0Vvu-dMRhw",
       "type": "track",
       "artist": {
-        "id": 1191615
+        "id": 569
       },
       "album": {
-        "id": 7518196
+        "id": 139890932
       },
       "contributors": [
         {
-          "id": 1191615,
+          "id": 569,
           "type": "artist",
           "role": "Main"
         }
       ]
     },
     {
-      "id": 75867417,
+      "id": 921027322,
       "readable": true,
-      "title": "Grillé",
-      "title_short": "Grillé",
+      "title": "Bad Decisions",
+      "title_short": "Bad Decisions",
       "title_version": "",
-      "isrc": "FR2MX1300260",
-      "link": "https://www.deezer.com/track/75867417",
-      "share": "https://www.deezer.com/track/75867417?utm_source=deezer&utm_content=track-75867417&utm_term=0_1796823449&utm_medium=web",
-      "duration": 176,
+      "isrc": "USRC11902729",
+      "link": "https://www.deezer.com/track/921027322",
+      "share": "https://www.deezer.com/track/921027322?utm_source=deezer&utm_content=track-921027322&utm_term=0_1796918727&utm_medium=web",
+      "duration": 293,
       "track_position": 4,
       "disk_number": 1,
-      "rank": 601701,
-      "release_date": "2014-02-24",
-      "explicit_lyrics": true,
-      "explicit_content_lyrics": 1,
-      "explicit_content_cover": 0,
-      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/5/b/4/0/5b4c82df98fd6eaf9cd4bbf439f1fa44.mp3?hdnea=exp=1796824349~acl=/api/1/1/5/b/4/0/5b4c82df98fd6eaf9cd4bbf439f1fa44.mp3*~data=user_id=0,application_id=42~hmac=c0fc798572f6776dbdb4f419ff7b33bc708d3ead52be6865c96ee8cd757f790d",
+      "rank": 662424,
+      "release_date": "2020-04-10",
+      "explicit_lyrics": false,
+      "explicit_content_lyrics": 0,
+      "explicit_content_cover": 2,
+      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/1/e/1/0/1e1e10dbe777fc028fa4be0c13376256.mp3?hdnea=exp=1796919627~acl=/api/1/1/1/e/1/0/1e1e10dbe777fc028fa4be0c13376256.mp3*~data=user_id=0,application_id=42~hmac=2fa89c8d24f5516f212c6702fc12c1ee9ee84d2bdba6be4021c4ebae985fe821",
       "bpm": 0,
-      "gain": -9.1,
-      "md5_image": "4b706cb4bc491163765f1daf29ce74ac",
-      "track_token": "AAAAAWsZWZlrGnLZo0QTqJrg7SAFQWoi3XsfpZo5UPfJzaj868gisdPwlmnhKfjvjC7vHR2u7iQn0manPFZ4oOpp3XNncHgaY69Hgl4NRO-UBrFbFEF6R28TReuoiGLNKh_fvZ-Imraw6QP0i7fRrWugqetz9mdEzjtyIWLuvy-AHjwJFE1bB92lUzSZapvkdKxjVvHcIPeyHu5MP8wuTzo114YtxHd6UjlJGEP-5tYrcQicIgFMa6kQZGSR97V7UKFXaB_OO-AsjZcPZbkGKloS0QKnbOh6A53frUGQcj0Ej_DizbS9y-j4GuKhHYn1VhFmTxixtvQmVbVB9r6lp8ybxNIAS3jwC6q0grPDWjY3SMytngRQiMqQKrjIyRZJVFuH1qtkOyK9U6VksWGOGIHuGJ9l4fMqOEwALIqhIy_purzqHE2xQScZlazTNsUaTj4vgU0UloE6VGKlmhkb7uKooDsTWP4DE_iS3h6NVW3tyrxHP6dK89TCF9ZtGA",
+      "gain": -5.8,
+      "md5_image": "523ac3e61759f365b9306fc44dd53eea",
+      "track_token": "AAAAAWsazcdrG-cHiRRmwSF7Ica5tnbDpb6HTqEiF0AymQCnZ82KCyvEeNLjRAE1mLaNSrzaOt5cPo_oz6_tOeATvlfIJEo5H8OwHRZSyEf8in7JJts8L-7N5a2iTVIJqt8hHIh15tPNSAqLCBo6vBAB1dIfbqRyMr4H1yH1dU6VsAskJVwetoz7_D3ZMk2S6GsGoa78fnJXEn43g3F9ypEkfrxlEvG0zVnGrBDBmt-9UbdQGG0jBUBACLTZeVcGvp94PTLTWUeh9tCjv5vcU2vIx6HqJuhg2VwPz6_zu06cbknOZ0XIzF-App2DwFMUcSBnwn16UFnlZDX63CAemBIFKVVLabbKVLYdREo9Q1jesEHYzV_Ba3OF74J9oeQg7OuU0EdW3F4p1pRB4ywggYiEiyQ7Aojzd7Ytc5JaG7FPAQXbycHnS_wLhl8Ns_z5jJWYEzXv2eDbH5TfeCla7XMNv9AoACNhepnt6AxQtFxc70Zi4g",
       "type": "track",
       "artist": {
-        "id": 1191615
+        "id": 569
       },
       "album": {
-        "id": 7518196
+        "id": 139890932
       },
       "contributors": [
         {
-          "id": 1191615,
+          "id": 569,
           "type": "artist",
           "role": "Main"
         }
       ]
     },
     {
-      "id": 75867418,
+      "id": 921027332,
       "readable": true,
-      "title": "J'oublie tout",
-      "title_short": "J'oublie tout",
+      "title": "Eternal Summer",
+      "title_short": "Eternal Summer",
       "title_version": "",
-      "isrc": "FR2MX1300150",
-      "link": "https://www.deezer.com/track/75867418",
-      "share": "https://www.deezer.com/track/75867418?utm_source=deezer&utm_content=track-75867418&utm_term=0_1796823449&utm_medium=web",
-      "duration": 317,
+      "isrc": "USRC11902730",
+      "link": "https://www.deezer.com/track/921027332",
+      "share": "https://www.deezer.com/track/921027332?utm_source=deezer&utm_content=track-921027332&utm_term=0_1796918727&utm_medium=web",
+      "duration": 375,
       "track_position": 5,
       "disk_number": 1,
-      "rank": 978409,
-      "release_date": "2014-02-24",
-      "explicit_lyrics": true,
-      "explicit_content_lyrics": 1,
-      "explicit_content_cover": 0,
-      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/f/7/1/0/f71c4ca1fa6fc67467829235e28389e1.mp3?hdnea=exp=1796824349~acl=/api/1/1/f/7/1/0/f71c4ca1fa6fc67467829235e28389e1.mp3*~data=user_id=0,application_id=42~hmac=8dbe32787a504c2a686bfc0dd515c036b2d375d22d1dfde693b160778345c30f",
+      "rank": 646242,
+      "release_date": "2020-04-10",
+      "explicit_lyrics": false,
+      "explicit_content_lyrics": 0,
+      "explicit_content_cover": 2,
+      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/2/b/e/0/2beb0363935f8691da241f6c8203d058.mp3?hdnea=exp=1796919627~acl=/api/1/1/2/b/e/0/2beb0363935f8691da241f6c8203d058.mp3*~data=user_id=0,application_id=42~hmac=c2bf7773c755fef60f720efc2671d8b30d79220bff2d9d41dfeaecbd69937c72",
       "bpm": 0,
-      "gain": -8.9,
-      "md5_image": "4b706cb4bc491163765f1daf29ce74ac",
-      "track_token": "AAAAAWsZWZlrGnLZvH1z7yCcQPH5djN8acsr_dLo1mKU421Nwt4y97KYHmavntKJK4CXI0icxNS7hoWNba-BfSWRyzwSGOXjN7D9WrX984IwqFPAXXWX59TMVwt22Utkc159UTv-AH05MtMF1-mn9cyBnDweF9Y132dpRGRkidD7PFWd2FT6LfsiInGBPT-k-gmXIp8TZvsBS7U1FfpU2EK1mdoJn4Wb18YcIyXHceJjowh1soLf7we8jwYR_vgB5NJo2TGsF10HiPZOizzCQzxQ96Op3UN6hez511lRSI0iICWilBUDegZ0bKKz3o7rV-9am6DfVOz_izGIvTl3eK4iS1iRm4Cxbej1ZMNj2giuX8lzuYxsPW64FDCRSpZEidSgoYjEF67KH3_2nNB9FXE-NZQUoVR3KTrDApHMzlczeLJnQlo8oJ9zG0-52JTcntECo-3mHUYkvaNJKnznKpRuMw3kJz1NPR--pGF6AeTX-FEf1rpbyiGt7GtWTBw3UmYzT3lC1zwg7P34dXuNfEwBlZxLXByXylY8igG-VwM5",
+      "gain": -6.1,
+      "md5_image": "523ac3e61759f365b9306fc44dd53eea",
+      "track_token": "AAAAAWsazcdrG-cH2EraP3BlaWZEw9J992El89hi_ZLfFa3uiWRFxzQaWybWiT3q1yt9AkYuQWgMPhQaP2FcPQ_LNxivACow3HJYtwtlb8my97fhgV3bJ5EgfTf2omN58OEEGiCFdPz_XFSto5KKKhitjk0-7iVocx8EXWGS5lTcAgTSrQLyGwhLTy41srR6qYP0ypZcWAutmisZ3pzzkieXo53h01YxV6_bvhC1KBdjPm5RErB8oAPRr4eJPVVUj4FXdsOdP5DL36QsfXqEGbR-N_ZOJNXB6cqxDJ9Vpx7vqG623aC54VKt-7yZlj1biyBErAIejw7a5BUBgefGVVZptaVYpwPzKbXgpJ-zvf-ZBmLXjIF67ZKECYF98lAJUSzWv9CsL5M-UJc0mJ6Mlu0lN0iZ7jfFhUuNadgCv1PGTO1eyvkgCzopPsFzgyWP9_nX_nyclQSLuUGmzS5ZXVI54OapssbZZxrd6Bcl4obXD4h2SA",
       "type": "track",
       "artist": {
-        "id": 1191615
+        "id": 569
       },
       "album": {
-        "id": 7518196
+        "id": 139890932
       },
       "contributors": [
         {
-          "id": 1191615,
+          "id": 569,
           "type": "artist",
           "role": "Main"
         }
       ]
     },
     {
-      "id": 75867419,
+      "id": 921027342,
       "readable": true,
-      "title": "Au quartier",
-      "title_short": "Au quartier",
+      "title": "At The Door",
+      "title_short": "At The Door",
       "title_version": "",
-      "isrc": "FR2MX1300160",
-      "link": "https://www.deezer.com/track/75867419",
-      "share": "https://www.deezer.com/track/75867419?utm_source=deezer&utm_content=track-75867419&utm_term=0_1796823449&utm_medium=web",
-      "duration": 199,
+      "isrc": "USRC11902731",
+      "link": "https://www.deezer.com/track/921027342",
+      "share": "https://www.deezer.com/track/921027342?utm_source=deezer&utm_content=track-921027342&utm_term=0_1796918727&utm_medium=web",
+      "duration": 310,
       "track_position": 6,
       "disk_number": 1,
-      "rank": 682831,
-      "release_date": "2014-02-24",
-      "explicit_lyrics": true,
-      "explicit_content_lyrics": 1,
-      "explicit_content_cover": 0,
-      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/b/e/9/0/be927e84de37adab0a91f60073e0c652.mp3?hdnea=exp=1796824349~acl=/api/1/1/b/e/9/0/be927e84de37adab0a91f60073e0c652.mp3*~data=user_id=0,application_id=42~hmac=afddb6ed66ff80f0bbc8fa3a05bc8e1a9b87f9218098e2f8aef9aefd65124a31",
-      "bpm": 0,
-      "gain": -11.5,
-      "md5_image": "4b706cb4bc491163765f1daf29ce74ac",
-      "track_token": "AAAAAWsZWZlrGnLZG5GmzdSn0q_ZAHJ70V3Ezo6N8m6IlyOEtdiqSDYIEmywu9-hL8kycy5cPo8SYPiIkfCJrchLim9hoaey30SlL-DZBkk7E7J_BWlxsrynokMvxVrURkWo8UpEnEftUE3IZog7vzCzx2Tq3-jZl3ZLJa-b-gNSB7puJktv8yuo5F1cJu7rhegaM0JfDGKtxeTtN818_xzcXJdzvNsXJQdNgJoJhHlIXzuQfCbXSaw22kLJi3gUm54S0-paJtmpEuwNcv1143NFuMZxY9kKK1nWAEiv6wVF_KTxailW5LoMNZ7uY31qBNposY6NpUNtGFhJapXG3FgWeT7EltEMOwogf3dgCyNbPNAPMeOW9zWhibZm5zxB0Yvk8AOmBg74eveqrguFTXb_UiKfsNtiwC1WDYaY1NIetWm42_IvTDHAkBUciRiZXCcnbhflx0ruwO0zcXNaQ3RujUIFBVhVPWH_TL7g0wFGo0tVAncHBvHI72FlJqv1FiRbdbgAZTFQ878pvjjxdWQVZizDstyJrA23VDBzlz3B",
-      "type": "track",
-      "artist": {
-        "id": 1191615
-      },
-      "album": {
-        "id": 7518196
-      },
-      "contributors": [
-        {
-          "id": 1191615,
-          "type": "artist",
-          "role": "Main"
-        }
-      ]
-    },
-    {
-      "id": 75867420,
-      "readable": true,
-      "title": "Jeune de cité",
-      "title_short": "Jeune de cité",
-      "title_version": "",
-      "isrc": "FR2MX1300170",
-      "link": "https://www.deezer.com/track/75867420",
-      "share": "https://www.deezer.com/track/75867420?utm_source=deezer&utm_content=track-75867420&utm_term=0_1796823449&utm_medium=web",
-      "duration": 247,
-      "track_position": 7,
-      "disk_number": 1,
-      "rank": 608673,
-      "release_date": "2014-02-24",
-      "explicit_lyrics": true,
-      "explicit_content_lyrics": 1,
-      "explicit_content_cover": 0,
-      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/d/7/5/0/d75a749ae101442c6a31288805fc512a.mp3?hdnea=exp=1796824349~acl=/api/1/1/d/7/5/0/d75a749ae101442c6a31288805fc512a.mp3*~data=user_id=0,application_id=42~hmac=a16a88bf41f3c534523365bdba33a7a0b6f6316a67dfb2867d5888f5f3615971",
-      "bpm": 0,
-      "gain": -10.4,
-      "md5_image": "4b706cb4bc491163765f1daf29ce74ac",
-      "track_token": "AAAAAWsZWZlrGnLZCfSQ3V7SQKn_LWwmdkcG0cZ1EMyB_ZyzBS4mMw-dBBWLdYS0ZBBcUxvlHv6OW3QMkNpjIDQ2DsV8gFUqIGCVvFt-u2S7CVQ05pxxE0C6nzgfmcl7bNiWIQ7guh-L4qpMoHJJgvIfaSJIpJ3eb-ImqgDkgEB0M-J7y4hRA1HdkaWFF4M-k3FW9J9gygWRXa9DyqxwLV2FYTLk93bFu38WNrYVr3DxDdmZM2gtl1Xp28i8NaV22xqYSpViEqDiUUyW0_7QAEzM28M35r20jLO_I3rmzaTFgqZ5YOvT7Z8ZzIDfUlNCzy1OMLHtXZYlE3fg7z6nhMXgLX59n9t1IwCSkNxg4ib2dWFRFtN6paXj5aAmT2gdzcjJbR7FCQW7W6u9Tl_dR6VkdEkyl0hcGX3S7NrGvzFRzxUtO7VcM_i00k8xTnoGIhIfAJnUglHOw2gmFlRtZRLYmz0RfoDvfmurSTS6V9hf04Skso9mq8jTrCH2MA",
-      "type": "track",
-      "artist": {
-        "id": 1191615
-      },
-      "album": {
-        "id": 7518196
-      },
-      "contributors": [
-        {
-          "id": 1191615,
-          "type": "artist",
-          "role": "Main"
-        },
-        {
-          "id": 5594859,
-          "type": "artist",
-          "role": "Featured"
-        }
-      ]
-    },
-    {
-      "id": 75867421,
-      "readable": true,
-      "title": "Sort le cross volé",
-      "title_short": "Sort le cross volé",
-      "title_version": "",
-      "isrc": "FR2MX1300020",
-      "link": "https://www.deezer.com/track/75867421",
-      "share": "https://www.deezer.com/track/75867421?utm_source=deezer&utm_content=track-75867421&utm_term=0_1796823449&utm_medium=web",
-      "duration": 259,
-      "track_position": 8,
-      "disk_number": 1,
-      "rank": 802878,
-      "release_date": "2014-02-24",
-      "explicit_lyrics": true,
-      "explicit_content_lyrics": 1,
-      "explicit_content_cover": 0,
-      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/b/c/8/0/bc8cb2d5df9caec368dcefd2d1ab2996.mp3?hdnea=exp=1796824349~acl=/api/1/1/b/c/8/0/bc8cb2d5df9caec368dcefd2d1ab2996.mp3*~data=user_id=0,application_id=42~hmac=7dfe90d059211bcd88d46c84d6f7d07fa82af9f6c9265aabd6e8d77129d1c28a",
-      "bpm": 0,
-      "gain": -10.4,
-      "md5_image": "4b706cb4bc491163765f1daf29ce74ac",
-      "track_token": "AAAAAWsZWZlrGnLZLCNuN_dnJmgmj_JlhKMU6jnRR7LYdBQqWHexskGwn1pL70pEswFFT-8uDfcN4ekqfmmg4nQu7403saAQgTOFZRq5z5D-O4JJGYD70qt5-jes4CErTxqxDQuiurl3vagCQS-7JXaX1UhndJksJhozDfd_FY_vmgIgG-XkF4epLNsQ_PmYznwkXKOvGkfomTQ-vnv-lw5Ki0wcmEHH6LdV0hk3MWAedTPpPDdo1frQfHDqUe2J4n3Rgj2ePxld1AWuAyU_2gxBONnZvCXbxVSVXzYNpgYf4ActK7zsKwLB5T72gA63sqTR4dVQhlWRbFJaL9JspmhYI0qSGOghQXkPgwb4pVSPnXBPzvrZc1-D-Wj3rgjVv_eQr_gLXdUrwUgCy-W52mfKjAe6xOMX7Mbn-XeQvjI9E_lhZAxjuocQyZxS_Uo9q7OyQU2AsZKebi2_KhNgx_wgDctB0dzra2n5N_2tdLd1AP3UP1n-CA9SMuOM8c2H0O5-KGvvo6iOs_chmLbF7ZzUuq7FpYO5DLF0rw3MWlZm",
-      "type": "track",
-      "artist": {
-        "id": 1191615
-      },
-      "album": {
-        "id": 7518196
-      },
-      "contributors": [
-        {
-          "id": 1191615,
-          "type": "artist",
-          "role": "Main"
-        }
-      ]
-    },
-    {
-      "id": 75867422,
-      "readable": true,
-      "title": "N'importe quoi",
-      "title_short": "N'importe quoi",
-      "title_version": "",
-      "isrc": "FR2MX1300180",
-      "link": "https://www.deezer.com/track/75867422",
-      "share": "https://www.deezer.com/track/75867422?utm_source=deezer&utm_content=track-75867422&utm_term=0_1796823449&utm_medium=web",
-      "duration": 252,
-      "track_position": 9,
-      "disk_number": 1,
-      "rank": 559459,
-      "release_date": "2014-02-24",
-      "explicit_lyrics": true,
-      "explicit_content_lyrics": 1,
-      "explicit_content_cover": 0,
-      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/4/0/3/0/403454cff04573205a6f4dc6c17a51b0.mp3?hdnea=exp=1796824349~acl=/api/1/1/4/0/3/0/403454cff04573205a6f4dc6c17a51b0.mp3*~data=user_id=0,application_id=42~hmac=3d9ad88155594954cd3ec7c5749cd6a5d42e070d331595496114d66b448a38f4",
-      "bpm": 0,
-      "gain": -9.8,
-      "md5_image": "4b706cb4bc491163765f1daf29ce74ac",
-      "track_token": "AAAAAWsZWZlrGnLZ80nGhU_7fIl9oTFgBsWNZHbLMQqbPlcfC7B_pN9O4vFqhmF_rG6zcyYfiuchjknleEo-blG6uwOd7DSwZJ71idjQS1hg-ZwglEg4GAu0a0h1F2Wn5olzuAnG_P3gjQNWLiNGEZ3VfHmWdnkwA6p_wt5Now-fnKprWz4PhWGh8axxVkL7ow3khXwAhC6pdg9xtNRLnnUMUp7KO2X7XSOXShG39tQshfW-HqP9zTEkKWCpzXRLXWQCbzlRHOnEzWHLnuxhdtbBKSBbISlHrLMGKgc75SlwyGNvz1xqAsFDgaeeF5Rrmzb5YFlKWoGivP2Y2xr_rZr0dDUmqGhuFZVdQMdKD89-epwaZujm89mIh2OpnsPAnlMwetc7YGRZe5TG7EENEesn_lGYwyOltxOUxFc2GmIbO_bt6y_dATfy-N1_K5bC8QDuyUJxl1rOGkShBXx_L4leyTzhBX1g2tB6SNuRXUFmPwAz3BwgMD64TLDIhQ",
-      "type": "track",
-      "artist": {
-        "id": 1191615
-      },
-      "album": {
-        "id": 7518196
-      },
-      "contributors": [
-        {
-          "id": 1191615,
-          "type": "artist",
-          "role": "Main"
-        }
-      ]
-    },
-    {
-      "id": 75867423,
-      "readable": true,
-      "title": "Dans ma paranoïa",
-      "title_short": "Dans ma paranoïa",
-      "title_version": "",
-      "isrc": "FR2MX1300190",
-      "link": "https://www.deezer.com/track/75867423",
-      "share": "https://www.deezer.com/track/75867423?utm_source=deezer&utm_content=track-75867423&utm_term=0_1796823449&utm_medium=web",
-      "duration": 161,
-      "track_position": 10,
-      "disk_number": 1,
-      "rank": 862611,
-      "release_date": "2014-02-24",
-      "explicit_lyrics": true,
-      "explicit_content_lyrics": 1,
-      "explicit_content_cover": 0,
-      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/f/8/b/0/f8b635d1f8601294bf5265529210481f.mp3?hdnea=exp=1796824349~acl=/api/1/1/f/8/b/0/f8b635d1f8601294bf5265529210481f.mp3*~data=user_id=0,application_id=42~hmac=286b9e852bdbb7958393e2841efa60c43d29c250bfea2c6fd0d8889bcbbc3039",
-      "bpm": 0,
-      "gain": -10.4,
-      "md5_image": "4b706cb4bc491163765f1daf29ce74ac",
-      "track_token": "AAAAAWsZWZlrGnLZ-yEpdZKKlfsJrDof4FTJ9gg4joXQJhKLU7q47SlVitahE8ps9OLKGY27vDWHhiqh_Ebr1C9-BM_FP9CMh2QfLVP-T8gHwcprI7MU6a50U9ORTDXTp3nurIbUSvJjqyI42ptLPTqjft5TenOUPCScF3gNSxb-_YmDlAePsHjFybH5iLVYt_9ps4V6U17zlXpM6Swq5vyUZuVxGVmlb-v3nyUdJ1zmFBr55a6Aje1oAkqDvmApm6XvrT-qEgGyYxIufGlEJibGYL9MYhSGe3zZy9bbTMmiOW7pcyQmeMh5p8o2o4btJK8tNz5_Qj7O6ro8CvQdy56PkvcKDOaA39irJfvvoJ0N-Ve8GiWCU6YNj-48cFY7vxOOafB7bly8F6tO61gpZFAzcijMsFP_t5M2LtQ6ZLZkaTeI1s5R39HxOzSUH_j5qhWsG0owwTYxuwi7Y86o8aLKaRstEn4Ng9Rd-RJbkDINcoh_iRM4LsDOWRb479zZoKA7JxSQ-OoTskhX0t6io9U15ek1mj2kulub7K1OZSw8",
-      "type": "track",
-      "artist": {
-        "id": 1191615
-      },
-      "album": {
-        "id": 7518196
-      },
-      "contributors": [
-        {
-          "id": 1191615,
-          "type": "artist",
-          "role": "Main"
-        }
-      ]
-    },
-    {
-      "id": 75867424,
-      "readable": true,
-      "title": "Tu la love",
-      "title_short": "Tu la love",
-      "title_version": "",
-      "isrc": "FR2MX1300200",
-      "link": "https://www.deezer.com/track/75867424",
-      "share": "https://www.deezer.com/track/75867424?utm_source=deezer&utm_content=track-75867424&utm_term=0_1796823449&utm_medium=web",
-      "duration": 212,
-      "track_position": 11,
-      "disk_number": 1,
-      "rank": 963178,
-      "release_date": "2014-02-24",
-      "explicit_lyrics": true,
-      "explicit_content_lyrics": 1,
-      "explicit_content_cover": 0,
-      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/2/6/3/0/263b7ddfd8b0edc0a240c826aebc6f7f.mp3?hdnea=exp=1796824349~acl=/api/1/1/2/6/3/0/263b7ddfd8b0edc0a240c826aebc6f7f.mp3*~data=user_id=0,application_id=42~hmac=b31b666754b6ace905553887444fc90b9a8ed9e00e2197438531fae4b444dc91",
-      "bpm": 0,
-      "gain": -9.8,
-      "md5_image": "4b706cb4bc491163765f1daf29ce74ac",
-      "track_token": "AAAAAWsZWZlrGnLZsViUVBPFnUzuARTY480yElBQ_vqpCj9mS8M3pnlMtoxqaGW1adeB9ipYdAdfrdjhaKA4SWV1yThah1TS7lcdL19oonEl6JMhzcDACnz5y64kQFNxeC4FZ27w09_dtS2PjSpZIYUC2j5KO704Xay26ZTuMAQF0YQ53S6WpBtC61jFjUzMRfZ5tMcIetawwiBaF6zKExZPl3x-Lz3Ig8Kkf2ULPWhcQM2VklgP6akQ4zxBbMHO-tVTWwdZGQKs60haNwiJP91_tWw5gwUGYRPYeNX_x2CGzE-df8IpkWK7xZtGoIo6QqSkwjv2PQ6K01HiIlzOFZyb8B_EWPLV9_aiyMwj_qkd_EizOzTSvzl4DqvK1NgIqaiAcsHkMNzjGUsh9zOHgl5oBNwnPbrZIUAr7e-7mvgdHJKgYZgExnLpnlj0oWmFi3jkzbiTGxFKY83cBja8lJAiMmSST_krq5eNBh-nAubBbiz4-0lXAeSXeMo0GojmGGlTK0HMLV4Y7ezgq_of-9wiu6lTOli8DyJ5rj_VWBGd",
-      "type": "track",
-      "artist": {
-        "id": 1191615
-      },
-      "album": {
-        "id": 7518196
-      },
-      "contributors": [
-        {
-          "id": 1191615,
-          "type": "artist",
-          "role": "Main"
-        }
-      ]
-    },
-    {
-      "id": 75867425,
-      "readable": true,
-      "title": "T'es pas le seul",
-      "title_short": "T'es pas le seul",
-      "title_version": "",
-      "isrc": "FR2MX1300210",
-      "link": "https://www.deezer.com/track/75867425",
-      "share": "https://www.deezer.com/track/75867425?utm_source=deezer&utm_content=track-75867425&utm_term=0_1796823450&utm_medium=web",
-      "duration": 217,
-      "track_position": 12,
-      "disk_number": 1,
-      "rank": 634319,
-      "release_date": "2014-02-24",
-      "explicit_lyrics": true,
-      "explicit_content_lyrics": 1,
-      "explicit_content_cover": 0,
-      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/e/c/d/0/ecdbb45b8d2a1adcb1ae23fe6d9d0d46.mp3?hdnea=exp=1796824350~acl=/api/1/1/e/c/d/0/ecdbb45b8d2a1adcb1ae23fe6d9d0d46.mp3*~data=user_id=0,application_id=42~hmac=737cf11d4df5b79d13ad7529255d8eea37e308381f8b2099b4f386cf39c950f6",
-      "bpm": 0,
-      "gain": -13.4,
-      "md5_image": "4b706cb4bc491163765f1daf29ce74ac",
-      "track_token": "AAAAAWsZWZprGnLa1y2Z7YESkf47fm5D8O4yMmkMwwAIDecgSjvNPYRE5_LcVJoFfeUhPtYATXXnJ6WvsJagb91vwAEmcyayZrDOwIRQOgr_7LGAKG-6IiYXHsdKphHtAckGvlURvoRlp9LGpRBvB6eo1qhCjNZoMeUI6QWl9SK3bmtTwTrlIX1r39LkSL0Upw559gwPsDMsd1_S86oI5hKbGRFaN8_H7wraK5Lxp-cqXPwIogyFnjN7ZQuxq5F5TZ7Budey7I8EuV2fJkZXTsxu2L41YSLMofXT7BC2xGwS9akJrNXWNxoHe-WiFFzrxeP6vRvhDjoLONP2vpS09E_gk_pcwDV-DQHBvvLEqINQaF9lJllc_yZVulGSHjNZQ3eD7N-gZjPLVUItrbzsrsk6ZE16h7RqpV3V9FaXC7KV1F0N68RtWRvhZV7BPTWdRzo3x2N3NwapSXB1Qke8ZCCN_sKbUkxoflZhKik3ZhW0G8Ye178no8CI-sarv3NAzuXxSAxYBBTO3FKwXVLi6qLEcHcGZSQQnm3Zu3fGxPgK",
-      "type": "track",
-      "artist": {
-        "id": 1191615
-      },
-      "album": {
-        "id": 7518196
-      },
-      "contributors": [
-        {
-          "id": 1191615,
-          "type": "artist",
-          "role": "Main"
-        },
-        {
-          "id": 383163,
-          "type": "artist",
-          "role": "Featured"
-        }
-      ]
-    },
-    {
-      "id": 75867426,
-      "readable": true,
-      "title": "C'est trop",
-      "title_short": "C'est trop",
-      "title_version": "",
-      "isrc": "FR2MX1300270",
-      "link": "https://www.deezer.com/track/75867426",
-      "share": "https://www.deezer.com/track/75867426?utm_source=deezer&utm_content=track-75867426&utm_term=0_1796823450&utm_medium=web",
-      "duration": 163,
-      "track_position": 13,
-      "disk_number": 1,
-      "rank": 621444,
-      "release_date": "2014-02-24",
-      "explicit_lyrics": true,
-      "explicit_content_lyrics": 1,
-      "explicit_content_cover": 0,
-      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/f/6/6/0/f66250f1580774f1c93d2bd97aafb4a1.mp3?hdnea=exp=1796824350~acl=/api/1/1/f/6/6/0/f66250f1580774f1c93d2bd97aafb4a1.mp3*~data=user_id=0,application_id=42~hmac=36c374784a876ade2a0ab8d6a7d937198aa487a6a70df73b4ae9532b499c90f9",
-      "bpm": 0,
-      "gain": -9.8,
-      "md5_image": "4b706cb4bc491163765f1daf29ce74ac",
-      "track_token": "AAAAAWsZWZprGnLaIZlB2ioieMSk5ZvqD2qjL4yHK0S5B_7rIzr49xVO8BdjUjAdhgwaBZ4_QKBDn1wfspcCARKPSRGcPnzUzE5q8eiNxNhXJF1zy_NUARn6XcfUhEqAvtHntJIkOB3uJO6kyqdobruiP-bR5eng3-6JyWBipWqv1Fu_f8T12PA_6Otb9cnknVxPgoScFXddVRBLq5vEqOkbnniVnht-rWNRN_Z7gbIVvpVVCIR0mmzEb-N64G7U2tmvBU8ZUZM3Klbl_6uecYd6z8J60DrBDz_Jd-udgeR47Z4A5aJ97LHdjLu_4pb93UmApjKWhnGX29HbsBBLY9jgp9pUefK_1jiLjmGOKjS-r4fjlZRTk2V_iVM651TtRjJ78Yb4JIx1K9ul_3XIADuE3WA1AOzmg9eokjywx-MrtsDLZVMdSBBclb7QGa-TzXutij-MoYtQjrAJaJmQfG47klYaSdzcvMhoaYYB0Mrs6fWvPV_4Bq_CtOOOySf51SDPthgcm0eMn_Xj6vmnFS5Gi_BI10BEM6U7-Zl6m81R",
-      "type": "track",
-      "artist": {
-        "id": 1191615
-      },
-      "album": {
-        "id": 7518196
-      },
-      "contributors": [
-        {
-          "id": 1191615,
-          "type": "artist",
-          "role": "Main"
-        }
-      ]
-    },
-    {
-      "id": 75867427,
-      "readable": true,
-      "title": "Audi volée",
-      "title_short": "Audi volée",
-      "title_version": "",
-      "isrc": "FR2MX1300220",
-      "link": "https://www.deezer.com/track/75867427",
-      "share": "https://www.deezer.com/track/75867427?utm_source=deezer&utm_content=track-75867427&utm_term=0_1796823450&utm_medium=web",
-      "duration": 208,
-      "track_position": 14,
-      "disk_number": 1,
-      "rank": 558075,
-      "release_date": "2014-02-24",
-      "explicit_lyrics": true,
-      "explicit_content_lyrics": 1,
-      "explicit_content_cover": 0,
-      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/a/2/f/0/a2faf9e385f597154b0f05ee1a555167.mp3?hdnea=exp=1796824350~acl=/api/1/1/a/2/f/0/a2faf9e385f597154b0f05ee1a555167.mp3*~data=user_id=0,application_id=42~hmac=d7b8e8b98aa632238b54f40fd0151c70d60a0c4d042ec4e6381cd3e7aece477c",
-      "bpm": 0,
-      "gain": -9.8,
-      "md5_image": "4b706cb4bc491163765f1daf29ce74ac",
-      "track_token": "AAAAAWsZWZprGnLaKQZhXJ03s723L-ffruu5ns5s_BvKoMJBUg94VsJBEL-gLsnmSvALlnGLJpAmMRXX-m50CD9IN-lzXHlzfY4_vLcCbed0dm1eJ4OX7c8xvL1HFrCjPXVmYxcNoSGSix5bxRV2DcWOAdH3AWHU5-R8eqpeER0XOFwqVSjwpnlextHV_iOL5i1HniBIhEeSBOPUwZJep5VyZlHjAMJErly-sMwix5HwZB22KNG9P1r03fNaisR3SfBtVKNMAJj9gGwEw0x1t2u831VLsaKQ_RPDixtm4O_z1HQWB5Na1JGTjaHLEq5nZlv8b2YmtwAUu1F5dYCbit17Ah_eZsrr9rRZEYDVT6sdXxASfGaakT5Iihh-YOuW0IODb-8PLDT9chIGNcbXw56N8VlDWZRhYs9gaEkKwh-yOOM4UR2f6bDbpZRH4zfAFVqv5Yse61ZP8HhJBs3fSIKzGu9evYxFs3plP_8Rjr_qgL-rbMtk1EHKt1jz2A",
-      "type": "track",
-      "artist": {
-        "id": 1191615
-      },
-      "album": {
-        "id": 7518196
-      },
-      "contributors": [
-        {
-          "id": 1191615,
-          "type": "artist",
-          "role": "Main"
-        },
-        {
-          "id": 1210800,
-          "type": "artist",
-          "role": "Featured"
-        }
-      ]
-    },
-    {
-      "id": 75867428,
-      "readable": true,
-      "title": "Tout seul",
-      "title_short": "Tout seul",
-      "title_version": "",
-      "isrc": "FR2MX1300230",
-      "link": "https://www.deezer.com/track/75867428",
-      "share": "https://www.deezer.com/track/75867428?utm_source=deezer&utm_content=track-75867428&utm_term=0_1796823450&utm_medium=web",
-      "duration": 148,
-      "track_position": 15,
-      "disk_number": 1,
-      "rank": 680900,
-      "release_date": "2014-02-24",
-      "explicit_lyrics": true,
-      "explicit_content_lyrics": 1,
-      "explicit_content_cover": 0,
-      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/3/1/3/0/313ea73e452d993d412c7f8f89a3c5ae.mp3?hdnea=exp=1796824350~acl=/api/1/1/3/1/3/0/313ea73e452d993d412c7f8f89a3c5ae.mp3*~data=user_id=0,application_id=42~hmac=18640c7d07108865e65e66124d9cea6dfb782a03108ea13895ef2ab1e36c2e04",
-      "bpm": 0,
-      "gain": -8.6,
-      "md5_image": "4b706cb4bc491163765f1daf29ce74ac",
-      "track_token": "AAAAAWsZWZprGnLacAp189kgwcuYDF2UwReNZC4PiOZqABmf_e3v408uFBz59YMqBkgiF4OWulztWw1rJhkqvgqo8UlWwCWT0A0jLcmjBu0vD8p8vNaUA818qzTZ34uvK0dmqW-3uOiCeujjCCTbfpUJvhBIK7TY62BdA2EUQJz2RQdlOWI-Fx_2cp8MRHU20W38aFJSA1jr9ykD-zxTp6sjBVrQe6juHypwFekuV9uosS3MoooEpeNiwPOe-Ypmv94oVRV9XwieU1-M1nGdrsh5JLM5i9iACfXYDKgtxlJt66eycSu1MPUk-TPG8nIg7dYCOnqHDC_3yIIceg-bUCFoSMF1hKsr3LSy7lRT2j7c-HKzU8Uh78YLXx5-5Vvc7ygkt4YlygeaiaskScZlDGVS6qzunFqsl7tOTdu03ikqV-SxTD29NT30y1xechr-ieKoFx2OAtFGhPdsWxOmGVTk24jXe1--as3PYtYlNdZYb0atcy1pNFokaZF8zQ",
-      "type": "track",
-      "artist": {
-        "id": 1191615
-      },
-      "album": {
-        "id": 7518196
-      },
-      "contributors": [
-        {
-          "id": 1191615,
-          "type": "artist",
-          "role": "Main"
-        }
-      ]
-    },
-    {
-      "id": 75867429,
-      "readable": true,
-      "title": "Le sang",
-      "title_short": "Le sang",
-      "title_version": "",
-      "isrc": "FR2MX1300240",
-      "link": "https://www.deezer.com/track/75867429",
-      "share": "https://www.deezer.com/track/75867429?utm_source=deezer&utm_content=track-75867429&utm_term=0_1796823450&utm_medium=web",
-      "duration": 283,
-      "track_position": 16,
-      "disk_number": 1,
-      "rank": 668061,
-      "release_date": "2014-02-24",
-      "explicit_lyrics": true,
-      "explicit_content_lyrics": 1,
-      "explicit_content_cover": 0,
-      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/3/0/d/0/30d95430137e3a664dd42ccba9180bd0.mp3?hdnea=exp=1796824350~acl=/api/1/1/3/0/d/0/30d95430137e3a664dd42ccba9180bd0.mp3*~data=user_id=0,application_id=42~hmac=b4b1cc019d2f32eb06d8ad5f4bc63dcb320320a0537de6238e0618385eb828a5",
-      "bpm": 0,
-      "gain": -10.6,
-      "md5_image": "4b706cb4bc491163765f1daf29ce74ac",
-      "track_token": "AAAAAWsZWZprGnLaTKjSrsyM1JqEV6tA9bus6SItUkMMAw_uyQK75Oe88eVREmt58EhYww3E1XCmfdTk1wfnsD3SglLDxbbo_3InyxHWVRd22lGtrmkWzeAPalg9_TSfgVEQoozin5JT9sP5jqZX9kR1pAnX5QDvjnw5MX3R-A0CCJmfoECLMgRB8RBQi8p4MQ3DXbLsaEGv8WFmNuLO8qkfWFYyUUioud4GGWv5AWBIjuHxM3-6eb1eJ70l64ZpnERBCtOno1BATzbq6ulpBaN6kwEQQxcuV4hpvshS65cxZMbnMiQ8clNNCvnJrCb22CKsrdN5f6YcXyyhHp2E8JwuFMSmS0arOUYLb9T-6sTnIR7U-G7mfoQpjjnnYImE5k02KqV4dpnOBsjPEtih6_yF7-ddWOryI9kwQDGmp3yB5yYFNlWybYkBn8hS7qM1DosH-ZodL2CehuxLd4RcNuPdPxzgfDaqcr_2gWss8UZ6Ux4a1v4Q7_0RnGltYw",
-      "type": "track",
-      "artist": {
-        "id": 1191615
-      },
-      "album": {
-        "id": 7518196
-      },
-      "contributors": [
-        {
-          "id": 1191615,
-          "type": "artist",
-          "role": "Main"
-        }
-      ]
-    },
-    {
-      "id": 75867430,
-      "readable": true,
-      "title": "Mon son vient d'ailleurs",
-      "title_short": "Mon son vient d'ailleurs",
-      "title_version": "",
-      "isrc": "FR2MX1300250",
-      "link": "https://www.deezer.com/track/75867430",
-      "share": "https://www.deezer.com/track/75867430?utm_source=deezer&utm_content=track-75867430&utm_term=0_1796823450&utm_medium=web",
-      "duration": 236,
-      "track_position": 17,
-      "disk_number": 1,
-      "rank": 605051,
-      "release_date": "2014-02-24",
-      "explicit_lyrics": true,
-      "explicit_content_lyrics": 1,
-      "explicit_content_cover": 0,
-      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/b/2/0/0/b206f783646a77d8b99bdd54c678dfcd.mp3?hdnea=exp=1796824350~acl=/api/1/1/b/2/0/0/b206f783646a77d8b99bdd54c678dfcd.mp3*~data=user_id=0,application_id=42~hmac=899d4d8b4ec8dc9d50a1b28e808f0dedbe59c77a1b784d5af4a4c3b218644be8",
+      "rank": 655117,
+      "release_date": "2020-04-10",
+      "explicit_lyrics": false,
+      "explicit_content_lyrics": 0,
+      "explicit_content_cover": 2,
+      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/2/2/4/0/224b234c967859739e277274ad68c192.mp3?hdnea=exp=1796919627~acl=/api/1/1/2/2/4/0/224b234c967859739e277274ad68c192.mp3*~data=user_id=0,application_id=42~hmac=fd9a7acf254100ac9691b9f805b585851029a428d736f70453420e1ed0b06f0f",
       "bpm": 0,
       "gain": -10,
-      "md5_image": "4b706cb4bc491163765f1daf29ce74ac",
-      "track_token": "AAAAAWsZWZprGnLaN-wJ-yfpxCrn8W0tC_UJqCkSUSlRj0L2qOHu1LZF5asqhu2BLmoQrfedMjT5WIkVr8DM5RecZlFQiC6D7FEgW_8_-ig2aUUdtIP6UydG7ty95m35qQL34Qz1D_tJ3NWV7lsdBcNsPvYO2cf99YFjXJvkigQZp9YdKaX4aTL_7P3iol0qUqrqsK45SKRw1Cb7W9JlLAZ-hkL_ru-XBfWDxCnfap9ldps6ADFRCJHgI0wLvHcfq4an6sbw3B8wH2e2L7WKnxSgR2eymTSh-2QQULH1lXT4uZ5j9C3VOQWCfMzCSBUcZUDpJVSiN3e1knb9czhUPGnZiGGg1Qa_322LrGVRiUIwfglbgUHzxOLxMLRXWRAJqxTzHy1qqMvr-O34XuUtrPtnRf8_zVlbXt-f6yEOtJ4yjsPnB_WX6JpzIfKNb1M8mkSo4ymdGAN-FL-FmefYPLk7wdRVkeBqfXGZ8OXmwI2CIjgs7L7KhWjneITPW36IbKp9t9Qaj_YEwoDhZQwFngV9Is9FpDyhOjVWIQ-I7NJ7",
+      "md5_image": "523ac3e61759f365b9306fc44dd53eea",
+      "track_token": "AAAAAWsazcdrG-cHN8sFrkZ3kW-jKMv9iWT4Ed1QxqRctoq0Bswja4cpX62fxyJepqf3WNTZv3s1yz2sqEDDkhtSfGucRXjS_NqsKOan6zK3um5ck66TN7q0C8Q2gN2AXG95NgVJ9o7X3zmOEhKRdBT6qV1rYsWFK8qI5Qmz4EI1o_7LlpuE0LCEIl9968rJ7mSLumARke-ThVJAj-X_rMMVT7TfTdz_cnEaHCdZBXq5mK8gfBQ88zqC7rxnc6a_i5nuIYjLG_K6y6cbCMYJ3mKgumtmOlswAWbOSGaUK-vNfWUl0llxuSPAxKaPwPbXGsMlsN7VzZg2ZeMr9Do4Tc68T_KAZylxG2_bDhRlOuJWg_Hs38JZEGkRKz0AAvV6aWB3V_nUXaxkjYrR6ZFpmPHTn68o8k44jYSjhFl5wxF656pBMIS6xSs85WMqmeTkg4PTD9KPusVIeBk4pI1zvDM440odBnE8vGrqW-ysrsZK-dzkcA",
       "type": "track",
       "artist": {
-        "id": 1191615
+        "id": 569
       },
       "album": {
-        "id": 7518196
+        "id": 139890932
       },
       "contributors": [
         {
-          "id": 1191615,
+          "id": 569,
+          "type": "artist",
+          "role": "Main"
+        }
+      ]
+    },
+    {
+      "id": 921027352,
+      "readable": true,
+      "title": "Why Are Sundays So Depressing",
+      "title_short": "Why Are Sundays So Depressing",
+      "title_version": "",
+      "isrc": "USRC11902732",
+      "link": "https://www.deezer.com/track/921027352",
+      "share": "https://www.deezer.com/track/921027352?utm_source=deezer&utm_content=track-921027352&utm_term=0_1796918727&utm_medium=web",
+      "duration": 275,
+      "track_position": 7,
+      "disk_number": 1,
+      "rank": 705619,
+      "release_date": "2020-04-10",
+      "explicit_lyrics": false,
+      "explicit_content_lyrics": 0,
+      "explicit_content_cover": 2,
+      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/4/5/c/0/45c65807a5ab648d2fb8895a09041712.mp3?hdnea=exp=1796919627~acl=/api/1/1/4/5/c/0/45c65807a5ab648d2fb8895a09041712.mp3*~data=user_id=0,application_id=42~hmac=1fb215d8804baa7c61194fabd747543f890ffac427b96f57d9ab20e019f31e46",
+      "bpm": 0,
+      "gain": -7.3,
+      "md5_image": "523ac3e61759f365b9306fc44dd53eea",
+      "track_token": "AAAAAWsazcdrG-cH1t2f-7WExYnyqHPGujtqDt35vALtJlmKNaM8j82jFs3ms2dVlNLSx7PWQX2ucme9x2e8uX3r3EyGvbBs518dm2KrHzvnz1VmqPKnQ5oRw8yek58UxoyL07MfHHoHk1HuI3omroBmzVEbdGRsOxZHyWYu9B7ZNr_tsKVN0hZ790Knlq4wpplff2gy1Jx9OIbtERjrAfwZoiIlrBzibLMRMDV5tzIVNOZ63kXXcEjg4b8skAJSF6iT7afWZylb3g4Qya7hB0JMElg7i18Ra5bIKAYXZURO9RlAMCDEKjmIRsx1DFNPWGj81f9Z0MQ9ztOB9YAbxFjb53lW_4zMffAXa8w4CK14DcI3Wubon569CO8YEWXC7z-A0P6n0y2o-XPnlHJVEwiezN97cz7dvqfClmbQrwlRkw-xN4o58buJAbOeVl7teynH4EYrr8ZVF3qULhM2HCvLnp2cbSoATGsRBsQT3qqxhXyKuQ",
+      "type": "track",
+      "artist": {
+        "id": 569
+      },
+      "album": {
+        "id": 139890932
+      },
+      "contributors": [
+        {
+          "id": 569,
+          "type": "artist",
+          "role": "Main"
+        }
+      ]
+    },
+    {
+      "id": 921027362,
+      "readable": true,
+      "title": "Not The Same Anymore",
+      "title_short": "Not The Same Anymore",
+      "title_version": "",
+      "isrc": "USRC11902733",
+      "link": "https://www.deezer.com/track/921027362",
+      "share": "https://www.deezer.com/track/921027362?utm_source=deezer&utm_content=track-921027362&utm_term=0_1796918727&utm_medium=web",
+      "duration": 337,
+      "track_position": 8,
+      "disk_number": 1,
+      "rank": 624296,
+      "release_date": "2020-04-10",
+      "explicit_lyrics": true,
+      "explicit_content_lyrics": 1,
+      "explicit_content_cover": 2,
+      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/4/0/a/0/40aa7e8b94fee5924ff97be42813ab91.mp3?hdnea=exp=1796919627~acl=/api/1/1/4/0/a/0/40aa7e8b94fee5924ff97be42813ab91.mp3*~data=user_id=0,application_id=42~hmac=7c4d87a107df79c785460fb84020a3feecdaa30af96b53f04b30c74f8cb3e09a",
+      "bpm": 0,
+      "gain": -6.7,
+      "md5_image": "523ac3e61759f365b9306fc44dd53eea",
+      "track_token": "AAAAAWsazcdrG-cH15uDAmTqqkgNRZCHhX2s056ohmTrfxIzQkPf9LtO6mSgHkCotwmHOdXPBJRVg2Fx2nGaX_CoUaA0Ah4BBY3CxECwZZIzApXfOw1_mlwhCzn7rMJQG3LDInDZ_tYdp046PqgRKVNt_sKl0SUhUJErh7zxVb9GBLk3-krj6HGHoxFLbMHeucZ1atTMmD7lnGFUyA1htOVh3SoTXvO3dq-MqFJWAywJWlTlJHnfgihK5VvYmSu3Cf0FbuiUmB9JpkMPz-xk31HsvxkFcazokKTs12FdoQpJWOOKRHpuNfxmq8yeKay4ehOYFVUsNMNKLmzZfvqk_0sELn364vrKBZ0GHbR5XJUTVpli8wZ_mehoUEh5e4uKgyBeny1epCb1j-HhOzJ_ldUyf4CSAHe8H3xlRGowF6LWsh4qx-YBfZzjJxBqqCwo4qypAt4WrU0B6HgRLyjUlqTnTem54938zzJpj_imt4dt09gSIw",
+      "type": "track",
+      "artist": {
+        "id": 569
+      },
+      "album": {
+        "id": 139890932
+      },
+      "contributors": [
+        {
+          "id": 569,
+          "type": "artist",
+          "role": "Main"
+        }
+      ]
+    },
+    {
+      "id": 921027372,
+      "readable": true,
+      "title": "Ode To The Mets",
+      "title_short": "Ode To The Mets",
+      "title_version": "",
+      "isrc": "USRC11902734",
+      "link": "https://www.deezer.com/track/921027372",
+      "share": "https://www.deezer.com/track/921027372?utm_source=deezer&utm_content=track-921027372&utm_term=0_1796918727&utm_medium=web",
+      "duration": 351,
+      "track_position": 9,
+      "disk_number": 1,
+      "rank": 841450,
+      "release_date": "2020-04-10",
+      "explicit_lyrics": true,
+      "explicit_content_lyrics": 1,
+      "explicit_content_cover": 2,
+      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/9/c/1/0/9c16b85fa000f69eb4be0b1cd22c159f.mp3?hdnea=exp=1796919627~acl=/api/1/1/9/c/1/0/9c16b85fa000f69eb4be0b1cd22c159f.mp3*~data=user_id=0,application_id=42~hmac=c4c59e592f49990cef8a78c4d4b7c32949ea839b2712097f0c51baa022414392",
+      "bpm": 0,
+      "gain": -7.5,
+      "md5_image": "523ac3e61759f365b9306fc44dd53eea",
+      "track_token": "AAAAAWsazcdrG-cHsAiqkeo9QlJiIMB-IRqeMIxcM7WczUkpTOC6_P5kMosCVEnKeUuvmxRg2oSmGmVPga4N05cYrt5egNsKbcRZBZKT-BOv1D51Tb6QX5ePa6hpa5WDGLqVKKi-ypNls5iE6M-j3bOfvSmVlrlLFL5Nj8uz1diuWSfwycHaB9nKeK97PEBlt3GC_wBZ5VoJUcYeKg5Ammx4gl57lGSoaVinBtyk5kxcf4UriJ4S6Requ6zByUgGp41Fk9McfKBq8LNkdofwXtcgAVXAsiKLBIYn8TdQ4gM3duRfqiZXq1DFAoFtxgDO0frHEI1ZF4YnG0Z2Vhj5DToxGZTsEiCxXxUCShEc9zQRsncak-ySuoST5b5Txfqm-u-2EpDW2mNZ1CjLcMP55eovaXPSQTiXmBn15Va0rW4S90npmjz9m-haYC7jaaA6x6ofz9tjFs2XV-TPUwlaZh8k80WizuRz_p1iwcapLNPX4bbtVQ",
+      "type": "track",
+      "artist": {
+        "id": 569
+      },
+      "album": {
+        "id": 139890932
+      },
+      "contributors": [
+        {
+          "id": 569,
+          "type": "artist",
+          "role": "Main"
+        }
+      ]
+    },
+    {
+      "id": 89572411,
+      "readable": true,
+      "title": "Emmenez-moi",
+      "title_short": "Emmenez-moi",
+      "title_version": "",
+      "isrc": "FRZ116700340",
+      "link": "https://www.deezer.com/track/89572411",
+      "share": "https://www.deezer.com/track/89572411?utm_source=deezer&utm_content=track-89572411&utm_term=0_1796918727&utm_medium=web",
+      "duration": 211,
+      "track_position": 1,
+      "disk_number": 1,
+      "rank": 942714,
+      "release_date": "2014-11-17",
+      "explicit_lyrics": false,
+      "explicit_content_lyrics": 0,
+      "explicit_content_cover": 0,
+      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/e/d/5/0/ed5f355f571d3088d9903c33477aef53.mp3?hdnea=exp=1796919627~acl=/api/1/1/e/d/5/0/ed5f355f571d3088d9903c33477aef53.mp3*~data=user_id=0,application_id=42~hmac=318a000b4c4c9438bad30e85c4cc4f2cd4e5d15519564bb059ea3e6adca64694",
+      "bpm": 106.56,
+      "gain": -10.1,
+      "md5_image": "fe30e29fd9cf285df42d9c32ab18df26",
+      "track_token": "AAAAAWsazcdrG-cH0xmGcIFYp9nzQcDkDbjtevpdzvhXtkqAXXQZg45n-jUoyDYbaUlQOT6Krs9ci6z-0IYk7Cmw_pTlaXvokjBDQJoz9k_2Rg5fh1sjBhkS-ZrHPxwZOAJYfNtYoppfbMQ22uTcPR2KsTXBuC8pjq0JFZjSHV2BW-l4dpWphGggaIUUHsmgox2Tu6gwPf1MA2d0IJMd7xmgHC7VE__J28Td6VeVRQBnBK--78-Ls_XvwLfQkBDI5pZiQlguMk9bqlHa5aqz7BtkWQOZ94bj42xZ3yetbM8qwt5DNj2KYcOV7VU4_xwodgFqh4bZO9HlLo42rNPWii5VqWzyTXWVqjFI5FwebVRxsDA6DTBb_BiTSjapnFZaS9JcT6_1_TsoqMRN2d4XuMSDBysxkoJsC9DYajgNqIqC787pMUw5B3w",
+      "type": "track",
+      "artist": {
+        "id": 1001
+      },
+      "album": {
+        "id": 9070779
+      },
+      "contributors": [
+        {
+          "id": 1001,
+          "type": "artist",
+          "role": "Main"
+        }
+      ]
+    },
+    {
+      "id": 89572413,
+      "readable": true,
+      "title": "Éteins la lumière",
+      "title_short": "Éteins la lumière",
+      "title_version": "",
+      "isrc": "FRZ116700360",
+      "link": "https://www.deezer.com/track/89572413",
+      "share": "https://www.deezer.com/track/89572413?utm_source=deezer&utm_content=track-89572413&utm_term=0_1796918727&utm_medium=web",
+      "duration": 174,
+      "track_position": 2,
+      "disk_number": 1,
+      "rank": 287253,
+      "release_date": "2014-11-17",
+      "explicit_lyrics": false,
+      "explicit_content_lyrics": 0,
+      "explicit_content_cover": 0,
+      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/1/9/7/0/1973f3b36fb9bdbdfe7d1010dc7eaab7.mp3?hdnea=exp=1796919627~acl=/api/1/1/1/9/7/0/1973f3b36fb9bdbdfe7d1010dc7eaab7.mp3*~data=user_id=0,application_id=42~hmac=8f4b6b40b72d0ad66067aa8e70a74a0e966b90cd3a17ff49ffdebff4c9842686",
+      "bpm": 100.84,
+      "gain": -11,
+      "md5_image": "fe30e29fd9cf285df42d9c32ab18df26",
+      "track_token": "AAAAAWsazcdrG-cHf7Jl3xm1YnA0y02XfFzgVWnO7ieuZJK-kmlq3HvxBWcL62_r1TAZeoqF6Iw4gmLq_-btleYJKOijaIe5rEqALgR-KMIfur1mwDfBOZHvGr6ceAqpP4A2iILhlvc6TPlyWH03Uqf_QBacu6dpe496QDBDEX2h7yj3nRvDQ-cDL7UPsfaFWK-NNAmBWwsRz9g4RbITGyji1Ut3XmZV-cZ0oHdF1sUa-6gyZv9027sCV82tvChN83qhRMLt8D2xAhENjVledz1eAfrUePiarUkhUxU_JTztgJf0dhLpU8nqpSD9UpwlCQsxHkPju3fVZd_XMI_eWSjB-qf1CRfVdfg0twjkFcpXpfwZuGP6CgECMXZbT7NrgmLoO5Lr",
+      "type": "track",
+      "artist": {
+        "id": 1001
+      },
+      "album": {
+        "id": 9070779
+      },
+      "contributors": [
+        {
+          "id": 1001,
+          "type": "artist",
+          "role": "Main"
+        }
+      ]
+    },
+    {
+      "id": 89572415,
+      "readable": true,
+      "title": "Adieu",
+      "title_short": "Adieu",
+      "title_version": "",
+      "isrc": "FRZ116700300",
+      "link": "https://www.deezer.com/track/89572415",
+      "share": "https://www.deezer.com/track/89572415?utm_source=deezer&utm_content=track-89572415&utm_term=0_1796918727&utm_medium=web",
+      "duration": 212,
+      "track_position": 3,
+      "disk_number": 1,
+      "rank": 252578,
+      "release_date": "2014-11-17",
+      "explicit_lyrics": false,
+      "explicit_content_lyrics": 0,
+      "explicit_content_cover": 0,
+      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/6/f/c/0/6fc1645ea770550a9fbba0320a2e4773.mp3?hdnea=exp=1796919627~acl=/api/1/1/6/f/c/0/6fc1645ea770550a9fbba0320a2e4773.mp3*~data=user_id=0,application_id=42~hmac=b7d759702cbc8292a253ad5228da98158b2271cf0eab242333b9b50beb64cd57",
+      "bpm": 85.07,
+      "gain": -10.8,
+      "md5_image": "fe30e29fd9cf285df42d9c32ab18df26",
+      "track_token": "AAAAAWsazcdrG-cHeMvGJzp1wkw3tXIMicmoH8Vim5Y0tdNfUUBqPvFAhFnQXTYgP5JhD2N-Ne_uyGt3bHwBNszo5y75ENZ5ys6aYlEJGoqArXktS53lQs_LEKaQdjviCYkVVdimTHx9JtBAMIlLiohssZKMt5LfmkG9Yux_toMToELbNMZT8SzvAX1MMFNBlHXZ5pDU64Au43cR_1VNGXhrHMVMmuY-9sppSLDCji7LOZj868g6FoGY9UPlWMpTghs4VHhdYc0C-17c4gsldVgittDg1dXC9TC_exg_AdlbB31KM9I5Ve9UwdynQFC8H85plUihUBXJ3snjKEJKkLGfPeb5h9ZfRpYjGDHr-2jyLba-_70Z7iHunfaAOrvsAV6fSKnW",
+      "type": "track",
+      "artist": {
+        "id": 1001
+      },
+      "album": {
+        "id": 9070779
+      },
+      "contributors": [
+        {
+          "id": 1001,
+          "type": "artist",
+          "role": "Main"
+        }
+      ]
+    },
+    {
+      "id": 89572417,
+      "readable": true,
+      "title": "Un jour",
+      "title_short": "Un jour",
+      "title_version": "",
+      "isrc": "FRZ116700440",
+      "link": "https://www.deezer.com/track/89572417",
+      "share": "https://www.deezer.com/track/89572417?utm_source=deezer&utm_content=track-89572417&utm_term=0_1796918727&utm_medium=web",
+      "duration": 145,
+      "track_position": 4,
+      "disk_number": 1,
+      "rank": 192198,
+      "release_date": "2014-11-17",
+      "explicit_lyrics": false,
+      "explicit_content_lyrics": 0,
+      "explicit_content_cover": 0,
+      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/2/f/a/0/2facc0169d36928a0a8bd3a02d5801a0.mp3?hdnea=exp=1796919627~acl=/api/1/1/2/f/a/0/2facc0169d36928a0a8bd3a02d5801a0.mp3*~data=user_id=0,application_id=42~hmac=69efe2a85494299481f2e339c7ce7d468464e4ca8735f8f2f4dacd582a5b2a27",
+      "bpm": 112.04,
+      "gain": -10.4,
+      "md5_image": "fe30e29fd9cf285df42d9c32ab18df26",
+      "track_token": "AAAAAWsazcdrG-cHz6A9eLBH8Cfsd99q44a2USnKORaQfXOFjTk4HfAO4FWcpXZLB2Q4EwTZmnOzf-hwBKiodqG1b-4IwMfpr-Pg3l-i-xZRcEghsJdbS3CMV4oTKTOGDucDgU_n9VpXnytOwUWYmIoxVwJcs0LDP6nBA_pLeWxJX9rvjXY30Gw5-VgH8jdfAlM8pXOtOev1m7N8Mo5MDyvXEleFMW7G5VEOo2ymaX565bWv75TfhsN480TfXWSGPSxBrpZZJRnSVGyb9v76h1E_YK4OhANwVTuhMpx_PL0RFYYZpVzC1ffpQwodh1e8fseoIMQY7HqWBelNcgwcgpAsMezxkgIydlfgqz9d8jZgxkaRXWMyZ4kDpmt5bFeQp4s24q7t",
+      "type": "track",
+      "artist": {
+        "id": 1001
+      },
+      "album": {
+        "id": 9070779
+      },
+      "contributors": [
+        {
+          "id": 1001,
+          "type": "artist",
+          "role": "Main"
+        }
+      ]
+    },
+    {
+      "id": 89572419,
+      "readable": true,
+      "title": "Les vertes années",
+      "title_short": "Les vertes années",
+      "title_version": "",
+      "isrc": "FRZ116700410",
+      "link": "https://www.deezer.com/track/89572419",
+      "share": "https://www.deezer.com/track/89572419?utm_source=deezer&utm_content=track-89572419&utm_term=0_1796918727&utm_medium=web",
+      "duration": 137,
+      "track_position": 5,
+      "disk_number": 1,
+      "rank": 186153,
+      "release_date": "2014-11-17",
+      "explicit_lyrics": false,
+      "explicit_content_lyrics": 0,
+      "explicit_content_cover": 0,
+      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/1/8/7/0/187fdafe1823df1e200181cbba9b3099.mp3?hdnea=exp=1796919627~acl=/api/1/1/1/8/7/0/187fdafe1823df1e200181cbba9b3099.mp3*~data=user_id=0,application_id=42~hmac=616ba7636dbc2de29cc00216ff1ed78170299440a500442b44fdeeb1194a9959",
+      "bpm": 108.51,
+      "gain": -11.2,
+      "md5_image": "fe30e29fd9cf285df42d9c32ab18df26",
+      "track_token": "AAAAAWsazcdrG-cH77Tnmzq_4t0R6ey-EiXkhNq6t1RNRJfw_czQ4u1iocUCqaHL_omc_jneGThpt-q8-eXpHxUCtUDDL4VdanVM-o0YESu-88lKcrxAdB5p7e0udfkvYs9eLVczJwerNDNT-emcw0HOmV8HbFFgB-hNXqEXx04bd8mjBYiqSjL6f6GyUpNS97uDxmzC2tuJk5DUROjNuiErwqwfq-DS1lo2vYyEtdhi7g1d9TOS4W4AunT4hIE0CdAelIIi-_zRIEZYd6wlWWebHbdZJ-DinDp4JbjNAQ3aOTAyElPN8S2Co8VVpKQSjo0FSwzIOnU137qcdzxAkflGSJpHb3GF-x0lXg-ebMVzTkevRjzoFgkx7aScSqvPJLPiw1uy",
+      "type": "track",
+      "artist": {
+        "id": 1001
+      },
+      "album": {
+        "id": 9070779
+      },
+      "contributors": [
+        {
+          "id": 1001,
+          "type": "artist",
+          "role": "Main"
+        }
+      ]
+    },
+    {
+      "id": 89572421,
+      "readable": true,
+      "title": "Je reviens Fanny",
+      "title_short": "Je reviens Fanny",
+      "title_version": "",
+      "isrc": "FRZ116700390",
+      "link": "https://www.deezer.com/track/89572421",
+      "share": "https://www.deezer.com/track/89572421?utm_source=deezer&utm_content=track-89572421&utm_term=0_1796918727&utm_medium=web",
+      "duration": 157,
+      "track_position": 6,
+      "disk_number": 1,
+      "rank": 192199,
+      "release_date": "2014-11-17",
+      "explicit_lyrics": false,
+      "explicit_content_lyrics": 0,
+      "explicit_content_cover": 0,
+      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/7/8/9/0/78919cf0a00e8b582cb2d7be0ebcf009.mp3?hdnea=exp=1796919627~acl=/api/1/1/7/8/9/0/78919cf0a00e8b582cb2d7be0ebcf009.mp3*~data=user_id=0,application_id=42~hmac=cff78a283b9c4060bd0d906b16375fd878e82b381af28c410cdf27d62756ce81",
+      "bpm": 183.75,
+      "gain": -9.9,
+      "md5_image": "fe30e29fd9cf285df42d9c32ab18df26",
+      "track_token": "AAAAAWsazcdrG-cHUymLUi2EGoBwhTkDwISgvaGypVENAltZ949bhPThquSdUfIaY5ZTr6qeWgpZdOCjx8Jl_d3yIWD85l6a5U5Ap-6esnNoT_MMBVbT7pDgkGWs5PmkB_rFB8EdctK67bX5t16JAZv3kLsm3WKnaI2-HexI-Ca_v3SKCS0n2ZogE327C2b6hYuAtdRbds7zp4Jqm5I1uZwOD7mS6HHo5vOJ8pUjWpq7cbT0BKUwfbkoWLbfxkrtrlM61VSgTu8uwWq3t94MiGym_pkgdZmGFc2tkHqQ9wI35DIDmBytmCeAsj5t0dXpnMQURdkG19wTYi7Lezuya_zk0-i7QQK4_RxI7u9tYdCIUPWC50n2BIb6s0ljlYG4z9Ql6LSzooiy8EPtBW_WCeLPELdfwDZfxfiUPNJbIf0IT-pUhc8J30U",
+      "type": "track",
+      "artist": {
+        "id": 1001
+      },
+      "album": {
+        "id": 9070779
+      },
+      "contributors": [
+        {
+          "id": 1001,
+          "type": "artist",
+          "role": "Main"
+        }
+      ]
+    },
+    {
+      "id": 89572423,
+      "readable": true,
+      "title": "Yérushalaïm",
+      "title_short": "Yérushalaïm",
+      "title_version": "",
+      "isrc": "FRZ116700460",
+      "link": "https://www.deezer.com/track/89572423",
+      "share": "https://www.deezer.com/track/89572423?utm_source=deezer&utm_content=track-89572423&utm_term=0_1796918727&utm_medium=web",
+      "duration": 134,
+      "track_position": 7,
+      "disk_number": 1,
+      "rank": 224816,
+      "release_date": "2014-11-17",
+      "explicit_lyrics": false,
+      "explicit_content_lyrics": 0,
+      "explicit_content_cover": 0,
+      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/d/d/f/0/ddf382c7c6b167d34fbea2c492e14dfc.mp3?hdnea=exp=1796919627~acl=/api/1/1/d/d/f/0/ddf382c7c6b167d34fbea2c492e14dfc.mp3*~data=user_id=0,application_id=42~hmac=a4e988b5011e7f6dfbc872a266b98412f28691e8e653bf3e3ad966964fd00dc7",
+      "bpm": 87.04,
+      "gain": -10.2,
+      "md5_image": "fe30e29fd9cf285df42d9c32ab18df26",
+      "track_token": "AAAAAWsazcdrG-cHNr-8kVpZJOQSV-YDyuOHyErO2Afa5jAkPPfbIiVVE-TEc3Z_RJHXTaqeQb5ztHzxRXyairVdoGRHsJIzgb5AtbDz4JxSiUZKCiJjRFb_7RiK6ul8BdmzGzCPGEWTrc8CIB58qRO9G1TLUvrZWT8s9qE36qDmNK77lafG_7bniQRcFd9ySbJ1YjA3HDeANhPZIhvHgj2zB77buIPYLmVjmGCu9TF2S3hc9pGfm_hZSUeiYwoe7H2sHZ2lwjhbZonTy6gzBSswugMfJHyHPNHIhWA4l-z52opVn4hNU1j7p55SCmwUu2wHS8RUzvBDGAuFlzCDiKVGGxFLjFd1GB_ixvC8Bww-1hygn-Yi5-OO3B_h469D5UaSQj8Iub1M1Tu2Lvz9SSzdar-AfZPLp1YhrgCJttiKVaf5CYzfCAM",
+      "type": "track",
+      "artist": {
+        "id": 1001
+      },
+      "album": {
+        "id": 9070779
+      },
+      "contributors": [
+        {
+          "id": 1001,
+          "type": "artist",
+          "role": "Main"
+        }
+      ]
+    },
+    {
+      "id": 89572425,
+      "readable": true,
+      "title": "Entre nous",
+      "title_short": "Entre nous",
+      "title_version": "",
+      "isrc": "FRZ116700530",
+      "link": "https://www.deezer.com/track/89572425",
+      "share": "https://www.deezer.com/track/89572425?utm_source=deezer&utm_content=track-89572425&utm_term=0_1796918727&utm_medium=web",
+      "duration": 157,
+      "track_position": 8,
+      "disk_number": 1,
+      "rank": 903979,
+      "release_date": "2014-11-17",
+      "explicit_lyrics": false,
+      "explicit_content_lyrics": 0,
+      "explicit_content_cover": 0,
+      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/d/3/0/0/d30190b0d4eb7470d95f1145e953369c.mp3?hdnea=exp=1796919627~acl=/api/1/1/d/3/0/0/d30190b0d4eb7470d95f1145e953369c.mp3*~data=user_id=0,application_id=42~hmac=c02dae07a17975ee69d95884e6e2c4f909e02467cc6cb82f6e4bc4da894df179",
+      "bpm": 87.22,
+      "gain": -10.1,
+      "md5_image": "fe30e29fd9cf285df42d9c32ab18df26",
+      "track_token": "AAAAAWsazcdrG-cHq8ApQdswMMLFTIJgrUaifdnHg8I4BA5N8lLo6WWThh5R_eAMfTfmAc7Cps-ygvvnHqVdu0qSRx0n4utlWcCVnlKgX4hW0QPeTv3vW4bdu3-_thQPz4GSGv7D9yWQru4LIf-hLr7t-RCSVPuAM3A30G-5mdptMYTMx5oE47uoLxsy-IllHIIeR6m7xSMYVh544Wtze5Mf4Dul-2yP6IeY3MF9BH4rh9FJs-2UEXxgP2v7ei1-8QGphPr-XKI8kdMeoQEiGilqJH_q4_8NKZfjto08ZToWN6OgIMk6u5WtS2gYnLZppo6J87Rk7ZimqKqq4ByfIiVGM7CVTguh5rzDU89qfRO9hr80DkhzZo5ocShD0VS5k7jPuXaP",
+      "type": "track",
+      "artist": {
+        "id": 1001
+      },
+      "album": {
+        "id": 9070779
+      },
+      "contributors": [
+        {
+          "id": 1001,
+          "type": "artist",
+          "role": "Main"
+        }
+      ]
+    },
+    {
+      "id": 89572427,
+      "readable": true,
+      "title": "J'aimerais",
+      "title_short": "J'aimerais",
+      "title_version": "",
+      "isrc": "FRZ116700380",
+      "link": "https://www.deezer.com/track/89572427",
+      "share": "https://www.deezer.com/track/89572427?utm_source=deezer&utm_content=track-89572427&utm_term=0_1796918727&utm_medium=web",
+      "duration": 130,
+      "track_position": 9,
+      "disk_number": 1,
+      "rank": 179737,
+      "release_date": "2014-11-17",
+      "explicit_lyrics": false,
+      "explicit_content_lyrics": 0,
+      "explicit_content_cover": 0,
+      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/d/7/5/0/d7511e26ea856a1b23e5d30da7a859c7.mp3?hdnea=exp=1796919627~acl=/api/1/1/d/7/5/0/d7511e26ea856a1b23e5d30da7a859c7.mp3*~data=user_id=0,application_id=42~hmac=3c8e94438e52284bf76bf30c82888ad9ed1646352efa39845d47b7a39c86cc66",
+      "bpm": 121.96,
+      "gain": -9.5,
+      "md5_image": "fe30e29fd9cf285df42d9c32ab18df26",
+      "track_token": "AAAAAWsazcdrG-cHUd3CYCFFPVMC1zCyzw0IOSCxp1rLdx5fPf_gEFuPDuzQrPRreOLjVPVUb3ledqebv-Pke7esavyoOg5bFNWHeEbq6oor13nbiz29rUPHuuyd1ad-vy7ahWdiCdHao9GrjJaVOAluluEhpayC2w-Y0xwgdZ5ZFKQT8kCtcQklOmjbtbOw1uAv5tgxwufYmtDmTRDrUFqaulixlYb1TuHY1k76bCeuXShZWQCr1jeQMpES7qc6qq5n7k7QZUlq4-QJG1F5RYNfgv47TppfIXvCJ-cOYcbyiAI22xi6xSoEAu9Ng3LfGCwKXC-FBiFeVueWR3W5EtwUPoQAF4rv54hvgmMoZORi0OeIjnaQvd0VP9tNIeeEKc_aTErf",
+      "type": "track",
+      "artist": {
+        "id": 1001
+      },
+      "album": {
+        "id": 9070779
+      },
+      "contributors": [
+        {
+          "id": 1001,
+          "type": "artist",
+          "role": "Main"
+        }
+      ]
+    },
+    {
+      "id": 89572429,
+      "readable": true,
+      "title": "Il te faudra bien revenir",
+      "title_short": "Il te faudra bien revenir",
+      "title_version": "",
+      "isrc": "FRZ116700370",
+      "link": "https://www.deezer.com/track/89572429",
+      "share": "https://www.deezer.com/track/89572429?utm_source=deezer&utm_content=track-89572429&utm_term=0_1796918727&utm_medium=web",
+      "duration": 158,
+      "track_position": 10,
+      "disk_number": 1,
+      "rank": 177133,
+      "release_date": "2014-11-17",
+      "explicit_lyrics": false,
+      "explicit_content_lyrics": 0,
+      "explicit_content_cover": 0,
+      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/4/4/8/0/448b001675566fa3806167f89c0190a8.mp3?hdnea=exp=1796919627~acl=/api/1/1/4/4/8/0/448b001675566fa3806167f89c0190a8.mp3*~data=user_id=0,application_id=42~hmac=b9f75c34529b6eb94a8104afdd6cb176e867fc135146058be7685a367ecf3d49",
+      "bpm": 112.65,
+      "gain": -10.3,
+      "md5_image": "fe30e29fd9cf285df42d9c32ab18df26",
+      "track_token": "AAAAAWsazcdrG-cHoKJdJxxzzU5UpeRFAO9jmBTV13GmliR-ABX04b_1DBJWQVRi8FaOQQsgMhmOw5eadOfEy1XAntgp-E17bk3HKbRYN7Qbe0-xk7OpvcNvQHr6woVzNvJz1BuDJ4BswfD0c4IsMsouSSumURmrOzPa9NjJvtVk9QNRrDjFrhUc5itqzYCJZISAv_0DsQgj7CCyzDvhgMHAHf99aTxNSsP5rJSM2BsGlLvDoqkmw6oP_P1WgT5xQ-3gJnaGvVW_xV3r9f0D81cpLpi-XkqT1eJIB-uv7TJ-2M0sBDOaRU5QsLX3uYhrhijH3_x_ih0AD1vh7NSKsiRSniWqiRfOxENNgNp80EnX1zEEzFzTXE3kQvdcgPcrM_ap6V-P",
+      "type": "track",
+      "artist": {
+        "id": 1001
+      },
+      "album": {
+        "id": 9070779
+      },
+      "contributors": [
+        {
+          "id": 1001,
+          "type": "artist",
+          "role": "Main"
+        }
+      ]
+    },
+    {
+      "id": 89572431,
+      "readable": true,
+      "title": "Au voleur",
+      "title_short": "Au voleur",
+      "title_version": "",
+      "isrc": "FRZ116700310",
+      "link": "https://www.deezer.com/track/89572431",
+      "share": "https://www.deezer.com/track/89572431?utm_source=deezer&utm_content=track-89572431&utm_term=0_1796918727&utm_medium=web",
+      "duration": 175,
+      "track_position": 11,
+      "disk_number": 1,
+      "rank": 208208,
+      "release_date": "2014-11-17",
+      "explicit_lyrics": false,
+      "explicit_content_lyrics": 0,
+      "explicit_content_cover": 0,
+      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/8/a/7/0/8a7930dfd731fa78cb83315fbe83d423.mp3?hdnea=exp=1796919627~acl=/api/1/1/8/a/7/0/8a7930dfd731fa78cb83315fbe83d423.mp3*~data=user_id=0,application_id=42~hmac=a36fe0bd4bd93e57b2ee3cb58d201723f31abb85d42fc477c8cf7c62798f9e64",
+      "bpm": 154.27,
+      "gain": -9.4,
+      "md5_image": "fe30e29fd9cf285df42d9c32ab18df26",
+      "track_token": "AAAAAWsazcdrG-cHFzqW6PEHwtP7ggXyy9sA3a6eSrrv3i0WjYggRdmZI7n9_vW88--c71llnTD76PeZrgJVqqqtJ6V9TD4Uxa1Rkk9zGAaXN8zFK-cKKKlnXEUizFj1TQZ9OKEm9eQOZ901dGo6abacOsQZGjiFkk9kcSWGbmxDGLzgh_5q3lgX6O7p4YCugvpD-6ilGzLnxFK_CeQvMUL0sEsdQpy_gIShpimX37KQ25DBuOrBSB_xbT-MLatghaBQ2pCHSqsvCXNxvX_j9MC7MgGCWWYqfa3uFp1R_knjfcx1pryHd7IQg5_k7QHeCpILU3ft93THoYE4zoejnbgd2GcrIAxXGU8YwI9YFFUSUdVjTwRqD70zqGzpYIsoKu69Dqf9",
+      "type": "track",
+      "artist": {
+        "id": 1001
+      },
+      "album": {
+        "id": 9070779
+      },
+      "contributors": [
+        {
+          "id": 1001,
+          "type": "artist",
+          "role": "Main"
+        }
+      ]
+    },
+    {
+      "id": 89572433,
+      "readable": true,
+      "title": "Tout s'en va",
+      "title_short": "Tout s'en va",
+      "title_version": "",
+      "isrc": "FRZ116700420",
+      "link": "https://www.deezer.com/track/89572433",
+      "share": "https://www.deezer.com/track/89572433?utm_source=deezer&utm_content=track-89572433&utm_term=0_1796918727&utm_medium=web",
+      "duration": 204,
+      "track_position": 12,
+      "disk_number": 1,
+      "rank": 325468,
+      "release_date": "2014-11-17",
+      "explicit_lyrics": false,
+      "explicit_content_lyrics": 0,
+      "explicit_content_cover": 0,
+      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/c/2/9/0/c29ed9fd843ffcddf874af0257d91d48.mp3?hdnea=exp=1796919627~acl=/api/1/1/c/2/9/0/c29ed9fd843ffcddf874af0257d91d48.mp3*~data=user_id=0,application_id=42~hmac=e1285f36196ac8417908d04cccde42d5363ec7417d4852f02b9d39c863a5b7db",
+      "bpm": 143.55,
+      "gain": -9.7,
+      "md5_image": "fe30e29fd9cf285df42d9c32ab18df26",
+      "track_token": "AAAAAWsazcdrG-cHkob3dl1w-FSWp6PYREgIswVy1bKDWYcvMjXvz7N-bvLq3_nB_GA2C703krCMyJ9ff29UL2eh_ee5bI0dkGyC0tcPpeFOsTrV-ucoqU8Tlz-1TeiwlTh_9l3rv0tM1s9xagxdEvnpZDggJAzW5bcozDDRw6B7UIl_p4eBQ_ROmYvGwW0G0eYaz4jFoPzyeUD0KXCgurmAF1hvxLdh9dpKzofwjTt5AykI0imgKYIRE7JM-tVAUrVJxt9MAJgwU9I4OV8rGUOL4IWU1FPtPkPRtFZyd1VC4m6fLxMmHppOuTtiz6avdgUX08pzcqBI3DvMbzPI8UlVYTTbG_Dxk2CKErSpt-MOYMUxM7nQHrI9haHNSB8H1No91Z1_IHBGHg-5OCYx2CQOEkG0ZXoKDrSbglj3Z7Z_8nIsoj5ZTMA",
+      "type": "track",
+      "artist": {
+        "id": 1001
+      },
+      "album": {
+        "id": 9070779
+      },
+      "contributors": [
+        {
+          "id": 1001,
+          "type": "artist",
+          "role": "Main"
+        }
+      ]
+    },
+    {
+      "id": 2293788,
+      "readable": true,
+      "title": "Easy Skanking",
+      "title_short": "Easy Skanking",
+      "title_version": "",
+      "isrc": "USIR27800257",
+      "link": "https://www.deezer.com/track/2293788",
+      "share": "https://www.deezer.com/track/2293788?utm_source=deezer&utm_content=track-2293788&utm_term=0_1796918727&utm_medium=web",
+      "duration": 178,
+      "track_position": 1,
+      "disk_number": 1,
+      "rank": 422842,
+      "release_date": "2001-08-06",
+      "explicit_lyrics": false,
+      "explicit_content_lyrics": 0,
+      "explicit_content_cover": 0,
+      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/3/6/a/0/36ac985daffedc375f76698f021812e0.mp3?hdnea=exp=1796919627~acl=/api/1/1/3/6/a/0/36ac985daffedc375f76698f021812e0.mp3*~data=user_id=0,application_id=42~hmac=f7a24f669fd4fd5fd835f9e1792e425f33bf2d982eb5b93e32f85324604c90ac",
+      "bpm": 126.4,
+      "gain": -11.8,
+      "md5_image": "6367879e2e914efb1a5e546c7492ca0f",
+      "track_token": "AAAAAWsazcdrG-cHKZ8o1-3uwNO_sZF9FWW55I-NssxHUUa1hAc9fHNSrXqbgvPC1ahxSEyFCrsaSv1Na6IJvUg_MvMisi65yzgWOiFQEOANW6Tu-_9IoEjOvah_UxCAGMHEGb6POrs5J38CMNki6p5nIItjNjcV3e5vHB-g0P8Pzb6n-FlG0lVvsDASYR5awRSc_DFDgMbIr5D14f9aMPJiPoLIj2Trdtpq50PG_taoKC1boHFLTYpalqxVL7JUcYFvZzfLYVrwy5LuX9byYj8zPFuTm5OD9i41sQOKc4auHDbvqTzuF-EnhYNg9BF6ccVgiyZQkaBGzFBeCqQUN3kU59h_bwKJh8zBDVSoW9hlLeOGJD8kHIMMKX5QO8CSFla7sDw-oka03-9xTg_RRXSvSoGraNCjRdZsYqaQwn0DNv2QdAhZAjrnKir4MDbbfV2FFeXEkHeg8LA-2bd08zMqTALqdtn2fJSjEQ",
+      "type": "track",
+      "artist": {
+        "id": 719
+      },
+      "album": {
+        "id": 228718
+      },
+      "contributors": [
+        {
+          "id": 719,
+          "type": "artist",
+          "role": "Main"
+        }
+      ]
+    },
+    {
+      "id": 2293790,
+      "readable": true,
+      "title": "Kaya",
+      "title_short": "Kaya",
+      "title_version": "",
+      "isrc": "USIR27800258",
+      "link": "https://www.deezer.com/track/2293790",
+      "share": "https://www.deezer.com/track/2293790?utm_source=deezer&utm_content=track-2293790&utm_term=0_1796918727&utm_medium=web",
+      "duration": 195,
+      "track_position": 2,
+      "disk_number": 1,
+      "rank": 509400,
+      "release_date": "2001-08-06",
+      "explicit_lyrics": false,
+      "explicit_content_lyrics": 0,
+      "explicit_content_cover": 0,
+      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/0/3/3/0/033bad7ba45777c5a6df8d73dd8865af.mp3?hdnea=exp=1796919627~acl=/api/1/1/0/3/3/0/033bad7ba45777c5a6df8d73dd8865af.mp3*~data=user_id=0,application_id=42~hmac=45e438903efb93e8696b0f1e4c0524a3d05163de3fb7d634fc36c2959454ba6a",
+      "bpm": 195,
+      "gain": -11.9,
+      "md5_image": "6367879e2e914efb1a5e546c7492ca0f",
+      "track_token": "AAAAAWsazcdrG-cHP0qfPgVwkjZA2MAR1X_U9masOkfu3sEEM7HQX-h5FEF7UlsiFxOn0RAwb2G-XJQDUFeVktfGiHEHZeN91L09-RWLnD-fLe4cE99ZP1LIA6DOhxy0A78Enxg__qdYUtrJTwPuESiJGimAG-hJ3DK8cCKxwk1N2djgvuo6z7L4MgWKOcEJKMmU4yzooHTDO-5CWuQA-oFRmgynbgmYCHHj_Mx3_ZCN6R5-LLvT6B2YAs2uVlraG1gi4kgnGgbq8u1Iqiu-R9tmfFDIKw0ZgQO28-llAGMWfxS7Vbc0tFJ3HCrRmWhTaFEWuh23oVCt16Sc5drYruHhwfJoXO1-D34K7KgPA-tnM9qBfIYJBeEVlod2sghF-1PSNQEDzJ4iSq5n9gK8__LI9ULuvHnGpQ7bBpBYbBDvuoUYikutSU65ZXbqtTUbDsWUM9UB1ybsGRKP_NMtqDpRbZBAe-TabokVCg",
+      "type": "track",
+      "artist": {
+        "id": 719
+      },
+      "album": {
+        "id": 228718
+      },
+      "contributors": [
+        {
+          "id": 719,
+          "type": "artist",
+          "role": "Main"
+        }
+      ]
+    },
+    {
+      "id": 2293791,
+      "readable": true,
+      "title": "Is This Love",
+      "title_short": "Is This Love",
+      "title_version": "",
+      "isrc": "USIR27800259",
+      "link": "https://www.deezer.com/track/2293791",
+      "share": "https://www.deezer.com/track/2293791?utm_source=deezer&utm_content=track-2293791&utm_term=0_1796918727&utm_medium=web",
+      "duration": 233,
+      "track_position": 3,
+      "disk_number": 1,
+      "rank": 873346,
+      "release_date": "2001-08-06",
+      "explicit_lyrics": false,
+      "explicit_content_lyrics": 0,
+      "explicit_content_cover": 0,
+      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/e/b/3/0/eb388a65d6b8494aeceacd8adf67c8f0.mp3?hdnea=exp=1796919627~acl=/api/1/1/e/b/3/0/eb388a65d6b8494aeceacd8adf67c8f0.mp3*~data=user_id=0,application_id=42~hmac=f31047674ff8d2a5b0d1d131ed855a4d03a362835a7d91c80dba3d9950794e1f",
+      "bpm": 122,
+      "gain": -11.5,
+      "md5_image": "6367879e2e914efb1a5e546c7492ca0f",
+      "track_token": "AAAAAWsazcdrG-cHJfzjO9vW1qyBu76Tf3g23GOgijX61ymh_OpsuKROwbxWqcoN2fhol9sQ97k8oSXKoulFTkUSOU55ebxSejjdq3avSatyadL76FiwzZemNfTxScGGN7WQozk1B35FohLUzV1LbJw5uAncBkqeQ1-U7cOpg7-joZ3mdRMGsEIm-ID82SL6zCQYnIDy8Net-1ZKgzXUJ_oEAL8mOcubU--Ql_x7VaEtUsLUQ_GnQYQQLneVFXpeoiGyr9wlTR8Nk9s5HNK75BJlk07tKHfVx8U4BYxg7-4VaYVamSFfHf5yIIy0-X5K3ATDewcBhk0fc8CExcjgwtNwhujMmh5NtE5CgxRoHcuKAaSnKsZNkj5TdSM2hNzut7eMQw49Yq0_pLLHhpflhLjQf_O-iAFAiuL0y6ebuvcV1kIV4Wsv0UM_Rb-edWKyQonSifjHh6tQfRJpKWpnMMbRBJVDH5vizOknSQ",
+      "type": "track",
+      "artist": {
+        "id": 719
+      },
+      "album": {
+        "id": 228718
+      },
+      "contributors": [
+        {
+          "id": 719,
+          "type": "artist",
+          "role": "Main"
+        }
+      ]
+    },
+    {
+      "id": 2293792,
+      "readable": true,
+      "title": "Sun Is Shining",
+      "title_short": "Sun Is Shining",
+      "title_version": "",
+      "isrc": "USIR27800260",
+      "link": "https://www.deezer.com/track/2293792",
+      "share": "https://www.deezer.com/track/2293792?utm_source=deezer&utm_content=track-2293792&utm_term=0_1796918727&utm_medium=web",
+      "duration": 298,
+      "track_position": 4,
+      "disk_number": 1,
+      "rank": 482937,
+      "release_date": "2001-08-06",
+      "explicit_lyrics": false,
+      "explicit_content_lyrics": 0,
+      "explicit_content_cover": 0,
+      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/3/f/c/0/3fc02b64acda6bd60365d9d3d5c0d60a.mp3?hdnea=exp=1796919627~acl=/api/1/1/3/f/c/0/3fc02b64acda6bd60365d9d3d5c0d60a.mp3*~data=user_id=0,application_id=42~hmac=6267f245df14ee8dd19600350c57e4021dd1b6d98f4bf52cef89d2fda488cf5f",
+      "bpm": 128.8,
+      "gain": -11.5,
+      "md5_image": "6367879e2e914efb1a5e546c7492ca0f",
+      "track_token": "AAAAAWsazcdrG-cHQchYAWGOfgWbEibsPbxGgodCgNdTUhh9rzbj1b59jjhST0y5tHE5pBnv_F5pFhBSX8Jn75lRVYIdZbkNhJKYHIxBJB4SSjTq6GDJb8-DwLdukvj2B7ziIQkARf-wS8ZN3PkDRsU4oEJ8oKlkh5moL-v32suG_aNGvvUjE5DlSDb9-LgyIJ2v7SJU8iTol0WzhFnrXxi2k6hNW2LGOrVak2cTR79QFsUYKUWHwOwLbMg-jPlUHj4yXleukjIWilLFKyQO1JK34P0OKbikuSTJJ2prhtQfKZ9GglguI4MmMW0rjRLRMECrBYt5gMkhipGhNw7aVv8R5gDCKzhs4oMU8zHibLHnFkoHgNW8D8RYqMB7IdQ-3Kux-wjanzoOAhvQn7WkQjZzY09PUVnTS1bn5n2w8RlEfgbX1wYbRnmtiXzSxfXyrlCnk9fAIv0DFtwH_fQZQbjcAEDVvX6TOGn7CQ",
+      "type": "track",
+      "artist": {
+        "id": 719
+      },
+      "album": {
+        "id": 228718
+      },
+      "contributors": [
+        {
+          "id": 719,
+          "type": "artist",
+          "role": "Main"
+        }
+      ]
+    },
+    {
+      "id": 2293793,
+      "readable": true,
+      "title": "Satisfy My Soul",
+      "title_short": "Satisfy My Soul",
+      "title_version": "",
+      "isrc": "USIR27800261",
+      "link": "https://www.deezer.com/track/2293793",
+      "share": "https://www.deezer.com/track/2293793?utm_source=deezer&utm_content=track-2293793&utm_term=0_1796918727&utm_medium=web",
+      "duration": 271,
+      "track_position": 5,
+      "disk_number": 1,
+      "rank": 656598,
+      "release_date": "2001-08-06",
+      "explicit_lyrics": false,
+      "explicit_content_lyrics": 0,
+      "explicit_content_cover": 0,
+      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/8/5/c/0/85ccce47c1ff768d8ea237ba3de7ffb2.mp3?hdnea=exp=1796919627~acl=/api/1/1/8/5/c/0/85ccce47c1ff768d8ea237ba3de7ffb2.mp3*~data=user_id=0,application_id=42~hmac=998d41363c3ae4a37a6817015dcfc924b82dbd4649e87dbc83cc69ba397bdce0",
+      "bpm": 126.8,
+      "gain": -12.7,
+      "md5_image": "6367879e2e914efb1a5e546c7492ca0f",
+      "track_token": "AAAAAWsazcdrG-cHi_Gkx2nMMs_dfhiRv-vwTrxYRboHdjGuOYHT00NVWm11E0dMVhHeBPsZ92nuijIF7L9suqaRAINO5QtTbeoo7LAYVolnhUdd_Iyv5qdWJQcyIeSJsc2LnjauzYCldGIdsouHAnIRVZeuyvJu75ptH-yxW59oM5fz8J6IPF1XyCBPGrPRqcrIFcqDvGbjN2AbzExyeMPeLQ0esFM1RUzQhwcLZ-yO0hJK23-ri6eY12fTf-B3CzXJDsprs8lWhXn3YQySFMkbfF0wphVK7J4CJoGJCYNj6pgLc-9TTH5Joux1vKUXAXHXmRgKP2YW9SCnZzk1G5Yptmi_SWwqYlLrzlT2KxGpNidULbH2pb7iPE3zs8_LwCb65goJ5ur_3l5Xknd4nx32S4_Oi51Hgqv5_NBTlo-w6hWwbzyqrTQiHtw7MFy0wqoeskoij7sDzrq36wefKglkq3iKc38fae7BEQ",
+      "type": "track",
+      "artist": {
+        "id": 719
+      },
+      "album": {
+        "id": 228718
+      },
+      "contributors": [
+        {
+          "id": 719,
+          "type": "artist",
+          "role": "Main"
+        }
+      ]
+    },
+    {
+      "id": 2293795,
+      "readable": true,
+      "title": "She's Gone",
+      "title_short": "She's Gone",
+      "title_version": "",
+      "isrc": "USIR27800262",
+      "link": "https://www.deezer.com/track/2293795",
+      "share": "https://www.deezer.com/track/2293795?utm_source=deezer&utm_content=track-2293795&utm_term=0_1796918727&utm_medium=web",
+      "duration": 145,
+      "track_position": 6,
+      "disk_number": 1,
+      "rank": 471922,
+      "release_date": "2001-08-06",
+      "explicit_lyrics": false,
+      "explicit_content_lyrics": 0,
+      "explicit_content_cover": 0,
+      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/0/0/2/0/002e275a723d326a38008404fd24e0f5.mp3?hdnea=exp=1796919627~acl=/api/1/1/0/0/2/0/002e275a723d326a38008404fd24e0f5.mp3*~data=user_id=0,application_id=42~hmac=66b329aceb5062dba180c1830e06a14359341512e35985d9be8e1f9407f3fa02",
+      "bpm": 148.2,
+      "gain": -11.3,
+      "md5_image": "6367879e2e914efb1a5e546c7492ca0f",
+      "track_token": "AAAAAWsazcdrG-cH3rCobuylOxYl7RzaG5MWksNVPbSfME8AcD3vDKFOZRBi97U-ObDKow5roteZIEbB-e44905-MaRitSWWJJQ4xGX0pl3HwuTYGHYNXphyzJCKPO6Arg8u2PWx2ugtPWnlQgdFjNEuP88as_J_3IDDdAAzr2V44xP1QoRKioZLpVETJO3RJSvNsAqVluqy7nOTVtcjvyy4DbR0dflClX5ldIzMJbQA1q73aLhPEtl1q79AaC5Gp3MfE07KeKtAA7ZAFqh7Cp1eW4HCUi2NnlesO6Jv0KOv5qjKuEssC33xV9JrpjqvQhUcD-SeJYSbgBu_kLx8ZoXTMntXiBxW1FR6ZdCdSEen7OfgJJzzqVHadGMVY3ctlWHI77m65tGg9G9ZCVsAcpKqWIhnBGp5itKQwr6VpfYxXYpTssd-CVa_xQozs-lx9cDi36Z8gBTJgTLqWvw4QvOXzvIRnreEr7Migw",
+      "type": "track",
+      "artist": {
+        "id": 719
+      },
+      "album": {
+        "id": 228718
+      },
+      "contributors": [
+        {
+          "id": 719,
+          "type": "artist",
+          "role": "Main"
+        }
+      ]
+    },
+    {
+      "id": 2293797,
+      "readable": true,
+      "title": "Misty Morning",
+      "title_short": "Misty Morning",
+      "title_version": "",
+      "isrc": "USIR27800263",
+      "link": "https://www.deezer.com/track/2293797",
+      "share": "https://www.deezer.com/track/2293797?utm_source=deezer&utm_content=track-2293797&utm_term=0_1796918727&utm_medium=web",
+      "duration": 213,
+      "track_position": 7,
+      "disk_number": 1,
+      "rank": 460762,
+      "release_date": "2001-08-06",
+      "explicit_lyrics": false,
+      "explicit_content_lyrics": 0,
+      "explicit_content_cover": 0,
+      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/4/0/8/0/4080d19103adf61f08e49179c2773c17.mp3?hdnea=exp=1796919627~acl=/api/1/1/4/0/8/0/4080d19103adf61f08e49179c2773c17.mp3*~data=user_id=0,application_id=42~hmac=f738186ff03e53105137087b5080a4f3af4c09bae965192a67e9b1dd7bec3348",
+      "bpm": 124.9,
+      "gain": -10.8,
+      "md5_image": "6367879e2e914efb1a5e546c7492ca0f",
+      "track_token": "AAAAAWsazcdrG-cHBnzaNyPlqJhTOcqmlMbN1hX7uoK3_2galqea_mnGo3KwYgtXQHNfXfPxGfUxwbDqlNL1-ZLzVMogGnxE66A__FC5ONqMBChOzrOkQtwtSK2JHdsG-umMe4djYGDyGYZ8YmfEXFjLaWNqWjMWqq8vOesIPCyBsXuKFCBhEBEL-hfEzkRj0OxBDpYXo3wGj12unxvjNQt_4HQG3ET7Fj678DjhQH2zuSI0io44TZuLhFPZ8i8FMzimS_-FicsuqXjolGdKitHvwV8o61FZmiZ7-PBksBiHwSOCsNJRC5vPrTSa8TpuMUSXqJoQeBuqLc93ta1gsV1BQArjeOCX3w2_jUOxlsEdHZVRgCTBw9rrDfPR3v6Q2tyWBIS7lwmqCRu32VKYgFdcKcY58Sm9nNJA9_Y_G5AVz0NMvDD16M3fSBBR6rN_gWLLmA1pIg-sWZvWbbbujuAH1RXZQcbcujoGMw",
+      "type": "track",
+      "artist": {
+        "id": 719
+      },
+      "album": {
+        "id": 228718
+      },
+      "contributors": [
+        {
+          "id": 719,
+          "type": "artist",
+          "role": "Main"
+        }
+      ]
+    },
+    {
+      "id": 2293798,
+      "readable": true,
+      "title": "Crisis",
+      "title_short": "Crisis",
+      "title_version": "",
+      "isrc": "USIR27800264",
+      "link": "https://www.deezer.com/track/2293798",
+      "share": "https://www.deezer.com/track/2293798?utm_source=deezer&utm_content=track-2293798&utm_term=0_1796918727&utm_medium=web",
+      "duration": 234,
+      "track_position": 8,
+      "disk_number": 1,
+      "rank": 576232,
+      "release_date": "2001-08-06",
+      "explicit_lyrics": false,
+      "explicit_content_lyrics": 0,
+      "explicit_content_cover": 0,
+      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/a/4/4/0/a443b7b087fee8078084a7a6e257b814.mp3?hdnea=exp=1796919627~acl=/api/1/1/a/4/4/0/a443b7b087fee8078084a7a6e257b814.mp3*~data=user_id=0,application_id=42~hmac=ef0a98e32a1009bc2732fe1f8353636353795edd7bf38bab520ef56a29fe3911",
+      "bpm": 123,
+      "gain": -11.5,
+      "md5_image": "6367879e2e914efb1a5e546c7492ca0f",
+      "track_token": "AAAAAWsazcdrG-cHo7UT6VlJnou8s1prXlB6W-XN4OJ14pjoncT0wuJj-NhNKuttM5fJKaTcjGXERKu6Z6XeSDdNaAyXECEG0vGJTHmdoBpJrC60BhiXRfQDksii9ptmYLrPap28enhFIVoH4gCPL82HMvWNpZ41U24oeWGQJ0EuJS_7BkiGGUhWAbqLDkHAqbepQVnwIl2_4JELo8ik_0xeIOX_8FnkfWcPsS4ctAf9m7pCGP8jO3-cQx70fj02FbcEsQlwt09I3W4sB3m9Ci73kFqCrPoJAKXG85jrUx-ZbnpDtGtvqQ81xoueRdxkmH4KcFHrVxxaqm3AtO0JIfpuq73ZKH9gps3A4BpCdciOmGfELkFc2DF-IeSnKtqbirDPc48bJtb_VDcvEJUHF4MJWk6omMLS9vC0GUJqiucsz0AILDuwSHUaXbVzUaP0okUc4YtF_5xp2xFgqfSEEIV7gJDIBLhGLhqrGA",
+      "type": "track",
+      "artist": {
+        "id": 719
+      },
+      "album": {
+        "id": 228718
+      },
+      "contributors": [
+        {
+          "id": 719,
+          "type": "artist",
+          "role": "Main"
+        }
+      ]
+    },
+    {
+      "id": 2293800,
+      "readable": true,
+      "title": "Running Away",
+      "title_short": "Running Away",
+      "title_version": "",
+      "isrc": "USIR27800265",
+      "link": "https://www.deezer.com/track/2293800",
+      "share": "https://www.deezer.com/track/2293800?utm_source=deezer&utm_content=track-2293800&utm_term=0_1796918727&utm_medium=web",
+      "duration": 255,
+      "track_position": 9,
+      "disk_number": 1,
+      "rank": 564390,
+      "release_date": "2001-08-06",
+      "explicit_lyrics": false,
+      "explicit_content_lyrics": 0,
+      "explicit_content_cover": 0,
+      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/c/3/b/0/c3bff39e3b1c585de5b47386871400e1.mp3?hdnea=exp=1796919627~acl=/api/1/1/c/3/b/0/c3bff39e3b1c585de5b47386871400e1.mp3*~data=user_id=0,application_id=42~hmac=84cde5463214ed0236db6ffd7d345c89147529a3a677525ed7d326e39959d3f1",
+      "bpm": 118.1,
+      "gain": -13.6,
+      "md5_image": "6367879e2e914efb1a5e546c7492ca0f",
+      "track_token": "AAAAAWsazcdrG-cHj1IP3lTwafYWJHf4KwnYdMgRlgyDqM9tY1myaYNH38jSB_f-vAWC3tpU6f9he-7vAL2QwzzGVeNHQum3B6Yqjndk1gnNF5pEUEKwUm2nhPm1iLkBBAEajIF0JkaUzrRF9X5zCEIP7ZjRq-qmYcqwyANGELHpHOW8fmN8Tf2cZQTRJpxEip8qbQ82KjzyKAJA2i-lVhtzFywhLQdiYbq265Q_yG0WfTpGS-U_LGqCKxB8GzosTuWpx-sHOVtPYZqlprzEOY885JVPsOMjdUCG6yJStvB0w9rEFUxTI_cQddJR2de3zfOvOfAgUtjS3rYdJMLpgMlNb2JvTE8Lhybuvqfjrpi1_GqH5Q9Cso_XBux8afy4D_ywEhCUmhepRdcBHNuVFvlBll-a_f2n4MxU8ZWy6b3lT7kwoh1xL2LIUvttVXDr0f7Ak81KVO5c-B2J7nqnG6AOjYlIat7PeHsrRg",
+      "type": "track",
+      "artist": {
+        "id": 719
+      },
+      "album": {
+        "id": 228718
+      },
+      "contributors": [
+        {
+          "id": 719,
+          "type": "artist",
+          "role": "Main"
+        }
+      ]
+    },
+    {
+      "id": 2293801,
+      "readable": true,
+      "title": "Time Will Tell",
+      "title_short": "Time Will Tell",
+      "title_version": "",
+      "isrc": "USIR27800266",
+      "link": "https://www.deezer.com/track/2293801",
+      "share": "https://www.deezer.com/track/2293801?utm_source=deezer&utm_content=track-2293801&utm_term=0_1796918727&utm_medium=web",
+      "duration": 213,
+      "track_position": 10,
+      "disk_number": 1,
+      "rank": 517196,
+      "release_date": "2001-08-06",
+      "explicit_lyrics": false,
+      "explicit_content_lyrics": 0,
+      "explicit_content_cover": 0,
+      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/6/0/f/0/60f7aa41e7dba00ee2dc97deefc24896.mp3?hdnea=exp=1796919627~acl=/api/1/1/6/0/f/0/60f7aa41e7dba00ee2dc97deefc24896.mp3*~data=user_id=0,application_id=42~hmac=64d91e2d038bea70f1a9ce6d18ce3ec9ebec4222e678d36b58201c2eb884d9ef",
+      "bpm": 161.5,
+      "gain": -13.9,
+      "md5_image": "6367879e2e914efb1a5e546c7492ca0f",
+      "track_token": "AAAAAWsazcdrG-cHtdV8rD744LLzYJWpLCAbd-rF5vgsvxb9nj6akSfnEZ8BU-43-hPSWKbgpCr1oI9hqW9cGSUkUTT5_SvhKaknDyAuL98uOB9W1btZZesJ34uj_hVtYqMxR4de_fkGZz3pY50BUP5uJ4_pUb_rZVz3fwAZ0AJxwHCZy7W--FCmEViWRs0TiKKl40mahYiQeCXdrukup_xRLLUkWTf85r2j8cfCQ8OwrABOqZt2Vgx1XLbtEUijGPIis_XAzmuzeLAdBPYt62ac3wDBcgci0RYatdz3TqUEhj2ws8WmhKHMSpJuThPFuPIfu2jpiachKJdeKzBi6u7blgzx1NWuhZ8pog7ffxneVjjjDuN5AYqBK-dfuAhzLJ4xP6G--BKFD9wFc_FfIq8gytANMJprqz9tpYKSHIQN-JIsNwqF0zF0N3fsQKEstOqT_FZyReAVZyAh5UdEFRt_BMqdw10wYEYzkg",
+      "type": "track",
+      "artist": {
+        "id": 719
+      },
+      "album": {
+        "id": 228718
+      },
+      "contributors": [
+        {
+          "id": 719,
+          "type": "artist",
+          "role": "Main"
+        }
+      ]
+    },
+    {
+      "id": 2293802,
+      "readable": true,
+      "title": "Smile Jamaica (Single Version)",
+      "title_short": "Smile Jamaica",
+      "title_version": "(Single Version)",
+      "isrc": "USIR20110441",
+      "link": "https://www.deezer.com/track/2293802",
+      "share": "https://www.deezer.com/track/2293802?utm_source=deezer&utm_content=track-2293802&utm_term=0_1796918727&utm_medium=web",
+      "duration": 303,
+      "track_position": 11,
+      "disk_number": 1,
+      "rank": 390383,
+      "release_date": "2001-08-06",
+      "explicit_lyrics": false,
+      "explicit_content_lyrics": 0,
+      "explicit_content_cover": 0,
+      "preview": "https://cdnt-preview.dzcdn.net/api/1/1/9/b/6/0/9b64aedcb6bdd3b2443105ee26ec66e5.mp3?hdnea=exp=1796919627~acl=/api/1/1/9/b/6/0/9b64aedcb6bdd3b2443105ee26ec66e5.mp3*~data=user_id=0,application_id=42~hmac=3451aa7d3314dc1de6be38330a56f9481daac17195aba47a9d84943d4e3de2a2",
+      "bpm": 147.7,
+      "gain": -12,
+      "md5_image": "6367879e2e914efb1a5e546c7492ca0f",
+      "track_token": "AAAAAWsazcdrG-cHeaHWmys2Nq9FU2qFNVJZ_7mftQQ5f5pZmI6nvXYdRTngGacOr92drm7zsKFlNYLBGtaskkYmiIKs6Kdd7hgCkyiGCI2_49XBhoryxGqDfy9pCSh2CUFxInxeVWDE2lE2yMQt_58jcwSJJ0SJigNXvYP7TPxTM2PSNJYeVH9auPAm28m4tfPjF67ew5XSI4cN3-3i1oRnr9VGCmXluBuooqfbhsVmbwHQZLi6dznkBrEwND6ccisE8M886G2DTKxJjkgQJGxgNEcXef6CtWbvN6VA5DTP_EgS4k3tskZi22teE-paPtiV93DVNbXa-6P5KKOQS0u4o9aNG0pI4R-fbrf1l_wEKGmJluGWwOWHfKYazLGwdJes2EUONZpnNVm0v6rCBc3nYrqRwZMrKDepPXmKYfI52CR8Ejl-hnXsKIyQgRhtk5tfwf58Pd_3P6rhahWk5fA8mdIGBnpLVKa6GA",
+      "type": "track",
+      "artist": {
+        "id": 719
+      },
+      "album": {
+        "id": 228718
+      },
+      "contributors": [
+        {
+          "id": 719,
           "type": "artist",
           "role": "Main"
         }
@@ -717,67 +1338,51 @@
   ],
   "contributors": [
     {
-      "id": 1191615,
-      "name": "Jul",
-      "link": "https://www.deezer.com/artist/1191615",
-      "share": "https://www.deezer.com/artist/1191615?utm_source=deezer&utm_content=artist-1191615&utm_term=0_1796823450&utm_medium=web",
-      "picture": "https://api.deezer.com/artist/1191615/image",
-      "picture_small": "https://cdn-images.dzcdn.net/images/artist/16eb681d72934d4db17088dfc216669d/56x56-000000-80-0-0.jpg",
-      "picture_medium": "https://cdn-images.dzcdn.net/images/artist/16eb681d72934d4db17088dfc216669d/250x250-000000-80-0-0.jpg",
-      "picture_big": "https://cdn-images.dzcdn.net/images/artist/16eb681d72934d4db17088dfc216669d/500x500-000000-80-0-0.jpg",
-      "picture_xl": "https://cdn-images.dzcdn.net/images/artist/16eb681d72934d4db17088dfc216669d/1000x1000-000000-80-0-0.jpg",
-      "nb_album": 362,
-      "nb_fan": 11466190,
+      "id": 569,
+      "name": "The Strokes",
+      "link": "https://www.deezer.com/artist/569",
+      "share": "https://www.deezer.com/artist/569?utm_source=deezer&utm_content=artist-569&utm_term=0_1796918727&utm_medium=web",
+      "picture": "https://api.deezer.com/artist/569/image",
+      "picture_small": "https://cdn-images.dzcdn.net/images/artist/88e8ecd06aae5cd69d414af57a67f339/56x56-000000-80-0-0.jpg",
+      "picture_medium": "https://cdn-images.dzcdn.net/images/artist/88e8ecd06aae5cd69d414af57a67f339/250x250-000000-80-0-0.jpg",
+      "picture_big": "https://cdn-images.dzcdn.net/images/artist/88e8ecd06aae5cd69d414af57a67f339/500x500-000000-80-0-0.jpg",
+      "picture_xl": "https://cdn-images.dzcdn.net/images/artist/88e8ecd06aae5cd69d414af57a67f339/1000x1000-000000-80-0-0.jpg",
+      "nb_album": 23,
+      "nb_fan": 1766248,
       "radio": true,
-      "tracklist": "https://api.deezer.com/artist/1191615/top?limit=50",
+      "tracklist": "https://api.deezer.com/artist/569/top?limit=50",
       "type": "artist"
     },
     {
-      "id": 1210800,
-      "name": "Kalif Hardcore",
-      "link": "https://www.deezer.com/artist/1210800",
-      "share": "https://www.deezer.com/artist/1210800?utm_source=deezer&utm_content=artist-1210800&utm_term=0_1796823450&utm_medium=web",
-      "picture": "https://api.deezer.com/artist/1210800/image",
-      "picture_small": "https://cdn-images.dzcdn.net/images/artist/4d16f2967c1a63a0e5681b31b8ae4350/56x56-000000-80-0-0.jpg",
-      "picture_medium": "https://cdn-images.dzcdn.net/images/artist/4d16f2967c1a63a0e5681b31b8ae4350/250x250-000000-80-0-0.jpg",
-      "picture_big": "https://cdn-images.dzcdn.net/images/artist/4d16f2967c1a63a0e5681b31b8ae4350/500x500-000000-80-0-0.jpg",
-      "picture_xl": "https://cdn-images.dzcdn.net/images/artist/4d16f2967c1a63a0e5681b31b8ae4350/1000x1000-000000-80-0-0.jpg",
-      "nb_album": 25,
-      "nb_fan": 41250,
+      "id": 1001,
+      "name": "Charles Aznavour",
+      "link": "https://www.deezer.com/artist/1001",
+      "share": "https://www.deezer.com/artist/1001?utm_source=deezer&utm_content=artist-1001&utm_term=0_1796918727&utm_medium=web",
+      "picture": "https://api.deezer.com/artist/1001/image",
+      "picture_small": "https://cdn-images.dzcdn.net/images/artist/9cb3ce4b3b8e3f13466a7c51cff155dd/56x56-000000-80-0-0.jpg",
+      "picture_medium": "https://cdn-images.dzcdn.net/images/artist/9cb3ce4b3b8e3f13466a7c51cff155dd/250x250-000000-80-0-0.jpg",
+      "picture_big": "https://cdn-images.dzcdn.net/images/artist/9cb3ce4b3b8e3f13466a7c51cff155dd/500x500-000000-80-0-0.jpg",
+      "picture_xl": "https://cdn-images.dzcdn.net/images/artist/9cb3ce4b3b8e3f13466a7c51cff155dd/1000x1000-000000-80-0-0.jpg",
+      "nb_album": 254,
+      "nb_fan": 1087514,
       "radio": true,
-      "tracklist": "https://api.deezer.com/artist/1210800/top?limit=50",
+      "tracklist": "https://api.deezer.com/artist/1001/top?limit=50",
       "type": "artist"
     },
     {
-      "id": 5594859,
-      "name": "Soso Maness",
-      "link": "https://www.deezer.com/artist/5594859",
-      "share": "https://www.deezer.com/artist/5594859?utm_source=deezer&utm_content=artist-5594859&utm_term=0_1796823450&utm_medium=web",
-      "picture": "https://api.deezer.com/artist/5594859/image",
-      "picture_small": "https://cdn-images.dzcdn.net/images/artist/218551e40776b71f0c24659ed061cfc2/56x56-000000-80-0-0.jpg",
-      "picture_medium": "https://cdn-images.dzcdn.net/images/artist/218551e40776b71f0c24659ed061cfc2/250x250-000000-80-0-0.jpg",
-      "picture_big": "https://cdn-images.dzcdn.net/images/artist/218551e40776b71f0c24659ed061cfc2/500x500-000000-80-0-0.jpg",
-      "picture_xl": "https://cdn-images.dzcdn.net/images/artist/218551e40776b71f0c24659ed061cfc2/1000x1000-000000-80-0-0.jpg",
-      "nb_album": 49,
-      "nb_fan": 616794,
+      "id": 719,
+      "name": "Bob Marley & The Wailers",
+      "link": "https://www.deezer.com/artist/719",
+      "share": "https://www.deezer.com/artist/719?utm_source=deezer&utm_content=artist-719&utm_term=0_1796918727&utm_medium=web",
+      "picture": "https://api.deezer.com/artist/719/image",
+      "picture_small": "https://cdn-images.dzcdn.net/images/artist/c8241e15efdefa9465c7b470643efb3b/56x56-000000-80-0-0.jpg",
+      "picture_medium": "https://cdn-images.dzcdn.net/images/artist/c8241e15efdefa9465c7b470643efb3b/250x250-000000-80-0-0.jpg",
+      "picture_big": "https://cdn-images.dzcdn.net/images/artist/c8241e15efdefa9465c7b470643efb3b/500x500-000000-80-0-0.jpg",
+      "picture_xl": "https://cdn-images.dzcdn.net/images/artist/c8241e15efdefa9465c7b470643efb3b/1000x1000-000000-80-0-0.jpg",
+      "nb_album": 84,
+      "nb_fan": 12314757,
       "radio": true,
-      "tracklist": "https://api.deezer.com/artist/5594859/top?limit=50",
-      "type": "artist"
-    },
-    {
-      "id": 383163,
-      "name": "Kamikaze",
-      "link": "https://www.deezer.com/artist/383163",
-      "share": "https://www.deezer.com/artist/383163?utm_source=deezer&utm_content=artist-383163&utm_term=0_1796823450&utm_medium=web",
-      "picture": "https://api.deezer.com/artist/383163/image",
-      "picture_small": "https://cdn-images.dzcdn.net/images/artist/85ee004d12ac16101779729ada4f96b3/56x56-000000-80-0-0.jpg",
-      "picture_medium": "https://cdn-images.dzcdn.net/images/artist/85ee004d12ac16101779729ada4f96b3/250x250-000000-80-0-0.jpg",
-      "picture_big": "https://cdn-images.dzcdn.net/images/artist/85ee004d12ac16101779729ada4f96b3/500x500-000000-80-0-0.jpg",
-      "picture_xl": "https://cdn-images.dzcdn.net/images/artist/85ee004d12ac16101779729ada4f96b3/1000x1000-000000-80-0-0.jpg",
-      "nb_album": 8,
-      "nb_fan": 16388,
-      "radio": true,
-      "tracklist": "https://api.deezer.com/artist/383163/top?limit=50",
+      "tracklist": "https://api.deezer.com/artist/719/top?limit=50",
       "type": "artist"
     }
   ],

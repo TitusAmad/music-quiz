@@ -1,17 +1,17 @@
 import { supabase } from "../../../lib/supabase";
-import type { TrackGenre } from "../types/music.types";
+import type { CatalogMetadata } from "../types/music.types";
 
 export const catalogProvider = {
-  async getAvailableGenres(): Promise<TrackGenre[]> {
+  async getCatalogMetadata(): Promise<CatalogMetadata> {
     const { data, error } = await supabase.functions.invoke("catalog", {
-      body: {},
+      body: { action: "metadata" },
     });
 
     if (error) {
-      console.error("[CATALOG] Get genres failed:", error);
-      throw new Error("Impossible de récupérer les genres.");
+      console.error("[CATALOG] Get metadata failed:", error);
+      throw new Error("Impossible de récupérer les métadonnées du catalogue.");
     }
 
-    return data.genres as TrackGenre[];
+    return data.metadata as CatalogMetadata;
   },
 };

@@ -1,12 +1,30 @@
 import type { GameConfig, GameMode } from "../types/gameConfig";
 
+// Valeurs disponibles dans les sélecteurs
+export const GAME_SETUP_OPTIONS = {
+  questionCounts: [10, 20, 30, 40, 50, 75, 100],
+  questionTimes: [5, 10, 15, 20, 30],
+} as const;
+
+// Valeurs initiales du mode manuel
+export const GAME_SETUP_DEFAULTS = {
+  questionCount: 20,
+  timePerQuestion: 20,
+} as const;
+
 export function getDefaultGameConfig(mode: GameMode): GameConfig {
   return {
     mode,
-    questionCount: 20,
-    genres: [],
+    setupMode: "preset",
+    profile: "normal",
+    questionCount: GAME_SETUP_DEFAULTS.questionCount,
+    genreIds: [],
+    yearRange: {
+      min: 0,
+      max: 0,
+    },
     questionTypes: ["title", "artist", "releaseYear", "album"],
-    timePerQuestion: 20,
+    timePerQuestion: GAME_SETUP_DEFAULTS.timePerQuestion,
     keepMusicUntilEnd: false,
   };
 }
