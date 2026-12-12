@@ -9,21 +9,15 @@ import {
   getCurrentQuestion,
   getCurrentAnswer,
   submitAnswer,
+  skipQuestion,
   nextQuestion,
 } from "../engine/gameEngine";
 
-/** Délai d'écoute après une réponse quand la musique ne va pas jusqu'à la fin */
+/** Délai après une réponse en mode AUTO */
 const DEFAULT_AFTER_ANSWER_DELAY_MS = 6000;
-
-/** Délai quand le temps est écoulé sans réponse */
-const UNANSWERED_ADVANCE_DELAY_MS = 3000;
-
-/** Plancher quand la musique va jusqu'à la fin */
-const MIN_ADVANCE_DELAY_MS = 800;
 
 interface UseGameOptions {
   config: GameConfig;
-  /** Délai après une réponse. null = passage manuel via next(). */
   autoAdvanceDelayMs?: number | null;
 }
 
@@ -34,8 +28,9 @@ export function useGame({
   config,
   autoAdvanceDelayMs = DEFAULT_AFTER_ANSWER_DELAY_MS,
 }: UseGameOptions) {
-  const { musicPlaying, timePerQuestion } = config,
-    keepMusicUntilEnd = musicPlaying === "auto";
+  const { musicPlaying, timePerQuestion } = config;
+
+  const isManualMusic = musicPlaying === "manual";
 
   const [game, setGame] = useState<GameState | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -44,10 +39,14 @@ export function useGame({
   const [deadline, setDeadline] = useState<number | null>(null);
   const [now, setNow] = useState(0);
 
+  const [isQuestionActive, setIsQuestionActive] = useState(false);
+
   const gameRef = useRef<GameState | null>(null);
 
-  // Identifiant pour éviter les initialisations concurrentes
   const initializationId = useRef(0);
+
+  // Protection contre les doubles activations
+  const questionActiveRef = useRef(false);
 
   const commit = useCallback((nextGame: GameState | null) => {
     gameRef.current = nextGame;
@@ -56,13 +55,23 @@ export function useGame({
 
   const startQuestionTimer = useCallback(() => {
     const t = Date.now();
+
     setNow(t);
     setDeadline(t + timePerQuestion * 1000);
   }, [timePerQuestion]);
 
+  const resetQuestionTimer = useCallback(() => {
+    questionActiveRef.current = false;
+
+    setIsQuestionActive(false);
+    setDeadline(null);
+    setNow(0);
+  }, []);
+
   const run = useCallback(
     (action: (g: GameState) => GameState, fallbackMessage: string): boolean => {
       const current = gameRef.current;
+
       if (!current) return false;
 
       try {
@@ -77,7 +86,9 @@ export function useGame({
     [commit],
   );
 
-  // --- Dérivés ---
+  // ======================================================
+  // DERIVES
+  // ======================================================
 
   const currentQuestion = useMemo(
     () => (game ? getCurrentQuestion(game) : null),
@@ -90,8 +101,12 @@ export function useGame({
   );
 
   const isAnswered = currentAnswer !== null;
+
   const wasUnanswered = currentAnswer?.selectedAnswer === null;
+
   const isPlaying = game?.status === "in_progress";
+
+  const isFinished = game?.status === "finished";
 
   const remainingTime =
     deadline === null
@@ -101,20 +116,23 @@ export function useGame({
           Math.max(0, Math.ceil((deadline - now) / 1000)),
         );
 
-  // --- Actions ---
+  // ======================================================
+  // INITIALISATION
+  // ======================================================
 
   const initializeGame = useCallback(async () => {
     const currentId = ++initializationId.current;
 
     setIsInitializing(true);
     setError(null);
-    setDeadline(null);
+
+    resetQuestionTimer();
+
     commit(null);
 
     try {
       const newGame = await createGame(config);
 
-      // Ignore le résultat si une nouvelle initialisation a été lancée
       if (currentId !== initializationId.current) return;
 
       commit(newGame);
@@ -127,24 +145,69 @@ export function useGame({
         setIsInitializing(false);
       }
     }
-  }, [config, commit]);
+  }, [config, commit, resetQuestionTimer]);
+
+  // ======================================================
+  // DEMARRAGE LOGIQUE
+  // ======================================================
 
   const start = useCallback(() => {
-    if (run(startGame, "Impossible de démarrer la partie.")) {
-      startQuestionTimer();
+    resetQuestionTimer();
+
+    run(startGame, "Impossible de démarrer la partie.");
+  }, [run, resetQuestionTimer]);
+
+  // ======================================================
+  // ACTIVATION EFFECTIVE DE LA QUESTION
+  // ======================================================
+
+  const activateQuestion = useCallback((): boolean => {
+    const current = gameRef.current;
+
+    if (!current || current.status !== "in_progress") {
+      return false;
     }
-  }, [run, startQuestionTimer]);
+
+    if (questionActiveRef.current) {
+      return false;
+    }
+
+    const question = getCurrentQuestion(current);
+
+    if (!question) return false;
+
+    const alreadyAnswered = current.answers.some(
+      (answer) => answer.questionId === question.id,
+    );
+
+    if (alreadyAnswered) return false;
+
+    questionActiveRef.current = true;
+
+    startQuestionTimer();
+
+    setIsQuestionActive(true);
+
+    return true;
+  }, [startQuestionTimer]);
+
+  // ======================================================
+  // REPONSE
+  // ======================================================
 
   const answer = useCallback(
     (selectedAnswer: string | null) => {
       const current = gameRef.current;
-      if (!current) return;
 
-      // Double soumission (clic tardif + timeout) : no-op silencieux
+      if (!current || !questionActiveRef.current) return;
+
       const question = getCurrentQuestion(current);
+
       if (!question) return;
 
-      if (current.answers.some((a) => a.questionId === question.id)) return;
+      if (current.answers.some((a) => a.questionId === question.id)) {
+        return;
+      }
 
       run(
         (g) => submitAnswer(g, selectedAnswer),
@@ -154,11 +217,35 @@ export function useGame({
     [run],
   );
 
+  // ======================================================
+  // QUESTION SUIVANTE
+  // ======================================================
+
   const next = useCallback(() => {
-    if (run(nextQuestion, "Impossible de passer à la question suivante.")) {
-      startQuestionTimer();
+    resetQuestionTimer();
+
+    run(nextQuestion, "Impossible de passer à la question suivante.");
+  }, [run, resetQuestionTimer]);
+
+  // ======================================================
+  // QUESTION INDISPONIBLE
+  // ======================================================
+
+  const skip = useCallback(() => {
+    const current = gameRef.current;
+
+    if (!current || current.status !== "in_progress") {
+      return;
     }
-  }, [run, startQuestionTimer]);
+
+    resetQuestionTimer();
+
+    run(skipQuestion, "Impossible de passer cette question.");
+  }, [run, resetQuestionTimer]);
+
+  // ======================================================
+  // REFS POUR LES TIMEOUTS
+  // ======================================================
 
   const answerRef = useRef(answer);
 
@@ -166,21 +253,40 @@ export function useGame({
     answerRef.current = answer;
   }, [answer]);
 
-  // --- Affichage du temps ---
+  const nextRef = useRef(next);
 
   useEffect(() => {
-    if (!isPlaying || deadline === null) return;
-    if (isAnswered && !keepMusicUntilEnd) return;
+    nextRef.current = next;
+  }, [next]);
 
-    const tick = window.setInterval(() => setNow(Date.now()), 250);
+  // ======================================================
+  // AFFICHAGE DU TEMPS
+  // ======================================================
+
+  useEffect(() => {
+    if (!isPlaying || !isQuestionActive || deadline === null) {
+      return;
+    }
+
+    if (isAnswered && !isManualMusic) {
+      return;
+    }
+
+    const tick = window.setInterval(() => {
+      setNow(Date.now());
+    }, 250);
 
     return () => window.clearInterval(tick);
-  }, [isPlaying, isAnswered, keepMusicUntilEnd, deadline]);
+  }, [isPlaying, isQuestionActive, isAnswered, isManualMusic, deadline]);
 
-  // --- Timeout ---
+  // ======================================================
+  // TIMEOUT
+  // ======================================================
 
   useEffect(() => {
-    if (!isPlaying || isAnswered || deadline === null) return;
+    if (!isPlaying || !isQuestionActive || isAnswered || deadline === null) {
+      return;
+    }
 
     const timeout = window.setTimeout(
       () => {
@@ -191,38 +297,47 @@ export function useGame({
     );
 
     return () => window.clearTimeout(timeout);
-  }, [isPlaying, isAnswered, deadline]);
+  }, [isPlaying, isQuestionActive, isAnswered, deadline]);
 
-  // --- Enchaînement automatique ---
+  // ======================================================
+  // ENCHAINEMENT AUTOMATIQUE
+  // ======================================================
 
   useEffect(() => {
-    if (autoAdvanceDelayMs == null) return;
-    if (!isPlaying || !isAnswered || deadline === null) return;
-
-    let delay: number;
-
-    if (wasUnanswered) {
-      delay = UNANSWERED_ADVANCE_DELAY_MS;
-    } else if (keepMusicUntilEnd) {
-      delay = Math.max(MIN_ADVANCE_DELAY_MS, deadline - Date.now());
-    } else {
-      delay = autoAdvanceDelayMs;
+    if (!isPlaying || !isQuestionActive || !isAnswered) {
+      return;
     }
 
-    const timeout = window.setTimeout(next, delay);
+    if (wasUnanswered) {
+      return;
+    }
+
+    if (isManualMusic) {
+      return;
+    }
+
+    if (autoAdvanceDelayMs == null) {
+      return;
+    }
+
+    const timeout = window.setTimeout(
+      () => nextRef.current(),
+      autoAdvanceDelayMs,
+    );
 
     return () => window.clearTimeout(timeout);
   }, [
     isPlaying,
+    isQuestionActive,
     isAnswered,
     wasUnanswered,
-    keepMusicUntilEnd,
-    deadline,
+    isManualMusic,
     autoAdvanceDelayMs,
-    next,
   ]);
 
-  // --- Progression ---
+  // ======================================================
+  // PROGRESSION
+  // ======================================================
 
   const progress = useMemo(() => {
     if (!game || game.questions.length === 0) return 0;
@@ -230,27 +345,37 @@ export function useGame({
     return Math.round((game.answers.length / game.questions.length) * 100);
   }, [game]);
 
+  // ======================================================
+  // RETURN
+  // ======================================================
+
   return {
     game,
     currentQuestion,
     currentAnswer,
+
     remainingTime,
     error,
     progress,
 
     score: game?.score ?? 0,
+
     currentQuestionNumber: game ? game.currentQuestionIndex + 1 : 0,
+
     totalQuestions: game?.questions.length ?? 0,
 
     isInitializing,
     isReady: game?.status === "ready",
     isPlaying,
-    isFinished: game?.status === "finished",
+    isFinished,
     isAnswered,
+    isQuestionActive,
 
     initializeGame,
     start,
+    activateQuestion,
     answer,
+    skip,
     next,
   };
 }

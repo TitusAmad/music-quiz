@@ -17,6 +17,11 @@ export async function createGame(config: GameConfig): Promise<GameState> {
     questionCount: config.questionCount,
   });
 
+  const audioTracks = result.tracks.map(({ track }) => ({
+    trackId: track.id,
+    deezerId: track.deezer_id,
+  }));
+
   const questions = selectQuestions(result.tracks, config);
 
   if (questions.length === 0) {
@@ -28,6 +33,7 @@ export async function createGame(config: GameConfig): Promise<GameState> {
     config,
     status: "ready",
     questions,
+    audioTracks,
     currentQuestionIndex: 0,
     answers: [],
     score: 0,

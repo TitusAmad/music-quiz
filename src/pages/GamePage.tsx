@@ -1,8 +1,8 @@
-import { useEffect } from "react";
+import { useCallback, useEffect, useMemo } from "react";
 
 import type { GameConfig } from "../features/game-setup/types/gameConfig";
 import { useGame } from "../features/game/hooks/useGame";
-import getTrackAudioUrl from "../features/music/utils/audioUrl";
+import { useGameAudio } from "../features/game/hooks/useGameAudio";
 
 import GameIntro from "../features/game/components/GameIntro";
 import GameHeader from "../features/game/components/GameHeader";
@@ -12,7 +12,6 @@ import GameResults from "../features/game/components/GameResults";
 import AudioPlayer from "../features/game/components/AudioPlayer";
 
 interface GamePageProps {
-  /** Doit être stable (useMemo dans le parent) */
   config: GameConfig;
 }
 
@@ -32,17 +31,75 @@ export default function GamePage({ config }: GamePageProps) {
     isPlaying,
     isFinished,
     isAnswered,
+    isQuestionActive,
     initializeGame,
     start,
+    activateQuestion,
     answer,
+    skip,
     next,
   } = useGame({ config });
+
+  // ======================================================
+  // 1. INITIALISATION
+  // ======================================================
 
   useEffect(() => {
     initializeGame();
   }, [initializeGame]);
 
-  console.log(currentQuestion);
+  // ======================================================
+  // 2. GESTION AUDIO
+  // ======================================================
+
+  const audioTracks = game?.audioTracks ?? [];
+
+  const {
+    currentAudio,
+    currentStatus,
+    currentError,
+    isAudioReady,
+    isAudioUnavailable,
+  } = useGameAudio({
+    tracks: audioTracks,
+    currentTrackId: currentQuestion?.trackId ?? null,
+    preloadCount: 2,
+  });
+
+  // ======================================================
+  // 3. IDENTIFICATION DE LA QUESTION
+  // ======================================================
+
+  const shouldPlay = isPlaying && !isAnswered && isAudioReady;
+  const stopPlayback = isAnswered && config.musicPlaying === "auto";
+
+  // ======================================================
+  // 4. EVENEMENTS AUDIO
+  // ======================================================
+
+  const handleStarted = useCallback(() => {
+    activateQuestion();
+  }, [activateQuestion]);
+
+  const handleAudioError = useCallback(() => {
+    skip();
+  }, [skip]);
+
+  // ======================================================
+  // 5. QUESTION INDISPONIBLE
+  // ======================================================
+
+  useEffect(() => {
+    if (!isPlaying || isQuestionActive || isAnswered) return;
+
+    if (isAudioUnavailable) {
+      skip();
+    }
+  }, [isPlaying, isQuestionActive, isAnswered, isAudioUnavailable, skip]);
+
+  // ======================================================
+  // 6. AFFICHAGE
+  // ======================================================
 
   if (!game) {
     return (
@@ -53,6 +110,7 @@ export default function GamePage({ config }: GamePageProps) {
             className="p-6 rounded-2xl border border-red-500/30 bg-red-500/10"
           >
             <p className="text-red-300 mb-4">{error}</p>
+
             <button
               type="button"
               onClick={initializeGame}
@@ -105,13 +163,27 @@ export default function GamePage({ config }: GamePageProps) {
           <QuestionTimer
             remainingTime={remainingTime}
             totalTime={config.timePerQuestion}
-            isPaused={isAnswered && config.musicPlaying == "manual"}
+            isPaused={!isQuestionActive}
           />
 
           <AudioPlayer
             key={currentQuestion.trackId}
-            src={getTrackAudioUrl(currentQuestion.trackId)}
+            audio={currentAudio}
+            shouldPlay={shouldPlay}
+            stopPlayback={stopPlayback}
+            onStarted={handleStarted}
+            onError={handleAudioError}
           />
+
+          {!isQuestionActive && (
+            <p className="text-gray-400 text-sm">
+              {currentStatus === "error"
+                ? "Morceau indisponible…"
+                : currentStatus === "ready"
+                  ? "Démarrage de la lecture…"
+                  : "Préparation du morceau…"}
+            </p>
+          )}
 
           <QuestionCard
             key={currentQuestion.id}
@@ -123,19 +195,19 @@ export default function GamePage({ config }: GamePageProps) {
           {error && (
             <p
               role="alert"
-              className="text-sm text-red-300 bg-red-500/10 border border-red-500/30 rounded-lg px-4 py-3"
+              className="text-sm text-red-300 bg-red-500/10
+                border border-red-500/30 rounded-lg px-4 py-3"
             >
               {error}
             </p>
           )}
 
-          {isAnswered && (
+          {isAnswered && config.musicPlaying === "manual" && (
             <button
               type="button"
               onClick={next}
               className="w-full px-6 py-3 rounded-xl bg-purple-500
-                font-semibold text-white hover:bg-purple-400
-                transition"
+                font-semibold text-white hover:bg-purple-400 transition"
             >
               {currentQuestionNumber === totalQuestions
                 ? "Voir les résultats"

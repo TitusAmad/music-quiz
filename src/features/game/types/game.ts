@@ -19,6 +19,8 @@ export interface GameState {
   config: GameConfig;
   status: GameStatus;
 
+  audioTracks: AudioTrack[];
+
   questions: QuizQuestion[];
   currentQuestionIndex: number;
 
@@ -28,4 +30,14 @@ export interface GameState {
 
   startedAt: string | null;
   finishedAt: string | null;
+}
+
+export interface GameCreationResult {
+  game: GameState;
+  audioTracks: AudioTrack[];
+}
+
+export interface AudioTrack {
+  trackId: number;
+  deezerId: number;
 }

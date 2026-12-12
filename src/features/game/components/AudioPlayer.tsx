@@ -1,36 +1,40 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 
 interface AudioPlayerProps {
   audio: HTMLAudioElement | null;
   shouldPlay: boolean;
+  stopPlayback?: boolean;
+
   onReady?: () => void;
-  onError?: () => void;
+  onStarted?: () => void;
+  onError?: (error: Error) => void;
   onEnded?: () => void;
 }
 
 export default function AudioPlayer({
   audio,
   shouldPlay,
+  stopPlayback = false,
   onReady,
+  onStarted,
   onError,
   onEnded,
 }: AudioPlayerProps) {
-  const [isReady, setIsReady] = useState(false);
+  const playbackId = useRef(0);
 
-  // Réinitialisation lors du changement de morceau
+  // ======================================================
+  // 1. OBSERVATION DE L'ELEMENT AUDIO
+  // ======================================================
+
   useEffect(() => {
-    setIsReady(false);
-
     if (!audio) return;
 
     const handleCanPlay = () => {
-      setIsReady(true);
       onReady?.();
     };
 
     const handleError = () => {
-      setIsReady(false);
-      onError?.();
+      onError?.(new Error("Impossible de charger le fichier audio."));
     };
 
     const handleEnded = () => {
@@ -41,7 +45,6 @@ export default function AudioPlayer({
     audio.addEventListener("error", handleError);
     audio.addEventListener("ended", handleEnded);
 
-    // Le fichier peut être déjà chargé
     if (audio.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) {
       handleCanPlay();
     }
@@ -53,24 +56,55 @@ export default function AudioPlayer({
     };
   }, [audio, onReady, onError, onEnded]);
 
-  // Gestion de la lecture
+  // ======================================================
+  // 2. GESTION DE LA LECTURE
+  // ======================================================
+
   useEffect(() => {
+    const currentPlaybackId = ++playbackId.current;
+
     if (!audio) return;
 
-    if (!shouldPlay || !isReady) {
+    if (!shouldPlay || stopPlayback) {
       audio.pause();
       return;
     }
 
-    audio.play().catch((error: unknown) => {
-      console.error("[AUDIO PLAYER] Playback failed:", error);
-      onError?.();
-    });
+    let cancelled = false;
+
+    const play = async () => {
+      try {
+        await audio.play();
+
+        if (cancelled || currentPlaybackId !== playbackId.current) {
+          audio.pause();
+          return;
+        }
+
+        onStarted?.();
+      } catch (err) {
+        if (cancelled || currentPlaybackId !== playbackId.current) {
+          return;
+        }
+
+        const error =
+          err instanceof Error
+            ? err
+            : new Error("Impossible de démarrer la lecture.");
+
+        console.error("[AUDIO PLAYER] Playback failed:", error);
+
+        onError?.(error);
+      }
+    };
+
+    play();
 
     return () => {
+      cancelled = true;
       audio.pause();
     };
-  }, [audio, shouldPlay, isReady, onError]);
+  }, [audio, shouldPlay, stopPlayback, onStarted, onError]);
 
   return null;
 }
