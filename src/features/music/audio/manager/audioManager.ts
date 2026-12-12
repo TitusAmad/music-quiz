@@ -56,6 +56,10 @@ export class AudioManager {
   initialize(trackIds: number[]): void {
     this.ensureActive();
 
+    if (new Set(trackIds).size !== trackIds.length) {
+      throw new Error("Les trackId doivent être uniques.");
+    }
+
     this.generation++;
 
     this.releaseAll();
@@ -90,8 +94,10 @@ export class AudioManager {
 
     const entry = this.audios.get(trackId);
 
-    if (!entry || entry.status === "ready") return;
+    // Un morceau inconnu est ignoré.
+    if (!entry) return;
 
+    // Une URL invalide rend le morceau indisponible.
     if (!url) {
       this.setUnavailable(trackId, "URL de preview invalide.");
       return;
@@ -99,13 +105,16 @@ export class AudioManager {
 
     const existingUrl = this.previews.get(trackId);
 
-    if (existingUrl === url && entry.audio) return;
+    // Une URL identique ne nécessite aucune opération.
+    if (existingUrl === url) return;
 
-    // Une ancienne ressource éventuelle doit être libérée.
+    // Libération de l'ancien élément audio éventuel.
     this.releaseAudio(entry.audio);
 
+    // Enregistrement de la nouvelle URL.
     this.previews.set(trackId, url);
 
+    // Réinitialisation de l'état.
     this.audios.set(trackId, {
       trackId,
       status: "pending",
@@ -115,6 +124,8 @@ export class AudioManager {
 
     this.notify();
 
+    // Chargement immédiat uniquement si le morceau
+    // appartient à la fenêtre de préchargement.
     const index = this.trackIds.indexOf(trackId);
 
     if (index >= this.windowStart && index < this.windowEnd) {

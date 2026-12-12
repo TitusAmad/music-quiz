@@ -18,10 +18,6 @@ import { gameProfiles } from "../utils/gameProfiles";
 import { getDefaultGameConfig } from "../utils/defaultGameConfig";
 import { validateGameConfig } from "../utils/validateGameConfig";
 
-// A VERIFIER
-// LORS DU LANCEMENT DU PARAMETRAGE -- DOUBLE REQUETE
-// TROUVER SOLUTION PR LIMITER APPELS
-
 export function useGameSetup(mode: GameMode, metadata: CatalogMetadata | null) {
   const [config, setConfig] = useState<GameConfig>(() =>
     getDefaultGameConfig(mode),

@@ -43,15 +43,16 @@ BEGIN
             t.quiz_eligible = TRUE
             AND a.release_year BETWEEN p_year_min AND p_year_max
 
-            AND p_genre_ids IS NOT NULL
-            AND cardinality(p_genre_ids) > 0
+            AND (
+                COALESCE(cardinality(p_genre_ids), 0) = 0
 
-            AND EXISTS (
-                SELECT 1
-                FROM public.album_genres ag
-                WHERE
-                    ag.album_id = a.id
-                    AND ag.genre_id = ANY(p_genre_ids)
+                OR EXISTS (
+                    SELECT 1
+                    FROM public.album_genres ag
+                    WHERE
+                        ag.album_id = a.id
+                        AND ag.genre_id = ANY(p_genre_ids)
+                )
             )
 
             AND t.random_key >= v_pivot
@@ -78,15 +79,16 @@ BEGIN
             t.quiz_eligible = TRUE
             AND a.release_year BETWEEN p_year_min AND p_year_max
 
-            AND p_genre_ids IS NOT NULL
-            AND cardinality(p_genre_ids) > 0
+            AND (
+                COALESCE(cardinality(p_genre_ids), 0) = 0
 
-            AND EXISTS (
-                SELECT 1
-                FROM public.album_genres ag
-                WHERE
-                    ag.album_id = a.id
-                    AND ag.genre_id = ANY(p_genre_ids)
+                OR EXISTS (
+                    SELECT 1
+                    FROM public.album_genres ag
+                    WHERE
+                        ag.album_id = a.id
+                        AND ag.genre_id = ANY(p_genre_ids)
+                )
             )
 
             AND t.random_key < v_pivot

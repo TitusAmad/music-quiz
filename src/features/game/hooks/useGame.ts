@@ -14,7 +14,7 @@ import {
 } from "../engine/gameEngine";
 
 /** Délai après une réponse en mode AUTO */
-const DEFAULT_AFTER_ANSWER_DELAY_MS = 6000;
+const DEFAULT_AFTER_ANSWER_DELAY_MS = 3000;
 
 interface UseGameOptions {
   config: GameConfig;
@@ -260,6 +260,20 @@ export function useGame({
   }, [next]);
 
   // ======================================================
+  // FIN DE L'EXTRAIT AUDIO
+  // ======================================================
+
+  const handleAudioEnded = useCallback(() => {
+    if (!isManualMusic) return;
+
+    const current = gameRef.current;
+
+    if (!current || current.status !== "in_progress") return;
+
+    nextRef.current();
+  }, [isManualMusic]);
+
+  // ======================================================
   // AFFICHAGE DU TEMPS
   // ======================================================
 
@@ -377,5 +391,6 @@ export function useGame({
     answer,
     skip,
     next,
+    handleAudioEnded,
   };
 }

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo } from "react";
+import { useCallback, useEffect } from "react";
 
 import type { GameConfig } from "../features/game-setup/types/gameConfig";
 import { useGame } from "../features/game/hooks/useGame";
@@ -10,6 +10,10 @@ import QuestionTimer from "../features/game/components/QuestionTimer";
 import QuestionCard from "../features/game/components/QuestionCard";
 import GameResults from "../features/game/components/GameResults";
 import AudioPlayer from "../features/game/components/AudioPlayer";
+
+import type { AudioTrack } from "../features/game/types/game";
+
+const EMPTY_AUDIO_TRACKS: AudioTrack[] = [];
 
 interface GamePageProps {
   config: GameConfig;
@@ -38,6 +42,7 @@ export default function GamePage({ config }: GamePageProps) {
     answer,
     skip,
     next,
+    handleAudioEnded,
   } = useGame({ config });
 
   // ======================================================
@@ -52,26 +57,21 @@ export default function GamePage({ config }: GamePageProps) {
   // 2. GESTION AUDIO
   // ======================================================
 
-  const audioTracks = game?.audioTracks ?? [];
+  const audioTracks = game?.audioTracks ?? EMPTY_AUDIO_TRACKS;
 
-  const {
-    currentAudio,
-    currentStatus,
-    currentError,
-    isAudioReady,
-    isAudioUnavailable,
-  } = useGameAudio({
-    tracks: audioTracks,
-    currentTrackId: currentQuestion?.trackId ?? null,
-    preloadCount: 2,
-  });
+  const { currentAudio, currentStatus, isAudioReady, isAudioUnavailable } =
+    useGameAudio({
+      tracks: audioTracks,
+      currentTrackId: currentQuestion?.trackId ?? null,
+      preloadCount: 2,
+    });
 
   // ======================================================
   // 3. IDENTIFICATION DE LA QUESTION
   // ======================================================
 
-  const shouldPlay = isPlaying && !isAnswered && isAudioReady;
-  const stopPlayback = isAnswered && config.musicPlaying === "auto";
+  const shouldPlay = isPlaying && isAudioReady;
+  const stopPlayback = false;
 
   // ======================================================
   // 4. EVENEMENTS AUDIO
@@ -173,6 +173,7 @@ export default function GamePage({ config }: GamePageProps) {
             stopPlayback={stopPlayback}
             onStarted={handleStarted}
             onError={handleAudioError}
+            onEnded={handleAudioEnded}
           />
 
           {!isQuestionActive && (

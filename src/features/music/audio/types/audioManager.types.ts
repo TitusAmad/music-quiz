@@ -2,11 +2,11 @@
 export type PreviewStatus = "pending" | "loading" | "ready" | "error";
 
 export interface PreviewEntry {
-  trackId: number;
-  deezerId: number;
-  status: PreviewStatus;
-  url: string | null;
-  error: string | null;
+  readonly trackId: number;
+  readonly deezerId: number;
+  readonly status: PreviewStatus;
+  readonly url: string | null;
+  readonly error: string | null;
 }
 
 export interface PreviewManagerConfig {

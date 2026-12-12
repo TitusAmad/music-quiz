@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 
-import { PreviewManager } from "../../music/audio/preview/previewManager";
+import { PreviewManager } from "../../music/audio/preview/PreviewManager";
 import { AudioManager } from "../../music/audio/manager/audioManager";
 
 import type { AudioTrack } from "../../../features/game/types/game";

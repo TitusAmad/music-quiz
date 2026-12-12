@@ -11,11 +11,15 @@ function generateGameId(): string {
 }
 
 export async function createGame(config: GameConfig): Promise<GameState> {
+  console.log(config);
+
   const result = await musicService.getGameTracks({
     genreIds: config.genreIds,
     yearRange: config.yearRange,
     questionCount: config.questionCount,
   });
+
+  console.log(result);
 
   const audioTracks = result.tracks.map(({ track }) => ({
     trackId: track.id,

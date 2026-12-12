@@ -5,16 +5,26 @@ import type {
   PreviewManagerConfig,
   PreviewManagerState,
 } from "../types/audioManager.types";
+
 import type { AudioTrack } from "../../../game/types/game";
 
 import { DEFAULT_PREVIEW_CONFIG } from "../types/audioManager.types";
 
-import type { DeezerPreviewResult } from "../../types/audio.types";
-
 type Listener = () => void;
 
+interface PreviewOutcome {
+  status: "ready" | "error";
+  url: string | null;
+  error: string | null;
+}
+
+interface PreviewRequest {
+  generation: number;
+  promise: Promise<PreviewOutcome>;
+}
+
 export class PreviewManager {
-  private config: PreviewManagerConfig;
+  private readonly config: PreviewManagerConfig;
 
   private tracks: AudioTrack[] = [];
 
@@ -26,11 +36,14 @@ export class PreviewManager {
 
   private listeners = new Set<Listener>();
 
-  /** Requêtes en cours, indexées par trackId */
-  private pendingRequests = new Map<number, Promise<void>>();
+  /**
+   * Une promesse par deezerId et par génération.
+   */
+  private pendingRequests = new Map<number, PreviewRequest>();
 
-  /** Identifie la génération courante */
   private generation = 0;
+
+  private initialized = false;
 
   private destroyed = false;
 
@@ -41,15 +54,15 @@ export class PreviewManager {
     };
 
     if (
-      this.config.preloadCount < 1 ||
-      !Number.isInteger(this.config.preloadCount)
+      !Number.isInteger(this.config.preloadCount) ||
+      this.config.preloadCount < 1
     ) {
       throw new Error("preloadCount doit être un entier positif.");
     }
 
     if (
-      this.config.retryCount < 0 ||
-      !Number.isInteger(this.config.retryCount)
+      !Number.isInteger(this.config.retryCount) ||
+      this.config.retryCount < 0
     ) {
       throw new Error("retryCount doit être un entier positif ou nul.");
     }
@@ -62,8 +75,19 @@ export class PreviewManager {
   initialize(tracks: AudioTrack[]): void {
     this.ensureActive();
 
-    // Invalide les opérations précédentes
+    const trackIds = new Set<number>();
+
+    for (const track of tracks) {
+      if (trackIds.has(track.trackId)) {
+        throw new Error(`trackId dupliqué : ${track.trackId}.`);
+      }
+
+      trackIds.add(track.trackId);
+    }
+
     this.generation++;
+
+    this.initialized = true;
 
     this.tracks = [...tracks];
 
@@ -85,7 +109,7 @@ export class PreviewManager {
   }
 
   // ======================================================
-  // ANTICIPATION
+  // PRECHARGEMENT
   // ======================================================
 
   async preloadFrom(startIndex: number): Promise<void> {
@@ -93,6 +117,10 @@ export class PreviewManager {
 
     if (!Number.isInteger(startIndex) || startIndex < 0) {
       throw new Error("startIndex doit être un entier positif ou nul.");
+    }
+
+    if (!this.initialized || startIndex >= this.tracks.length) {
+      return;
     }
 
     const generation = this.generation;
@@ -104,201 +132,194 @@ export class PreviewManager {
 
     const windowTracks = this.tracks.slice(startIndex, endIndex);
 
-    const tracksToLoad = windowTracks.filter((track) => {
-      const status = this.previews.get(track.trackId)?.status;
+    const uniqueIds = [...new Set(windowTracks.map((track) => track.deezerId))];
 
-      return status === "pending" || status === "loading";
-    });
+    const idsToRequest: number[] = [];
 
-    if (tracksToLoad.length === 0) return;
+    const promises: Promise<PreviewOutcome>[] = [];
 
-    await this.loadBatch(tracksToLoad, generation);
-  }
+    for (const deezerId of uniqueIds) {
+      const entries = this.getEntriesByDeezerId(deezerId);
 
-  // ======================================================
-  // RECUPERATION DES PREVIEWS
-  // ======================================================
+      if (entries.length === 0) continue;
 
-  private async loadBatch(
-    tracks: AudioTrack[],
-    generation: number,
-  ): Promise<void> {
-    const newTracks: AudioTrack[] = [];
-    const existingRequests = new Set<Promise<void>>();
+      if (entries.every((entry) => entry.status === "ready")) {
+        continue;
+      }
 
-    for (const track of tracks) {
-      const existing = this.pendingRequests.get(track.trackId);
+      if (entries.every((entry) => entry.status === "error")) {
+        continue;
+      }
 
-      if (existing) {
-        existingRequests.add(existing);
-      } else {
-        newTracks.push(track);
+      const existing = this.pendingRequests.get(deezerId);
+
+      if (existing?.generation === generation) {
+        promises.push(existing.promise);
+        continue;
+      }
+
+      idsToRequest.push(deezerId);
+    }
+
+    if (idsToRequest.length > 0) {
+      const batchPromise = Promise.resolve().then(() =>
+        this.fetchBatch(idsToRequest, generation),
+      );
+
+      for (const deezerId of idsToRequest) {
+        const promise = batchPromise.then(
+          (outcomes) =>
+            outcomes.get(deezerId) ?? {
+              status: "error" as const,
+              url: null,
+              error: "Résultat de preview manquant.",
+            },
+        );
+
+        const request: PreviewRequest = {
+          generation,
+          promise,
+        };
+
+        this.pendingRequests.set(deezerId, request);
+
+        void promise.then(
+          () => this.cleanupRequest(deezerId, request),
+          () => this.cleanupRequest(deezerId, request),
+        );
+
+        promises.push(promise);
       }
     }
 
-    if (newTracks.length > 0) {
-      for (const track of newTracks) {
-        this.updatePreview(track.trackId, {
-          status: "loading",
-          error: null,
-        });
-      }
-
-      const requests = newTracks.map((track) => ({
-        deezer_id: track.deezerId,
-      }));
-
-      const batchPromise = this.fetchBatch(newTracks, requests, generation);
-
-      for (const track of newTracks) {
-        this.pendingRequests.set(track.trackId, batchPromise);
-      }
-
-      const cleanup = batchPromise.finally(() => {
-        if (generation !== this.generation) return;
-
-        for (const track of newTracks) {
-          if (this.pendingRequests.get(track.trackId) === batchPromise) {
-            this.pendingRequests.delete(track.trackId);
-          }
-        }
-      });
-
-      await Promise.all([cleanup, ...existingRequests]);
-    } else {
-      await Promise.all(existingRequests);
-    }
+    await Promise.all(promises);
   }
+
+  // ======================================================
+  // RECUPERATION GROUPEE
+  // ======================================================
+
   private async fetchBatch(
-    tracks: AudioTrack[],
-    requests: { deezer_id: number }[],
+    deezerIds: number[],
     generation: number,
-  ): Promise<void> {
-    let results: DeezerPreviewResult[] = [];
+  ): Promise<Map<number, PreviewOutcome>> {
+    const outcomes = new Map<number, PreviewOutcome>();
 
-    try {
-      const response = await musicService.getPreviews({
-        tracks: requests,
-      });
+    let remainingIds = [...deezerIds];
 
-      results = response.results ?? [];
-    } catch (error) {
-      if (generation !== this.generation) return;
+    const lastErrors = new Map<number, string>();
 
-      console.error("[PREVIEW MANAGER] Batch failed:", error);
-    }
-
-    if (generation !== this.generation) return;
-
-    const resultsById = new Map(
-      results.map((result) => [result.deezer_id, result]),
-    );
-
-    const failedTracks: AudioTrack[] = [];
-
-    for (const track of tracks) {
-      const result = resultsById.get(track.deezerId);
-
-      if (result?.preview) {
-        this.updatePreview(track.trackId, {
-          status: "ready",
-          url: result.preview,
-          error: null,
-        });
-      } else {
-        failedTracks.push(track);
-
-        this.updatePreview(track.trackId, {
-          status: "loading",
-          error: result?.error ?? "Preview indisponible.",
-        });
+    for (let attempt = 0; attempt <= this.config.retryCount; attempt++) {
+      if (!this.isCurrentGeneration(generation)) {
+        return outcomes;
       }
-    }
 
-    // Nouvelle tentative pour les previews indisponibles
-    if (failedTracks.length > 0 && this.config.retryCount > 0) {
-      await this.retryBatch(failedTracks, generation);
-    }
+      if (remainingIds.length === 0) break;
 
-    if (generation !== this.generation) return;
-
-    // Les échecs définitifs sont marqués
-    for (const track of failedTracks) {
-      const current = this.previews.get(track.trackId);
-
-      if (current?.status !== "ready") {
-        this.updatePreview(track.trackId, {
-          status: "error",
-          url: null,
-          error: current?.error ?? "Preview indisponible.",
-        });
-      }
-    }
-  }
-
-  // ======================================================
-  // RETRY
-  // ======================================================
-
-  private async retryBatch(
-    tracks: AudioTrack[],
-    generation: number,
-  ): Promise<void> {
-    let remainingTracks = [...tracks];
-
-    for (let attempt = 1; attempt <= this.config.retryCount; attempt++) {
-      if (generation !== this.generation || remainingTracks.length === 0) {
-        return;
+      for (const deezerId of remainingIds) {
+        this.updateTracksByDeezerId(
+          deezerId,
+          {
+            status: "loading",
+            error: null,
+          },
+          generation,
+        );
       }
 
       try {
         const response = await musicService.getPreviews({
-          tracks: remainingTracks.map((track) => ({
-            deezer_id: track.deezerId,
+          tracks: remainingIds.map((deezerId) => ({
+            deezer_id: deezerId,
           })),
         });
 
-        if (generation !== this.generation) return;
+        if (!this.isCurrentGeneration(generation)) {
+          return outcomes;
+        }
 
         const resultsById = new Map(
           (response.results ?? []).map((result) => [result.deezer_id, result]),
         );
 
-        const nextFailedTracks: AudioTrack[] = [];
+        const failedIds: number[] = [];
 
-        for (const track of remainingTracks) {
-          const result = resultsById.get(track.deezerId);
+        for (const deezerId of remainingIds) {
+          const result = resultsById.get(deezerId);
 
           if (result?.preview) {
-            this.updatePreview(track.trackId, {
+            outcomes.set(deezerId, {
               status: "ready",
               url: result.preview,
               error: null,
             });
-          } else {
-            nextFailedTracks.push(track);
 
-            this.updatePreview(track.trackId, {
-              status: "loading",
-              error:
-                result?.error ??
-                "Preview indisponible après nouvelle tentative.",
-            });
+            lastErrors.delete(deezerId);
+          } else {
+            failedIds.push(deezerId);
+
+            lastErrors.set(deezerId, result?.error ?? "Preview indisponible.");
           }
         }
 
-        remainingTracks = nextFailedTracks;
+        remainingIds = failedIds;
       } catch (error) {
-        if (generation !== this.generation) return;
+        if (!this.isCurrentGeneration(generation)) {
+          return outcomes;
+        }
 
-        console.error(`[PREVIEW MANAGER] Retry ${attempt} failed:`, error);
+        const message =
+          error instanceof Error
+            ? error.message
+            : "Erreur lors de la récupération des previews.";
+
+        for (const deezerId of remainingIds) {
+          lastErrors.set(deezerId, message);
+        }
+
+        console.error(
+          `[PREVIEW MANAGER] Tentative ${attempt + 1} échouée:`,
+          error,
+        );
       }
     }
+
+    if (!this.isCurrentGeneration(generation)) {
+      return outcomes;
+    }
+
+    for (const deezerId of deezerIds) {
+      const outcome = outcomes.get(deezerId) ?? {
+        status: "error" as const,
+        url: null,
+        error: lastErrors.get(deezerId) ?? "Preview indisponible.",
+      };
+
+      outcomes.set(deezerId, outcome);
+
+      this.updateTracksByDeezerId(
+        deezerId,
+        {
+          status: outcome.status,
+          url: outcome.url,
+          error: outcome.error,
+        },
+        generation,
+      );
+    }
+
+    return outcomes;
   }
 
   // ======================================================
-  // CONSULTATION
+  // CONSULTATION DES ENTREES
   // ======================================================
+
+  private getEntriesByDeezerId(deezerId: number): PreviewEntry[] {
+    return [...this.previews.values()].filter(
+      (entry) => entry.deezerId === deezerId,
+    );
+  }
 
   getPreview(trackId: number): PreviewEntry | null {
     return this.previews.get(trackId) ?? null;
@@ -309,10 +330,47 @@ export class PreviewManager {
   };
 
   // ======================================================
+  // MISE A JOUR
+  // ======================================================
+
+  private updateTracksByDeezerId(
+    deezerId: number,
+    updates: Partial<PreviewEntry>,
+    generation: number,
+  ): void {
+    if (!this.isCurrentGeneration(generation)) return;
+
+    let changed = false;
+
+    for (const [trackId, current] of this.previews) {
+      if (current.deezerId !== deezerId) continue;
+
+      this.previews.set(trackId, {
+        ...current,
+        ...updates,
+      });
+
+      changed = true;
+    }
+
+    if (changed) {
+      this.notify();
+    }
+  }
+
+  private cleanupRequest(deezerId: number, request: PreviewRequest): void {
+    if (!this.isCurrentGeneration(request.generation)) return;
+
+    if (this.pendingRequests.get(deezerId) === request) {
+      this.pendingRequests.delete(deezerId);
+    }
+  }
+
+  // ======================================================
   // OBSERVATION
   // ======================================================
 
-  subscribe(listener: Listener): () => void {
+  subscribe = (listener: Listener): (() => void) => {
     this.ensureActive();
 
     this.listeners.add(listener);
@@ -320,11 +378,16 @@ export class PreviewManager {
     return () => {
       this.listeners.delete(listener);
     };
-  }
+  };
 
   private syncSnapshot(): void {
     this.snapshot = {
-      previews: new Map(this.previews),
+      previews: new Map(
+        [...this.previews].map(([id, entry]) => [
+          id,
+          Object.freeze({ ...entry }),
+        ]),
+      ),
     };
   }
 
@@ -333,22 +396,13 @@ export class PreviewManager {
 
     this.syncSnapshot();
 
-    this.listeners.forEach((listener) => listener());
-  }
-
-  private updatePreview(trackId: number, updates: Partial<PreviewEntry>): void {
-    if (this.destroyed) return;
-
-    const current = this.previews.get(trackId);
-
-    if (!current) return;
-
-    this.previews.set(trackId, {
-      ...current,
-      ...updates,
-    });
-
-    this.notify();
+    for (const listener of [...this.listeners]) {
+      try {
+        listener();
+      } catch (error) {
+        console.error("[PREVIEW MANAGER] Listener failed:", error);
+      }
+    }
   }
 
   // ======================================================
@@ -359,6 +413,8 @@ export class PreviewManager {
     this.ensureActive();
 
     this.generation++;
+
+    this.initialized = false;
 
     this.tracks = [];
 
@@ -374,6 +430,8 @@ export class PreviewManager {
 
     this.generation++;
 
+    this.initialized = false;
+
     this.tracks = [];
 
     this.previews.clear();
@@ -383,6 +441,12 @@ export class PreviewManager {
     this.listeners.clear();
 
     this.destroyed = true;
+  }
+
+  private isCurrentGeneration(generation: number): boolean {
+    return (
+      !this.destroyed && this.initialized && generation === this.generation
+    );
   }
 
   private ensureActive(): void {

@@ -22,6 +22,22 @@ export default function AudioPlayer({
 }: AudioPlayerProps) {
   const playbackId = useRef(0);
 
+  const callbacksRef = useRef({
+    onReady,
+    onStarted,
+    onError,
+    onEnded,
+  });
+
+  useEffect(() => {
+    callbacksRef.current = {
+      onReady,
+      onStarted,
+      onError,
+      onEnded,
+    };
+  }, [onReady, onStarted, onError, onEnded]);
+
   // ======================================================
   // 1. OBSERVATION DE L'ELEMENT AUDIO
   // ======================================================
@@ -30,15 +46,17 @@ export default function AudioPlayer({
     if (!audio) return;
 
     const handleCanPlay = () => {
-      onReady?.();
+      callbacksRef.current.onReady?.();
     };
 
     const handleError = () => {
-      onError?.(new Error("Impossible de charger le fichier audio."));
+      callbacksRef.current.onError?.(
+        new Error("Impossible de charger le fichier audio."),
+      );
     };
 
     const handleEnded = () => {
-      onEnded?.();
+      callbacksRef.current.onEnded?.();
     };
 
     audio.addEventListener("canplay", handleCanPlay);
@@ -54,7 +72,7 @@ export default function AudioPlayer({
       audio.removeEventListener("error", handleError);
       audio.removeEventListener("ended", handleEnded);
     };
-  }, [audio, onReady, onError, onEnded]);
+  }, [audio]);
 
   // ======================================================
   // 2. GESTION DE LA LECTURE
