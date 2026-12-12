@@ -2,7 +2,7 @@ export type QuestionType = "title" | "artist" | "releaseYear" | "album";
 
 export interface QuizQuestion {
   id: string;
-  trackId: string;
+  trackId: number;
   type: QuestionType;
 
   prompt: string;

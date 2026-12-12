@@ -1,4 +1,4 @@
-import type { QuestionType } from "../../game/types/question";
+import type { QuestionType } from "../../../../../game/types/question";
 
 interface Props {
   selectedTypes: QuestionType[];

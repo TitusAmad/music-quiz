@@ -1,7 +1,7 @@
 import { useState } from "react";
 
-import { GAME_SETUP_OPTIONS } from "../utils/defaultGameConfig";
-import type { GameDifficulty } from "../types/gameProfile";
+import { GAME_SETUP_OPTIONS } from "../../../../utils/defaultGameConfig";
+import type { GameDifficulty } from "../../../../types/gameProfile";
 
 interface Props {
   profile: GameDifficulty;
@@ -22,19 +22,19 @@ const profiles: {
   {
     value: "easy",
     title: "Easy",
-    description: "Pour jouer sans pression.",
+    description: "Carquefou",
     icon: "😊",
   },
   {
     value: "normal",
     title: "Normal",
-    description: "Un bon équilibre.",
+    description: "Classe moyenne",
     icon: "🧠",
   },
   {
     value: "expert",
     title: "Expert",
-    description: "Pour les connaisseurs.",
+    description: "Cardonesque",
     icon: "🔥",
   },
 ];

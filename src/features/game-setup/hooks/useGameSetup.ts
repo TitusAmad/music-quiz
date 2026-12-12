@@ -1,6 +1,12 @@
 import { useState, useCallback, useMemo } from "react";
 
-import type { GameConfig, GameMode } from "../types/gameConfig";
+import type {
+  GameConfig,
+  GameMode,
+  AnswerType,
+  EndType,
+  MusicPlaying,
+} from "../types/gameConfig";
 import type {
   GameDifficulty,
   GameSetupMode,
@@ -11,6 +17,10 @@ import type { CatalogMetadata } from "../../music/types/music.types";
 import { gameProfiles } from "../utils/gameProfiles";
 import { getDefaultGameConfig } from "../utils/defaultGameConfig";
 import { validateGameConfig } from "../utils/validateGameConfig";
+
+// A VERIFIER
+// LORS DU LANCEMENT DU PARAMETRAGE -- DOUBLE REQUETE
+// TROUVER SOLUTION PR LIMITER APPELS
 
 export function useGameSetup(mode: GameMode, metadata: CatalogMetadata | null) {
   const [config, setConfig] = useState<GameConfig>(() =>
@@ -70,6 +80,30 @@ export function useGameSetup(mode: GameMode, metadata: CatalogMetadata | null) {
     setConfig((previous) => ({
       ...previous,
       ...updates,
+    }));
+  }, []);
+
+  // Changement du type de réponse
+  const setAnswerType = useCallback((answerType: AnswerType) => {
+    setConfig((previous) => ({
+      ...previous,
+      answerType,
+    }));
+  }, []);
+
+  //Changement de la condition de fin de question
+  const setEndType = useCallback((endType: EndType) => {
+    setConfig((previous) => ({
+      ...previous,
+      endType,
+    }));
+  }, []);
+
+  //Changement du mode d'écoute de la musique
+  const setMusicPlaying = useCallback((musicPlaying: MusicPlaying) => {
+    setConfig((previous) => ({
+      ...previous,
+      musicPlaying,
     }));
   }, []);
 
@@ -242,9 +276,12 @@ export function useGameSetup(mode: GameMode, metadata: CatalogMetadata | null) {
     errors,
     isValid: errors.length === 0,
     updateConfig,
-    updateYearRange,
+    setAnswerType,
+    setEndType,
+    setMusicPlaying,
     setSetupMode,
     setProfile,
+    updateYearRange,
     toggleGenre,
     toggleQuestionType,
   };

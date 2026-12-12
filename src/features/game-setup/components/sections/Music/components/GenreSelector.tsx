@@ -1,4 +1,4 @@
-import type { GenreAvailability } from "../../music/types/music.types";
+import type { GenreAvailability } from "../../../../../music/types/music.types";
 
 interface Props {
   genres: GenreAvailability[];

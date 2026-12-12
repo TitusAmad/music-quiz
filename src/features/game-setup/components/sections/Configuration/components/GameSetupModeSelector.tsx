@@ -1,4 +1,4 @@
-import type { GameSetupMode } from "../types/gameProfile";
+import type { GameSetupMode } from "../../../../types/gameProfile";
 
 interface Props {
   value: GameSetupMode;
@@ -14,14 +14,13 @@ const modes: {
   {
     value: "manual",
     title: "Manuel",
-    description: "Personnalise tes paramètres de jeu.",
+    description: "Polytechnicien",
     icon: "🎛️",
   },
   {
     value: "preset",
     title: "Prédéfini",
-    description:
-      "Choisis une difficulté et laisse le jeu configurer ta partie.",
+    description: "Paris School Business",
     icon: "✨",
   },
 ];

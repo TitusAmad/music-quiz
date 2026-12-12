@@ -12,6 +12,8 @@ export default function RegisterForm() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
 
+  const mailConfirmation = false;
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
@@ -60,28 +62,52 @@ export default function RegisterForm() {
   }
 
   if (success) {
-    return (
-      <div className="text-center space-y-4">
-        <div className="mx-auto w-16 h-16 rounded-full bg-purple-500/10 flex items-center justify-center">
-          <span className="text-3xl">✉️</span>
+    if (mailConfirmation) {
+      return (
+        <div className="text-center space-y-4">
+          <div className="mx-auto w-16 h-16 rounded-full bg-purple-500/10 flex items-center justify-center">
+            <span className="text-3xl">✉️</span>
+          </div>
+
+          <h2 className="text-xl font-semibold">Vérifie ta boîte mail !</h2>
+
+          <p className="text-gray-400 text-sm leading-relaxed">
+            Un email de confirmation vient d'être envoyé à{" "}
+            <span className="text-purple-400">{email}</span>. Clique sur le lien
+            pour activer ton compte.
+          </p>
+
+          <Link
+            to="/login"
+            className="inline-block text-purple-400 hover:text-purple-300 font-medium text-sm"
+          >
+            Retour à la connexion
+          </Link>
         </div>
+      );
+    } else {
+      return (
+        <div className="text-center space-y-4">
+          <div className="mx-auto w-16 h-16 rounded-full bg-green-500/10 flex items-center justify-center">
+            <span className="text-3xl">🎮</span>
+          </div>
 
-        <h2 className="text-xl font-semibold">Vérifie ta boîte mail !</h2>
+          <h2 className="text-xl font-semibold">Ton compte est créé !</h2>
 
-        <p className="text-gray-400 text-sm leading-relaxed">
-          Un email de confirmation vient d'être envoyé à{" "}
-          <span className="text-purple-400">{email}</span>. Clique sur le lien
-          pour activer ton compte.
-        </p>
+          <p className="text-gray-400 text-sm leading-relaxed">
+            Félicitations ! Ton compte a bien été créé. Tu peux dès maintenant
+            te connecter et commencer à jouer !
+          </p>
 
-        <Link
-          to="/login"
-          className="inline-block text-purple-400 hover:text-purple-300 font-medium text-sm"
-        >
-          Retour à la connexion
-        </Link>
-      </div>
-    );
+          <Link
+            to="/login"
+            className="inline-block px-6 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-medium text-sm transition-colors"
+          >
+            Se connecter et jouer
+          </Link>
+        </div>
+      );
+    }
   }
 
   return (

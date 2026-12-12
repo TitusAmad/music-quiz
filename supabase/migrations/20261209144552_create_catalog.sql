@@ -55,6 +55,7 @@ CREATE TABLE public.albums (
     duration         INTEGER CHECK (duration >= 0),   -- secondes
     fans             BIGINT  CHECK (fans >= 0),
     release_date     DATE,
+    release_year     SMALLINT GENERATED ALWAYS AS (EXTRACT(YEAR FROM release_date)::SMALLINT) STORED,
     explicit_lyrics  BOOLEAN,
 
     created_at       TIMESTAMPTZ NOT NULL DEFAULT NOW(),
@@ -144,6 +145,7 @@ CREATE INDEX idx_artists_name_trgm
 -- Albums
 CREATE INDEX idx_albums_artist       ON public.albums(artist_id);
 CREATE INDEX idx_albums_release_date ON public.albums(release_date DESC);
+CREATE INDEX idx_albums_release_year ON public.albums(release_year) WHERE release_year IS NOT NULL;
 
 -- Tracks : index partiels sur les titres jouables uniquement
 CREATE INDEX idx_tracks_artist

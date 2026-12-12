@@ -10,10 +10,14 @@ function generateGameId(): string {
   return crypto.randomUUID();
 }
 
-export function createGame(config: GameConfig): GameState {
-  const tracks = musicService.getAllTracks();
+export async function createGame(config: GameConfig): Promise<GameState> {
+  const result = await musicService.getGameTracks({
+    genreIds: config.genreIds,
+    yearRange: config.yearRange,
+    questionCount: config.questionCount,
+  });
 
-  const questions = selectQuestions(tracks, config);
+  const questions = selectQuestions(result.tracks, config);
 
   if (questions.length === 0) {
     throw new Error("Impossible de créer une partie sans question.");
@@ -85,6 +89,12 @@ export function submitAnswer(
     isCorrect,
     pointsEarned,
     answeredAt: new Date().toISOString(),
+    result:
+      selectedAnswer === null
+        ? "unanswered"
+        : isCorrect
+          ? "correct"
+          : "incorrect",
   };
 
   const updatedGame: GameState = {
@@ -115,11 +125,41 @@ export function getAnswerResult(game: GameState): AnswerResult | null {
 
   if (!answer) return null;
 
-  if (answer.selectedAnswer === null) {
-    return "unanswered";
+  return answer?.result ?? null;
+}
+
+export function skipQuestion(game: GameState): GameState {
+  if (game.status !== "in_progress") {
+    throw new Error("La partie n'est pas en cours.");
   }
 
-  return answer.isCorrect ? "correct" : "incorrect";
+  const question = getCurrentQuestion(game);
+
+  if (!question) {
+    throw new Error("Aucune question disponible.");
+  }
+
+  const alreadyAnswered = game.answers.some(
+    (answer) => answer.questionId === question.id,
+  );
+
+  if (alreadyAnswered) {
+    throw new Error("Cette question a déjà été traitée.");
+  }
+
+  const answer: PlayerAnswer = {
+    questionId: question.id,
+    selectedAnswer: null,
+    isCorrect: false,
+    pointsEarned: 0,
+    answeredAt: new Date().toISOString(),
+    result: "skipped",
+  };
+
+  return {
+    ...game,
+    answers: [...game.answers, answer],
+  };
 }
 
 export function nextQuestion(game: GameState): GameState {

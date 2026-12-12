@@ -3,7 +3,7 @@ import type { QuizQuestion } from "./question";
 
 export type GameStatus = "ready" | "in_progress" | "finished";
 
-export type AnswerResult = "correct" | "incorrect" | "unanswered";
+export type AnswerResult = "correct" | "incorrect" | "unanswered" | "skipped";
 
 export interface PlayerAnswer {
   questionId: string;
@@ -11,6 +11,7 @@ export interface PlayerAnswer {
   isCorrect: boolean;
   pointsEarned: number;
   answeredAt: string;
+  result: AnswerResult;
 }
 
 export interface GameState {

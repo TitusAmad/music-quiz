@@ -1,4 +1,4 @@
-import type { Track } from "../../music/types/LocalMusic";
+import type { GameTrack } from "../../music/types/music.types";
 import type { QuizQuestion, QuestionType } from "../types/question";
 
 import { questionConfig } from "./questionConfig";
@@ -26,37 +26,34 @@ function shuffle<T>(items: T[]): T[] {
   return result;
 }
 
-export function getCorrectAnswer(track: Track, type: QuestionType): string {
+export function getCorrectAnswer(
+  gameTrack: GameTrack,
+  type: QuestionType,
+): string {
   switch (type) {
     case "title":
-      return track.title;
+      return gameTrack.track.title_short ?? gameTrack.track.title;
 
-    case "artist": {
-      const mainArtist = track.artists.find((artist) => artist.role === "main");
-
-      if (!mainArtist) {
-        throw new Error(`Aucun artiste principal pour ${track.id}`);
-      }
-
-      return mainArtist.name;
-    }
+    case "artist":
+      return gameTrack.artist?.name ?? "";
 
     case "releaseYear":
-      return String(track.releaseYear);
+      return String(gameTrack.album?.release_year ?? "");
 
     case "album":
-      return track.album;
+      return gameTrack.album?.title ?? "";
   }
 }
 
 function getDistractors(
-  tracks: Track[],
-  currentTrack: Track,
+  tracks: GameTrack[],
+  gameTrack: GameTrack,
   type: QuestionType,
   correctAnswer: string,
+  testMode: boolean = false,
 ): string[] {
   const candidates = tracks
-    .filter((track) => track.id !== currentTrack.id)
+    .filter((track) => track.track.id !== gameTrack.track.id)
     .map((track) => getCorrectAnswer(track, type));
 
   const uniqueCandidates = [
@@ -65,35 +62,50 @@ function getDistractors(
     ).values(),
   ];
 
-  const filteredCandidates = uniqueCandidates.filter(
-    (answer) => normalizeAnswer(answer) !== normalizeAnswer(correctAnswer),
-  );
+  const filteredCandidates = shuffle(
+    uniqueCandidates.filter(
+      (answer) => normalizeAnswer(answer) !== normalizeAnswer(correctAnswer),
+    ),
+  ).slice(0, 3);
 
-  return shuffle(filteredCandidates).slice(0, 3);
+  if (testMode && filteredCandidates.length < 3) {
+    console.log(
+      `Catalogue insuffisant - Test Mode - Création Distractors - ${gameTrack.track.title}`,
+    );
+
+    const missingCount = 3 - filteredCandidates.length;
+
+    filteredCandidates.push(...Array(missingCount).fill(correctAnswer));
+  }
+
+  return filteredCandidates;
 }
 
 export function generateQuestion(
-  tracks: Track[],
-  track: Track,
+  tracks: GameTrack[],
+  gameTrack: GameTrack,
   type?: QuestionType,
 ): QuizQuestion {
-  if (!tracks.some((item) => item.id === track.id)) {
+  if (!tracks.some((item) => item.track.id === gameTrack.track.id)) {
     throw new Error("Le morceau ne fait pas partie du catalogue.");
   }
 
   const selectedType =
     type ?? QUESTION_TYPES[Math.floor(Math.random() * QUESTION_TYPES.length)];
 
-  const correctAnswer = getCorrectAnswer(track, selectedType);
+  const correctAnswer = getCorrectAnswer(gameTrack, selectedType);
 
+  // testMode = true permet de créer des faux distractors = Bonne réponse
+  const testMode = true;
   const distractors = getDistractors(
     tracks,
-    track,
+    gameTrack,
     selectedType,
     correctAnswer,
+    testMode,
   );
 
-  if (distractors.length < 3) {
+  if (distractors.length < 3 && !testMode) {
     throw new Error(
       `Catalogue insuffisant pour générer une question de type ${selectedType}. ` +
         `Seulement ${distractors.length} mauvaise(s) réponse(s) disponible(s).`,
@@ -101,8 +113,8 @@ export function generateQuestion(
   }
 
   return {
-    id: `${track.id}-${selectedType}`,
-    trackId: track.id,
+    id: `${gameTrack.track.id}-${selectedType}`,
+    trackId: gameTrack.track.id,
     type: selectedType,
     prompt: questionConfig[selectedType].prompt,
     options: shuffle([correctAnswer, ...distractors]),

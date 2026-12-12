@@ -96,6 +96,33 @@ Deno.serve(async (req: Request) => {
         });
       }
 
+      case "game_tracks": {
+        const { genreIds, yearRange, questionCount } = body;
+
+        const { data: gameTracks, error } = await adminClient.rpc(
+          "get_game_tracks",
+          {
+            p_genre_ids: genreIds,
+            p_year_min: yearRange.min,
+            p_year_max: yearRange.max,
+            p_question_count: questionCount,
+          },
+        );
+
+        if (error) {
+          console.error("[CATALOG] Game tracks query failed:", error.message);
+
+          return jsonResponse(
+            { error: "Impossible de récupérer les morceaux de la partie." },
+            500,
+          );
+        }
+
+        return jsonResponse({
+          result: gameTracks,
+        });
+      }
+
       default:
         return jsonResponse({ error: "Action inconnue." }, 400);
     }

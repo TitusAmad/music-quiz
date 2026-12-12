@@ -12,16 +12,18 @@ import {
   nextQuestion,
 } from "../engine/gameEngine";
 
-/** Délai d'écoute après une réponse quand la musique ne va pas jusqu'à la fin du temps */
+/** Délai d'écoute après une réponse quand la musique ne va pas jusqu'à la fin */
 const DEFAULT_AFTER_ANSWER_DELAY_MS = 6000;
+
 /** Délai quand le temps est écoulé sans réponse */
-const UNANSWERED_ADVANCE_DELAY_MS = 1500;
-/** Plancher quand la musique va jusqu'à la fin (évite un enchaînement instantané) */
+const UNANSWERED_ADVANCE_DELAY_MS = 3000;
+
+/** Plancher quand la musique va jusqu'à la fin */
 const MIN_ADVANCE_DELAY_MS = 800;
 
 interface UseGameOptions {
   config: GameConfig;
-  /** Délai après une réponse (mode « musique non prolongée »). null = passage manuel via next(). */
+  /** Délai après une réponse. null = passage manuel via next(). */
   autoAdvanceDelayMs?: number | null;
 }
 
@@ -32,15 +34,20 @@ export function useGame({
   config,
   autoAdvanceDelayMs = DEFAULT_AFTER_ANSWER_DELAY_MS,
 }: UseGameOptions) {
-  const { keepMusicUntilEnd, timePerQuestion } = config;
+  const { musicPlaying, timePerQuestion } = config,
+    keepMusicUntilEnd = musicPlaying === "auto";
 
   const [game, setGame] = useState<GameState | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [isInitializing, setIsInitializing] = useState(false);
 
   const [deadline, setDeadline] = useState<number | null>(null);
   const [now, setNow] = useState(0);
 
   const gameRef = useRef<GameState | null>(null);
+
+  // Identifiant pour éviter les initialisations concurrentes
+  const initializationId = useRef(0);
 
   const commit = useCallback((nextGame: GameState | null) => {
     gameRef.current = nextGame;
@@ -71,6 +78,7 @@ export function useGame({
   );
 
   // --- Dérivés ---
+
   const currentQuestion = useMemo(
     () => (game ? getCurrentQuestion(game) : null),
     [game],
@@ -94,13 +102,30 @@ export function useGame({
         );
 
   // --- Actions ---
-  const initializeGame = useCallback(() => {
+
+  const initializeGame = useCallback(async () => {
+    const currentId = ++initializationId.current;
+
+    setIsInitializing(true);
+    setError(null);
+    setDeadline(null);
+    commit(null);
+
     try {
-      commit(createGame(config));
-      setDeadline(null);
-      setError(null);
+      const newGame = await createGame(config);
+
+      // Ignore le résultat si une nouvelle initialisation a été lancée
+      if (currentId !== initializationId.current) return;
+
+      commit(newGame);
     } catch (err) {
+      if (currentId !== initializationId.current) return;
+
       setError(getErrorMessage(err, "Impossible de créer la partie."));
+    } finally {
+      if (currentId === initializationId.current) {
+        setIsInitializing(false);
+      }
     }
   }, [config, commit]);
 
@@ -118,6 +143,7 @@ export function useGame({
       // Double soumission (clic tardif + timeout) : no-op silencieux
       const question = getCurrentQuestion(current);
       if (!question) return;
+
       if (current.answers.some((a) => a.questionId === question.id)) return;
 
       run(
@@ -135,26 +161,30 @@ export function useGame({
   }, [run, startQuestionTimer]);
 
   const answerRef = useRef(answer);
+
   useEffect(() => {
     answerRef.current = answer;
   }, [answer]);
 
-  // --- Affichage du temps : continue après la réponse si la musique va jusqu'au bout ---
+  // --- Affichage du temps ---
+
   useEffect(() => {
     if (!isPlaying || deadline === null) return;
     if (isAnswered && !keepMusicUntilEnd) return;
 
     const tick = window.setInterval(() => setNow(Date.now()), 250);
+
     return () => window.clearInterval(tick);
   }, [isPlaying, isAnswered, keepMusicUntilEnd, deadline]);
 
-  // --- Timeout : réponse « null » si le temps expire sans réponse ---
+  // --- Timeout ---
+
   useEffect(() => {
     if (!isPlaying || isAnswered || deadline === null) return;
 
     const timeout = window.setTimeout(
       () => {
-        setNow(deadline); // force l'affichage à 0
+        setNow(deadline);
         answerRef.current(null);
       },
       Math.max(0, deadline - Date.now()),
@@ -163,12 +193,14 @@ export function useGame({
     return () => window.clearTimeout(timeout);
   }, [isPlaying, isAnswered, deadline]);
 
-  // --- Enchaînement automatique après une réponse ---
+  // --- Enchaînement automatique ---
+
   useEffect(() => {
     if (autoAdvanceDelayMs == null) return;
     if (!isPlaying || !isAnswered || deadline === null) return;
 
     let delay: number;
+
     if (wasUnanswered) {
       delay = UNANSWERED_ADVANCE_DELAY_MS;
     } else if (keepMusicUntilEnd) {
@@ -178,6 +210,7 @@ export function useGame({
     }
 
     const timeout = window.setTimeout(next, delay);
+
     return () => window.clearTimeout(timeout);
   }, [
     isPlaying,
@@ -190,8 +223,10 @@ export function useGame({
   ]);
 
   // --- Progression ---
+
   const progress = useMemo(() => {
     if (!game || game.questions.length === 0) return 0;
+
     return Math.round((game.answers.length / game.questions.length) * 100);
   }, [game]);
 
@@ -207,6 +242,7 @@ export function useGame({
     currentQuestionNumber: game ? game.currentQuestionIndex + 1 : 0,
     totalQuestions: game?.questions.length ?? 0,
 
+    isInitializing,
     isReady: game?.status === "ready",
     isPlaying,
     isFinished: game?.status === "finished",

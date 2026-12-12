@@ -27,6 +27,7 @@ export default function GamePage({ config }: GamePageProps) {
     score,
     currentQuestionNumber,
     totalQuestions,
+    isInitializing,
     isReady,
     isPlaying,
     isFinished,
@@ -63,7 +64,11 @@ export default function GamePage({ config }: GamePageProps) {
             </button>
           </div>
         ) : (
-          <p className="text-gray-400 text-lg">Préparation de la partie…</p>
+          <p className="text-gray-400 text-lg">
+            {isInitializing
+              ? "Préparation de la partie…"
+              : "Initialisation en attente…"}
+          </p>
         )}
       </main>
     );
@@ -100,7 +105,7 @@ export default function GamePage({ config }: GamePageProps) {
           <QuestionTimer
             remainingTime={remainingTime}
             totalTime={config.timePerQuestion}
-            isPaused={isAnswered && !config.keepMusicUntilEnd}
+            isPaused={isAnswered && config.musicPlaying == "manual"}
           />
 
           <AudioPlayer

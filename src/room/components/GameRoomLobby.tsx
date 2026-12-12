@@ -1,7 +1,5 @@
 import { useMemo } from "react";
-
 import { useNavigate } from "react-router-dom";
-
 import { useAuth } from "../../app/useAuth";
 
 import { useGameRoom } from "../hooks/useGameRoom";
@@ -27,7 +25,6 @@ export function GameRoomLobby({ roomId }: GameRoomLobbyProps) {
 
   const navigate = useNavigate();
 
-  // Build the presence identity from the authenticated user.
   const presenceUser = useMemo<GameRoomPresence | null>(() => {
     if (!user || !profile) return null;
 
@@ -38,98 +35,280 @@ export function GameRoomLobby({ roomId }: GameRoomLobbyProps) {
     };
   }, [user?.id, profile?.username]);
 
-  // Do not connect before authentication and profile loading are complete.
   const activeRoomId = user && profile ? roomId : null;
 
-  // Shared Realtime channel.
   const realtime = useGameRoomRealtime({
     roomId: activeRoomId,
     user: presenceUser,
   });
 
-  // Persistent room data.
   const gameRoom = useGameRoom({
     roomId: activeRoomId,
     broadcastVersion: realtime.broadcastVersion,
     connectionVersion: realtime.connectionVersion,
   });
 
-  // Connected players.
   const presence = useGameRoomPresence({
     players: realtime.presencePlayers,
     isConnected: realtime.isConnected,
   });
 
-  if (authLoading || profileLoading) {
-    return <p>Chargement de votre profil...</p>;
+  const handleLeaveRoom = async () => {
+    try {
+      await gameRoomService.leaveRoom(roomId);
+      navigate("/game-room");
+    } catch (error) {
+      console.error("Leave room error:", error);
+    }
+  };
+
+  // Loading states
+  if (authLoading || profileLoading || gameRoom.isLoading) {
+    return (
+      <main className="min-h-screen bg-[#0D0D14] text-white flex items-center justify-center px-6">
+        <div className="text-center">
+          <div className="text-4xl mb-4 animate-pulse">🎵</div>
+          <p className="text-gray-400">Chargement du salon...</p>
+        </div>
+      </main>
+    );
   }
 
+  // Authentication error
   if (!user || !profile) {
-    return <p>{profileError ?? "Impossible de charger votre profil."}</p>;
+    return (
+      <main className="min-h-screen bg-[#0D0D14] text-white flex items-center justify-center px-6">
+        <div className="bg-[#171721] border border-white/10 rounded-2xl p-8 max-w-md w-full text-center">
+          <div className="text-4xl mb-4">⚠️</div>
+          <h2 className="text-xl font-bold mb-3">Profil indisponible</h2>
+          <p className="text-gray-400 text-sm mb-6">
+            {profileError ?? "Impossible de charger votre profil."}
+          </p>
+          <button
+            onClick={() => navigate("/dashboard")}
+            className="text-purple-400 hover:text-purple-300 transition"
+          >
+            ← Retour au dashboard
+          </button>
+        </div>
+      </main>
+    );
   }
 
-  if (gameRoom.isLoading) {
-    return <p>Chargement du salon...</p>;
-  }
-
-  if (gameRoom.error) {
-    return <p>Erreur : {gameRoom.error}</p>;
-  }
-
-  if (!gameRoom.room) {
-    return <p>Salon introuvable.</p>;
+  // Room errors
+  if (gameRoom.error || !gameRoom.room) {
+    return (
+      <main className="min-h-screen bg-[#0D0D14] text-white flex items-center justify-center px-6">
+        <div className="bg-[#171721] border border-white/10 rounded-2xl p-8 max-w-md w-full text-center">
+          <div className="text-4xl mb-4">🚫</div>
+          <h2 className="text-xl font-bold mb-3">Salon introuvable</h2>
+          <p className="text-gray-400 text-sm mb-6">
+            {gameRoom.error ??
+              "Ce salon n'existe plus ou n'est plus accessible."}
+          </p>
+          <button
+            onClick={() => navigate("/game-room")}
+            className="text-purple-400 hover:text-purple-300 transition"
+          >
+            ← Retour aux salons
+          </button>
+        </div>
+      </main>
+    );
   }
 
   return (
-    <main>
-      <header>
-        <h1>Salon {gameRoom.room.code}</h1>
-        <p>Statut : {gameRoom.room.status}</p>
-        <p>
-          Connexion Realtime :{" "}
-          {presence.isConnected ? "Connecté" : "Déconnecté"}
-        </p>
-      </header>
+    <main className="min-h-screen bg-[#0D0D14] text-white">
+      <div className="max-w-5xl mx-auto px-6 py-10">
+        {/* Back button */}
+        <div className="mb-8">
+          <button
+            onClick={() => navigate("/dashboard")}
+            className="text-gray-400 hover:text-white transition"
+          >
+            ← Retour au dashboard
+          </button>
+        </div>
 
-      <section>
-        <h2>Participants ({gameRoom.players.length}/8)</h2>
+        {/* Header */}
+        <header className="mb-10">
+          <p className="text-purple-400 font-medium text-sm tracking-wider mb-3">
+            MULTIPLAYER EXPERIENCE
+          </p>
 
-        {gameRoom.players.map((player) => {
-          const isOnline = presence.players.some(
-            (connectedPlayer) => connectedPlayer.userId === player.profile_id,
-          );
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div>
+              <h1 className="text-3xl md:text-4xl font-bold mb-3">
+                Salle d'attente 🎮
+              </h1>
 
-          return (
-            <div key={player.id}>
-              <span>{player.username}</span>
-              <span>{player.role === "HOST" ? "Hôte" : "Joueur"}</span>
-              <span>{isOnline ? "En ligne" : "Hors ligne"}</span>
+              <p className="text-gray-400">
+                Tes amis arrivent ? Prépare-toi à jouer !
+              </p>
             </div>
-          );
-        })}
-      </section>
 
-      <footer>
-        <p>Joueurs connectés : {presence.playerCount}</p>
-      </footer>
+            {/* Connection status */}
+            <div className="flex items-center gap-3 bg-[#171721] border border-white/10 rounded-xl px-4 py-3 w-fit">
+              <span
+                className={`w-2.5 h-2.5 rounded-full ${
+                  presence.isConnected
+                    ? "bg-green-400 shadow-[0_0_8px_rgba(74,222,128,0.6)]"
+                    : "bg-red-400"
+                }`}
+              />
 
-      <button
-        onClick={async () => {
-          try {
-            await gameRoomService.leaveRoom(roomId);
+              <span className="text-sm text-gray-300">
+                {presence.isConnected ? "Connecté" : "Déconnecté"}
+              </span>
+            </div>
+          </div>
+        </header>
 
-            navigate("/game-room");
-          } catch (error) {
-            console.error("Leave room error:", error);
-          }
-        }}
-      >
-        Quitter le salon
-      </button>
+        {/* Room code */}
+        <section className="bg-[#171721] border border-purple-500/30 rounded-2xl p-6 md:p-8 mb-8">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div>
+              <p className="text-gray-400 text-sm mb-2">CODE DU SALON</p>
 
-      {realtime.error && (
-        <p style={{ color: "red" }}>Erreur Realtime : {realtime.error}</p>
-      )}
+              <h2 className="text-3xl md:text-4xl font-bold tracking-[0.3em] text-purple-400">
+                {gameRoom.room.code}
+              </h2>
+
+              <p className="text-gray-500 text-xs mt-3">
+                Partage ce code avec tes amis pour les inviter.
+              </p>
+            </div>
+
+            <div className="flex items-center gap-3 bg-purple-500/10 border border-purple-500/20 rounded-xl px-5 py-4">
+              <span className="text-3xl">👥</span>
+
+              <div>
+                <p className="text-2xl font-bold">
+                  {gameRoom.players.length}/8
+                </p>
+                <p className="text-xs text-gray-400">Participants</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Players */}
+        <section className="mb-10">
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="text-xl font-bold">Participants</h2>
+
+            <span className="text-sm text-gray-500">
+              {presence.playerCount} en ligne
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {gameRoom.players.map((player) => {
+              const isOnline = presence.players.some(
+                (connectedPlayer) =>
+                  connectedPlayer.userId === player.profile_id,
+              );
+
+              const isHost = player.role === "HOST";
+
+              return (
+                <div
+                  key={player.id}
+                  className="bg-[#171721] border border-white/10 rounded-2xl p-5 flex items-center justify-between transition-all duration-300 hover:border-purple-500/30"
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center text-2xl">
+                      {isHost ? "👑" : "🎧"}
+                    </div>
+
+                    <div>
+                      <h3 className="font-semibold text-white">
+                        {player.username}
+                      </h3>
+
+                      <p className="text-xs text-gray-500 mt-1">
+                        {isHost ? "Hôte du salon" : "Joueur"}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <span
+                      className={`w-2 h-2 rounded-full ${
+                        isOnline ? "bg-green-400" : "bg-gray-600"
+                      }`}
+                    />
+
+                    <span
+                      className={`text-xs ${
+                        isOnline ? "text-green-400" : "text-gray-500"
+                      }`}
+                    >
+                      {isOnline ? "En ligne" : "Hors ligne"}
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+
+            {/* Empty player slots */}
+            {Array.from({
+              length: Math.max(0, 8 - gameRoom.players.length),
+            }).map((_, index) => (
+              <div
+                key={`empty-${index}`}
+                className="bg-[#171721]/40 border border-dashed border-white/10 rounded-2xl p-5 flex items-center gap-4"
+              >
+                <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center text-xl text-gray-600">
+                  +
+                </div>
+
+                <div>
+                  <p className="text-gray-500 text-sm">
+                    En attente d'un joueur...
+                  </p>
+                  <p className="text-gray-600 text-xs mt-1">Place disponible</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Waiting message */}
+        <section className="bg-[#171721] border border-white/10 rounded-2xl p-6 text-center mb-8">
+          <div className="text-3xl mb-3 animate-pulse">🎵</div>
+
+          <h3 className="font-bold text-lg mb-2">
+            En attente des autres joueurs...
+          </h3>
+
+          <p className="text-gray-400 text-sm">
+            Partage ton code et rassemble tes amis avant de commencer !
+          </p>
+        </section>
+
+        {/* Realtime error */}
+        {realtime.error && (
+          <div
+            role="alert"
+            className="mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm"
+          >
+            ⚠️ Erreur Realtime : {realtime.error}
+          </div>
+        )}
+
+        {/* Footer actions */}
+        <footer className="flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-gray-500 text-sm">🎧 Que le meilleur gagne !</p>
+
+          <button
+            onClick={handleLeaveRoom}
+            className="w-full sm:w-auto px-6 py-3 rounded-xl border border-red-500/30 text-red-400 hover:bg-red-500/10 hover:border-red-500/50 font-semibold transition-all duration-200"
+          >
+            Quitter le salon
+          </button>
+        </footer>
+      </div>
     </main>
   );
 }

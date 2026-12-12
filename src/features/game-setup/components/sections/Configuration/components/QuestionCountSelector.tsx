@@ -3,7 +3,7 @@ interface Props {
   onChange: (value: number) => void;
 }
 
-import { GAME_SETUP_OPTIONS } from "../utils/defaultGameConfig";
+import { GAME_SETUP_OPTIONS } from "../../../../utils/defaultGameConfig";
 
 export default function QuestionCountSelector({ value, onChange }: Props) {
   return (

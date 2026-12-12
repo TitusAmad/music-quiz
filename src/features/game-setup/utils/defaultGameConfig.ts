@@ -15,9 +15,12 @@ export const GAME_SETUP_DEFAULTS = {
 export function getDefaultGameConfig(mode: GameMode): GameConfig {
   return {
     mode,
+    answerType: "qcm",
+    endType: "classic",
     setupMode: "preset",
     profile: "normal",
     questionCount: GAME_SETUP_DEFAULTS.questionCount,
+    questionBonus: 0,
     genreIds: [],
     yearRange: {
       min: 0,
@@ -25,6 +28,6 @@ export function getDefaultGameConfig(mode: GameMode): GameConfig {
     },
     questionTypes: ["title", "artist", "releaseYear", "album"],
     timePerQuestion: GAME_SETUP_DEFAULTS.timePerQuestion,
-    keepMusicUntilEnd: false,
+    musicPlaying: "auto",
   };
 }

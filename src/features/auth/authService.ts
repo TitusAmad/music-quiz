@@ -79,6 +79,9 @@ export async function signIn(identifier: string, password: string) {
     throw new Error("Impossible de démarrer votre session.");
   }
 
+  console.log(sessionData.session.access_token);
+  console.log(sessionData.session.refresh_token);
+
   return sessionData;
 }
 

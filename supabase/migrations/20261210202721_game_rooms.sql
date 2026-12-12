@@ -23,8 +23,6 @@ CREATE TABLE public.game_rooms (
   CONSTRAINT game_rooms_code_format
     CHECK (code ~ '^[A-HJ-NP-Z2-9]{6}$'),
 
-  CONSTRAINT game_rooms_code_unique UNIQUE (code),
-
   CONSTRAINT game_rooms_status_check
     CHECK (status IN (
       'WAITING',
