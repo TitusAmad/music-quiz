@@ -16,6 +16,11 @@ export interface CatalogMetadata {
   yearRange: CatalogYearRange | null;
 }
 
+export interface CatalogDisco {
+  artist: GameTrackArtist | null;
+  album: GameTrackAlbum | null;
+}
+
 export interface GameTrackArtist {
   id: number;
   deezer_id: number;

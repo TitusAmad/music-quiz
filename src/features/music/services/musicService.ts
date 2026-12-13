@@ -6,6 +6,8 @@ import type { GetGameTracksParams } from "../types/music.types";
 export const musicService = {
   getCatalogMetadata: catalogProvider.getCatalogMetadata,
 
+  getCatalogDisco: catalogProvider.getCatalogDisco,
+
   getGameTracks(params: GetGameTracksParams) {
     return catalogProvider.getGameTracks(params);
   },

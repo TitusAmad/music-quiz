@@ -2,6 +2,7 @@ import { supabase } from "../../../lib/supabase";
 
 import type {
   CatalogMetadata,
+  CatalogDisco,
   GetGameTracksParams,
   GameTracksResult,
 } from "../types/music.types";
@@ -18,6 +19,19 @@ export const catalogProvider = {
     }
 
     return data.metadata as CatalogMetadata;
+  },
+
+  async getCatalogDisco(): Promise<CatalogDisco> {
+    const { data, error } = await supabase.functions.invoke("catalog", {
+      body: { action: "disco" },
+    });
+
+    if (error) {
+      console.error("[CATALOG] Get Disco failed:", error);
+      throw new Error("Impossible de récupérer la disco du catalogue.");
+    }
+
+    return data.disco as CatalogDisco;
   },
 
   async getGameTracks(params: GetGameTracksParams): Promise<GameTracksResult> {

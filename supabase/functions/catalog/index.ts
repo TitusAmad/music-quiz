@@ -96,6 +96,24 @@ Deno.serve(async (req: Request) => {
         });
       }
 
+      case "disco": {
+        const { data: disco, error } =
+          await adminClient.rpc("get_catalog_disco");
+
+        if (error) {
+          console.error("Catalog disco query failed:", error.message);
+
+          return jsonResponse(
+            { error: "Impossible de récupérer la discographie du catalogue." },
+            500,
+          );
+        }
+
+        return jsonResponse({
+          disco,
+        });
+      }
+
       case "game_tracks": {
         const { genreIds, yearRange, questionCount } = body;
 
