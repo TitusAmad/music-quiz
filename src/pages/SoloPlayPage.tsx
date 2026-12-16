@@ -15,14 +15,14 @@ export default function SoloPlayPage() {
 
   // Accès direct ou rafraîchissement : pas de config, retour au formulaire
   if (!config) {
-    return <Navigate to="/solo/setup" replace />;
+    return <Navigate to="/setup" replace />;
   }
 
   return (
     <main className="min-h-screen bg-[#0D0D14] text-white px-4 py-12">
       <div className="max-w-4xl mx-auto mb-8">
         <button
-          onClick={() => navigate("/solo/setup")}
+          onClick={() => navigate("/setup")}
           className="text-gray-400 hover:text-white transition"
         >
           ← Modifier les paramètres

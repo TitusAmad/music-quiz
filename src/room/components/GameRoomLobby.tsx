@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../app/useAuth";
 
@@ -62,6 +62,31 @@ export function GameRoomLobby({ roomId }: GameRoomLobbyProps) {
     }
   };
 
+  const [isStartingConfiguration, setIsStartingConfiguration] = useState(false);
+
+  const [actionError, setActionError] = useState<string | null>(null);
+
+  const handleStartConfiguration = async () => {
+    try {
+      setIsStartingConfiguration(true);
+      setActionError(null);
+
+      await gameRoomService.startConfiguration(roomId);
+    } catch (error) {
+      console.error("Start configuration error:", error);
+
+      setActionError(
+        error instanceof Error
+          ? error.message
+          : "Unable to start configuration.",
+      );
+
+      await gameRoom.refresh();
+    } finally {
+      setIsStartingConfiguration(false);
+    }
+  };
+
   // Loading states
   if (authLoading || profileLoading || gameRoom.isLoading) {
     return (
@@ -116,6 +141,9 @@ export function GameRoomLobby({ roomId }: GameRoomLobbyProps) {
       </main>
     );
   }
+
+  const room = gameRoom.room;
+  const isHost = room.host_id === user.id;
 
   return (
     <main className="min-h-screen bg-[#0D0D14] text-white">
@@ -274,18 +302,70 @@ export function GameRoomLobby({ roomId }: GameRoomLobbyProps) {
           </div>
         </section>
 
-        {/* Waiting message */}
+        {/* Room status */}
         <section className="bg-[#171721] border border-white/10 rounded-2xl p-6 text-center mb-8">
-          <div className="text-3xl mb-3 animate-pulse">🎵</div>
+          {gameRoom.room.status === "WAITING" && (
+            <>
+              <div className="text-3xl mb-3 animate-pulse">🎵</div>
 
-          <h3 className="font-bold text-lg mb-2">
-            En attente des autres joueurs...
-          </h3>
+              <h3 className="font-bold text-lg mb-2">
+                En attente des autres joueurs...
+              </h3>
 
-          <p className="text-gray-400 text-sm">
-            Partage ton code et rassemble tes amis avant de commencer !
-          </p>
+              <p className="text-gray-400 text-sm mb-6">
+                Partage ton code et rassemble tes amis avant de commencer !
+              </p>
+
+              {isHost && (
+                <button
+                  onClick={handleStartConfiguration}
+                  disabled={isStartingConfiguration}
+                  className="px-8 py-3 rounded-xl bg-purple-600 hover:bg-purple-500 disabled:opacity-50 font-semibold transition"
+                >
+                  {isStartingConfiguration
+                    ? "Préparation..."
+                    : "Paramétrer la partie"}
+                </button>
+              )}
+            </>
+          )}
+
+          {gameRoom.room.status === "CONFIGURING" && (
+            <>
+              <div className="text-3xl mb-3">⚙️</div>
+
+              <h3 className="font-bold text-lg mb-2">
+                {isHost
+                  ? "Tu paramètres la partie"
+                  : "L'hôte configure la partie..."}
+              </h3>
+
+              <p className="text-gray-400 text-sm">
+                {isHost
+                  ? "Prépare les paramètres de ta prochaine partie."
+                  : "Merci de patienter pendant la préparation de la partie."}
+              </p>
+
+              {isHost && (
+                <button
+                  onClick={() => navigate(`/game-room/${roomId}/configuration`)}
+                  className="mt-4 px-8 py-3 rounded-xl bg-purple-600 hover:bg-purple-500 font-semibold transition"
+                >
+                  ⚙️ Accéder à la configuration
+                </button>
+              )}
+            </>
+          )}
         </section>
+
+        {actionError && (
+          <div
+            role="alert"
+            className="mb-6 p-4 rounded-xl bg-red-500/10 text-red-400 text-sm"
+          >
+            {actionError}
+          </div>
+        )}
 
         {/* Realtime error */}
         {realtime.error && (

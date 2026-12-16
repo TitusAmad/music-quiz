@@ -22,7 +22,7 @@ export default function DashboardPage() {
               description="Teste tes connaissances musicales, améliore ton score et bats tes records personnels."
               icon="🎧"
               available={true}
-              onClick={() => navigate("/solo/setup")}
+              onClick={() => navigate("/setup")}
             />
 
             <GameModeCard

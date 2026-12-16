@@ -20,6 +20,8 @@ CREATE TABLE public.game_rooms (
 
   last_activity_at TIMESTAMPTZ NOT NULL DEFAULT now(),
 
+  game_config JSONB DEFAULT NULL,
+
   CONSTRAINT game_rooms_code_format
     CHECK (code ~ '^[A-HJ-NP-Z2-9]{6}$'),
 

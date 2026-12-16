@@ -289,6 +289,126 @@ BEGIN
 END;
 $$;
 
+-- =====================================================
+-- 4. START GAME ROOM CONFIGURATION
+-- =====================================================
+
+CREATE OR REPLACE FUNCTION public.start_game_room_configuration(
+  p_room_id UUID
+)
+RETURNS VOID
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+DECLARE
+  v_user_id UUID;
+  v_host_id UUID;
+  v_status TEXT;
+BEGIN
+  -- Authentication
+  v_user_id := auth.uid();
+
+  IF v_user_id IS NULL THEN
+    RAISE EXCEPTION 'Authentication required';
+  END IF;
+
+  -- Lock room
+  SELECT host_id, status
+  INTO v_host_id, v_status
+  FROM public.game_rooms
+  WHERE id = p_room_id
+  FOR UPDATE;
+
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'Room not found';
+  END IF;
+
+  -- Check host permissions
+  IF v_host_id <> v_user_id THEN
+    RAISE EXCEPTION 'Only the host can configure the game';
+  END IF;
+
+  -- Check current status
+  IF v_status <> 'WAITING' THEN
+    RAISE EXCEPTION 'Room is not waiting for configuration';
+  END IF;
+
+  -- Update room status
+  UPDATE public.game_rooms
+  SET
+    status = 'CONFIGURING',
+    last_activity_at = pg_catalog.now()
+  WHERE id = p_room_id;
+
+END;
+$$;
+
+-- =====================================================
+-- 5. VALIDATE GAME ROOM CONFIGURATION
+-- =====================================================
+
+
+CREATE OR REPLACE FUNCTION public.save_game_room_config(
+  p_room_id UUID,
+  p_config JSONB
+)
+RETURNS VOID
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+DECLARE
+  v_user_id UUID;
+  v_host_id UUID;
+  v_status TEXT;
+BEGIN
+
+  -- Authentication
+  v_user_id := auth.uid();
+
+  IF v_user_id IS NULL THEN
+    RAISE EXCEPTION 'Authentication required';
+  END IF;
+
+  -- Validate configuration
+  IF p_config IS NULL
+    OR pg_catalog.jsonb_typeof(p_config) <> 'object'
+    OR p_config->>'mode' IS DISTINCT FROM 'multiplayer'
+  THEN
+    RAISE EXCEPTION 'Invalid game configuration';
+  END IF;
+
+  -- Lock room
+  SELECT host_id, status
+  INTO v_host_id, v_status
+  FROM public.game_rooms
+  WHERE id = p_room_id
+  FOR UPDATE;
+
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'Room not found';
+  END IF;
+
+  -- Check host
+  IF v_host_id <> v_user_id THEN
+    RAISE EXCEPTION 'Only the host can configure the game';
+  END IF;
+
+  -- Check room status
+  IF v_status <> 'CONFIGURING' THEN
+    RAISE EXCEPTION 'Room is not being configured';
+  END IF;
+
+  -- Save configuration
+  UPDATE public.game_rooms
+  SET
+    game_config = p_config,
+    last_activity_at = pg_catalog.now()
+  WHERE id = p_room_id;
+
+END;
+$$;
 
 -- =====================================================
 -- 4. FUNCTION PERMISSIONS
@@ -303,6 +423,14 @@ FROM PUBLIC, anon;
 REVOKE ALL ON FUNCTION public.leave_game_room(UUID)
 FROM PUBLIC, anon;
 
+REVOKE ALL ON FUNCTION
+  public.start_game_room_configuration(UUID)
+FROM PUBLIC, anon;
+
+
+REVOKE ALL ON FUNCTION public.save_game_room_config(UUID, JSONB)
+FROM PUBLIC, anon;
+
 GRANT EXECUTE ON FUNCTION public.create_game_room()
 TO authenticated;
 
@@ -310,4 +438,11 @@ GRANT EXECUTE ON FUNCTION public.join_game_room(TEXT)
 TO authenticated;
 
 GRANT EXECUTE ON FUNCTION public.leave_game_room(UUID)
+TO authenticated;
+
+GRANT EXECUTE ON FUNCTION
+  public.start_game_room_configuration(UUID)
+TO authenticated;
+
+GRANT EXECUTE ON FUNCTION public.save_game_room_config(UUID, JSONB)
 TO authenticated;

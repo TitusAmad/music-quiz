@@ -8,8 +8,9 @@ import ResetPasswordPage from "./pages/ResetPasswordPage";
 
 import AuthLayout from "./components/auth/AuthLayout";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
-import SoloSetupPage from "./pages/SoloSetupPage";
+import SetupPage from "./pages/SetupPage";
 import SoloPlayPage from "./pages/SoloPlayPage";
+import MultiplayerSetupPage from "./pages/MultiplayerSetupPage";
 
 import GameRoomHome from "./pages/GameRoomHome";
 import GameRoomPage from "./pages/GameRoomPage";
@@ -47,12 +48,18 @@ function App() {
         <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route path="/auth/callback" element={<AuthCallbackPage />} />
 
-        <Route path="/solo/setup" element={<SoloSetupPage />} />
+        <Route path="/setup" element={<SetupPage />} />
+
         <Route path="/solo/play" element={<SoloPlayPage />} />
 
         <Route path="/game-room" element={<GameRoomHome />} />
 
         <Route path="/game-room/:roomId" element={<GameRoomPage />} />
+
+        <Route
+          path="/game-room/:roomId/configuration"
+          element={<MultiplayerSetupPage />}
+        />
 
         {/* Protected routes */}
         <Route element={<ProtectedRoute />}>

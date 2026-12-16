@@ -2,6 +2,16 @@ import { supabase } from "../../lib/supabase";
 
 import type { GameRoom, GameRoomPlayerWithProfile } from "../types/gameRoom";
 
+import type { GameConfig } from "../../features/game-setup/types/gameConfig";
+
+type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | Json[]
+  | { [key: string]: Json | undefined };
+
 interface GameRoomPlayerQueryResult {
   id: string;
   room_id: string;
@@ -103,5 +113,28 @@ export const gameRoomService = {
         username: player.profiles.username,
       };
     });
+  },
+
+  /**
+   * Start game configuration.
+   */
+  async startConfiguration(roomId: string): Promise<void> {
+    const { error } = await supabase.rpc("start_game_room_configuration", {
+      p_room_id: roomId,
+    });
+
+    if (error) throw error;
+  },
+
+  /**
+   * Save multiplayer game configuration.
+   */
+  async saveRoomConfig(roomId: string, config: GameConfig): Promise<void> {
+    const { error } = await supabase.rpc("save_game_room_config", {
+      p_room_id: roomId,
+      p_config: config as unknown as Json,
+    });
+
+    if (error) throw error;
   },
 };

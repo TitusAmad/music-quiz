@@ -1,3 +1,5 @@
+import type { GameConfig } from "../../features/game-setup/types/gameConfig";
+
 export type GameRoomStatus = "WAITING" | "CONFIGURING" | "IN_GAME" | "CLOSED";
 
 export type GameRoomRole = "HOST" | "PLAYER";
@@ -8,6 +10,7 @@ export interface GameRoom {
   host_id: string;
   status: GameRoomStatus;
   is_locked: boolean;
+  game_config: GameConfig | null;
   created_at: string;
   last_activity_at: string;
 }

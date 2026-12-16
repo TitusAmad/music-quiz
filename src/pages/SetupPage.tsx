@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import GameSetupForm from "../features/game-setup/components/GameSetupForm";
 import type { GameConfig } from "../features/game-setup/types/gameConfig";
 
-export default function SoloSetupPage() {
+export default function SetupPage() {
   const navigate = useNavigate();
 
   function handleStartGame(config: GameConfig) {
