@@ -39,6 +39,7 @@ export default function GameSetupForm({ mode, onSubmit }: Props) {
     setMusicPlaying,
     setAnswerType,
     setEndType,
+    setEliminationType,
     setSetupMode,
     setProfile,
     updateYearRange,
@@ -144,6 +145,12 @@ export default function GameSetupForm({ mode, onSubmit }: Props) {
             onTimePerQuestionChange={(value) =>
               updateConfig({ timePerQuestion: value })
             }
+            onRetriesPerQuestionChange={(value) =>
+              updateConfig({ nbrRetries: value })
+            }
+            onFailsPerQuestionChange={(value) =>
+              updateConfig({ maxFails: value })
+            }
           />
         )}
 
@@ -152,6 +159,7 @@ export default function GameSetupForm({ mode, onSubmit }: Props) {
             config={config}
             onAnswerTypeChange={setAnswerType}
             onEndTypeChange={setEndType}
+            onEliminationTypeChange={setEliminationType}
             onMusicPlayChange={setMusicPlaying}
           />
         )}

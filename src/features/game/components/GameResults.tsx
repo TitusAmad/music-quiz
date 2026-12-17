@@ -1,6 +1,7 @@
 import type { PlayerAnswer } from "../types/game";
 
 interface GameResultsProps {
+  playerId: string;
   score: number;
   answers: PlayerAnswer[];
   totalQuestions: number;
@@ -8,16 +9,31 @@ interface GameResultsProps {
 }
 
 export default function GameResults({
+  playerId,
   score,
   answers,
   totalQuestions,
   onReplay,
 }: GameResultsProps) {
-  const correctCount = answers.filter((a) => a.isCorrect).length;
-  const unansweredCount = answers.filter(
-    (a) => a.selectedAnswer === null,
+  const playerAnswers = answers.filter(
+    (answer) => answer.playerId === playerId,
+  );
+
+  const correctCount = playerAnswers.filter(
+    (answer) => answer.result === "correct",
   ).length;
-  const incorrectCount = totalQuestions - correctCount - unansweredCount;
+
+  const unansweredCount = playerAnswers.filter(
+    (answer) => answer.result === "unanswered",
+  ).length;
+
+  const incorrectCount = playerAnswers.filter(
+    (answer) => answer.result === "incorrect",
+  ).length;
+
+  const skippedCount = playerAnswers.filter(
+    (answer) => answer.result === "skipped",
+  ).length;
 
   const stats = [
     {
@@ -25,8 +41,16 @@ export default function GameResults({
       value: correctCount,
       color: "text-emerald-300",
     },
-    { label: "Erreurs", value: incorrectCount, color: "text-red-300" },
-    { label: "Sans réponse", value: unansweredCount, color: "text-amber-300" },
+    {
+      label: "Erreurs",
+      value: incorrectCount,
+      color: "text-red-300",
+    },
+    {
+      label: "Sans réponse",
+      value: unansweredCount,
+      color: "text-amber-300",
+    },
   ];
 
   return (
@@ -55,6 +79,12 @@ export default function GameResults({
           </div>
         ))}
       </div>
+
+      {skippedCount > 0 && (
+        <p className="text-xs text-gray-500 mb-6">
+          {skippedCount} question(s) ignorée(s) pour raison technique.
+        </p>
+      )}
 
       <button
         type="button"

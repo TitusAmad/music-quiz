@@ -6,6 +6,7 @@ import type {
   AnswerType,
   EndType,
   MusicPlaying,
+  EliminationType,
 } from "../types/gameConfig";
 import type {
   GameDifficulty,
@@ -95,6 +96,14 @@ export function useGameSetup(mode: GameMode, metadata: CatalogMetadata | null) {
     }));
   }, []);
 
+  //Changement de la condition d'élimination
+  const setEliminationType = useCallback((eliminationType: EliminationType) => {
+    setConfig((previous) => ({
+      ...previous,
+      eliminationType,
+    }));
+  }, []);
+
   //Changement du mode d'écoute de la musique
   const setMusicPlaying = useCallback((musicPlaying: MusicPlaying) => {
     setConfig((previous) => ({
@@ -142,6 +151,8 @@ export function useGameSetup(mode: GameMode, metadata: CatalogMetadata | null) {
           questionCount: manualProfile.questionCount,
           questionTypes: [...manualProfile.questionTypes],
           timePerQuestion: manualProfile.timePerQuestion,
+          nbrRetries: manualProfile.nbrRetries,
+          maxFails: manualProfile.maxFails,
         };
       }
 
@@ -157,6 +168,8 @@ export function useGameSetup(mode: GameMode, metadata: CatalogMetadata | null) {
         questionCount: profileConfig.questionCount,
         questionTypes: [...profileConfig.questionTypes],
         timePerQuestion: profileConfig.timePerQuestion,
+        nbrRetries: profileConfig.nbrRetries,
+        maxFails: profileConfig.maxFails,
       };
     });
   }, []);
@@ -171,6 +184,8 @@ export function useGameSetup(mode: GameMode, metadata: CatalogMetadata | null) {
       questionCount: profileConfig.questionCount,
       questionTypes: [...profileConfig.questionTypes],
       timePerQuestion: profileConfig.timePerQuestion,
+      nbrRetries: profileConfig.nbrRetries,
+      maxFails: profileConfig.maxFails,
     }));
   }, []);
 
@@ -184,6 +199,26 @@ export function useGameSetup(mode: GameMode, metadata: CatalogMetadata | null) {
         config.setupMode === "manual"
           ? config.questionTypes
           : profileConfig.questionTypes,
+
+      questionCount:
+        config.setupMode === "manual"
+          ? config.questionCount
+          : profileConfig.questionCount,
+
+      timePerQuestion:
+        config.setupMode === "manual"
+          ? config.timePerQuestion
+          : profileConfig.timePerQuestion,
+
+      nbrRetries:
+        config.setupMode === "manual"
+          ? config.nbrRetries
+          : profileConfig.nbrRetries,
+
+      maxFails:
+        config.setupMode === "manual"
+          ? config.maxFails
+          : profileConfig.maxFails,
 
       diversityRates: profileConfig.diversityRates,
       distractorStrategy: profileConfig.distractorStrategy,
@@ -274,6 +309,7 @@ export function useGameSetup(mode: GameMode, metadata: CatalogMetadata | null) {
     updateConfig,
     setAnswerType,
     setEndType,
+    setEliminationType,
     setMusicPlaying,
     setSetupMode,
     setProfile,

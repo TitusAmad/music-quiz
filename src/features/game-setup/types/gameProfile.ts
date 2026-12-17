@@ -14,6 +14,10 @@ export interface GameProfileConfig {
 
   timePerQuestion: number;
 
+  nbrRetries: number;
+
+  maxFails: number;
+
   questionTypes: QuestionType[];
 
   diversityRates: DiversityRates;
@@ -27,6 +31,10 @@ export interface ResolvedGameSettings {
   questionCount: number;
 
   timePerQuestion: number;
+
+  nbrRetries: number;
+
+  maxFails: number;
 
   questionTypes: QuestionType[];
 

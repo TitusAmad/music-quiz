@@ -4,9 +4,10 @@ import type { GameDifficulty, GameSetupMode } from "../../../types/gameProfile";
 import GameSetupModeSelector from "./components/GameSetupModeSelector";
 import GameProfileSelector from "./components/GameProfileSelector";
 import QuestionCountSelector from "./components/QuestionCountSelector";
+import QuestionTimeSelector from "./components/QuestionTimeSelector";
 import QuestionTypeSelector from "./components/QuestionTypeSelector";
-
-import { GAME_SETUP_OPTIONS } from "../../../utils/defaultGameConfig";
+import QuestionRetriesSelector from "./components/QuestionRetriesSelector";
+import QuestionFailsSelector from "./components/QuestionFailsSelector";
 
 interface Props {
   config: GameConfig;
@@ -16,6 +17,8 @@ interface Props {
   onQuestionCountChange: (value: number) => void;
   onQuestionTypeToggle: (type: GameConfig["questionTypes"][number]) => void;
   onTimePerQuestionChange: (value: number) => void;
+  onRetriesPerQuestionChange: (value: number) => void;
+  onFailsPerQuestionChange: (value: number) => void;
 }
 
 export default function GameSetupConfigurationSection({
@@ -25,6 +28,8 @@ export default function GameSetupConfigurationSection({
   onQuestionCountChange,
   onQuestionTypeToggle,
   onTimePerQuestionChange,
+  onRetriesPerQuestionChange,
+  onFailsPerQuestionChange,
 }: Props) {
   return (
     <div className="space-y-8">
@@ -35,41 +40,30 @@ export default function GameSetupConfigurationSection({
 
       {config.setupMode === "manual" ? (
         <>
-          <QuestionCountSelector
-            value={config.questionCount}
-            onChange={onQuestionCountChange}
-          />
-
           <QuestionTypeSelector
             selectedTypes={config.questionTypes}
             onToggle={onQuestionTypeToggle}
           />
 
-          <section>
-            <h3 className="text-white font-semibold mb-3">
-              Temps par question
-            </h3>
+          <QuestionCountSelector
+            value={config.questionCount}
+            onChange={onQuestionCountChange}
+          />
 
-            <div className="grid grid-cols-4 gap-3">
-              {GAME_SETUP_OPTIONS.questionTimes.map((time) => (
-                <button
-                  key={time}
-                  type="button"
-                  onClick={() => onTimePerQuestionChange(time)}
-                  className={`
-                    rounded-xl py-3 border transition
-                    ${
-                      config.timePerQuestion === time
-                        ? "bg-purple-600 border-purple-500 text-white"
-                        : "bg-[#0D0D14] border-white/10 text-gray-400 hover:border-purple-500/40"
-                    }
-                  `}
-                >
-                  {time}s
-                </button>
-              ))}
-            </div>
-          </section>
+          <QuestionTimeSelector
+            value={config.timePerQuestion}
+            onChange={onTimePerQuestionChange}
+          />
+
+          <QuestionRetriesSelector
+            value={config.nbrRetries}
+            onChange={onRetriesPerQuestionChange}
+          />
+
+          <QuestionFailsSelector
+            value={config.maxFails}
+            onChange={onFailsPerQuestionChange}
+          />
         </>
       ) : (
         <GameProfileSelector

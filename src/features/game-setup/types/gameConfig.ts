@@ -6,7 +6,9 @@ export type GameMode = "solo" | "multiplayer";
 
 export type AnswerType = "qcm" | "free";
 
-export type EndType = "classic" | "first" | "death";
+export type EndType = "classic" | "first";
+
+export type EliminationType = "none" | "death" | "hard-death";
 
 export type MusicPlaying = "auto" | "manual";
 
@@ -15,6 +17,7 @@ export interface GameConfig {
 
   answerType: AnswerType;
   endType: EndType;
+  eliminationType: EliminationType;
 
   setupMode: GameSetupMode;
   profile: GameProfile;
@@ -32,5 +35,9 @@ export interface GameConfig {
   questionTypes: QuestionType[];
 
   timePerQuestion: number;
+
+  nbrRetries: number;
+  maxFails: number;
+
   musicPlaying: MusicPlaying;
 }

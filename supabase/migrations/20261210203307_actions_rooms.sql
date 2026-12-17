@@ -411,6 +411,66 @@ END;
 $$;
 
 -- =====================================================
+-- 6. START GAME ROOM
+-- =====================================================
+
+CREATE OR REPLACE FUNCTION public.start_game_room(
+  p_room_id UUID
+)
+RETURNS VOID
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+DECLARE
+  v_user_id UUID;
+  v_host_id UUID;
+  v_status TEXT;
+  v_game_config JSONB;
+BEGIN
+  v_user_id := auth.uid();
+
+  IF v_user_id IS NULL THEN
+    RAISE EXCEPTION 'Authentication required';
+  END IF;
+
+  -- Lock room
+  SELECT host_id, status, game_config
+  INTO v_host_id, v_status, v_game_config
+  FROM public.game_rooms
+  WHERE id = p_room_id
+  FOR UPDATE;
+
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'Room not found';
+  END IF;
+
+  -- Check host
+  IF v_host_id <> v_user_id THEN
+    RAISE EXCEPTION 'Only the host can start the game';
+  END IF;
+
+  -- Check room status
+  IF v_status <> 'CONFIGURING' THEN
+    RAISE EXCEPTION 'Room is not ready to start';
+  END IF;
+
+  -- Check configuration
+  IF v_game_config IS NULL THEN
+    RAISE EXCEPTION 'Game configuration is missing';
+  END IF;
+
+  -- Start game
+  UPDATE public.game_rooms
+  SET
+    status = 'IN_GAME',
+    last_activity_at = pg_catalog.now()
+  WHERE id = p_room_id;
+
+END;
+$$;
+
+-- =====================================================
 -- 4. FUNCTION PERMISSIONS
 -- =====================================================
 
@@ -427,8 +487,10 @@ REVOKE ALL ON FUNCTION
   public.start_game_room_configuration(UUID)
 FROM PUBLIC, anon;
 
-
 REVOKE ALL ON FUNCTION public.save_game_room_config(UUID, JSONB)
+FROM PUBLIC, anon;
+
+REVOKE ALL ON FUNCTION public.start_game_room(UUID)
 FROM PUBLIC, anon;
 
 GRANT EXECUTE ON FUNCTION public.create_game_room()
@@ -445,4 +507,7 @@ GRANT EXECUTE ON FUNCTION
 TO authenticated;
 
 GRANT EXECUTE ON FUNCTION public.save_game_room_config(UUID, JSONB)
+TO authenticated;
+
+GRANT EXECUTE ON FUNCTION public.start_game_room(UUID)
 TO authenticated;

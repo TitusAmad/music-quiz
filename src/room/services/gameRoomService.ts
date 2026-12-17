@@ -137,4 +137,15 @@ export const gameRoomService = {
 
     if (error) throw error;
   },
+
+  /**
+   * Start a configured multiplayer game.
+   */
+  async startGame(roomId: string): Promise<void> {
+    const { error } = await supabase.rpc("start_game_room", {
+      p_room_id: roomId,
+    });
+
+    if (error) throw error;
+  },
 };

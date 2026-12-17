@@ -23,12 +23,6 @@ const modes: {
     description: "Capitalisme",
     icon: "⚡",
   },
-  {
-    value: "death",
-    title: "Mort Subite",
-    description: "Erreur Fatale",
-    icon: "💀",
-  },
 ];
 
 export default function GameEndTypeSelector({ value, onChange }: Props) {

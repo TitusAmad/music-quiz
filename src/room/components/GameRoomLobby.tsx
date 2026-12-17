@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../app/useAuth";
 
@@ -24,6 +24,13 @@ export function GameRoomLobby({ roomId }: GameRoomLobbyProps) {
   } = useAuth();
 
   const navigate = useNavigate();
+
+  const [isStartingConfiguration, setIsStartingConfiguration] = useState(false);
+
+  const [actionError, setActionError] = useState<string | null>(null);
+
+  const [isStartingGame, setIsStartingGame] = useState(false);
+  const [startGameError, setStartGameError] = useState<string | null>(null);
 
   const presenceUser = useMemo<GameRoomPresence | null>(() => {
     if (!user || !profile) return null;
@@ -62,10 +69,6 @@ export function GameRoomLobby({ roomId }: GameRoomLobbyProps) {
     }
   };
 
-  const [isStartingConfiguration, setIsStartingConfiguration] = useState(false);
-
-  const [actionError, setActionError] = useState<string | null>(null);
-
   const handleStartConfiguration = async () => {
     try {
       setIsStartingConfiguration(true);
@@ -86,6 +89,38 @@ export function GameRoomLobby({ roomId }: GameRoomLobbyProps) {
       setIsStartingConfiguration(false);
     }
   };
+
+  const handleStartGame = async () => {
+    if (!isHost || isStartingGame) return;
+
+    try {
+      setIsStartingGame(true);
+      setStartGameError(null);
+
+      await gameRoomService.startGame(roomId);
+
+      navigate(`/game-room/${roomId}/play`);
+    } catch (error) {
+      console.error("Start game error:", error);
+
+      setStartGameError(
+        error instanceof Error
+          ? error.message
+          : "Impossible de lancer la partie.",
+      );
+
+      await gameRoom.refresh();
+    } finally {
+      setIsStartingGame(false);
+    }
+  };
+
+  //Redirection des joueurs vers la partie
+  useEffect(() => {
+    if (gameRoom.room?.status === "IN_GAME") {
+      navigate(`/game-room/${roomId}/play`, { replace: true });
+    }
+  }, [gameRoom.room?.status, roomId, navigate]);
 
   // Loading states
   if (authLoading || profileLoading || gameRoom.isLoading) {
@@ -332,50 +367,92 @@ export function GameRoomLobby({ roomId }: GameRoomLobbyProps) {
 
           {gameRoom.room.status === "CONFIGURING" && (
             <>
-              <div className="text-3xl mb-3">⚙️</div>
+              {gameRoom.room.game_config ? (
+                <>
+                  <div className="text-3xl mb-3">✅</div>
 
-              <h3 className="font-bold text-lg mb-2">
-                {isHost
-                  ? "Tu paramètres la partie"
-                  : "L'hôte configure la partie..."}
-              </h3>
+                  <h3 className="font-bold text-lg mb-2">
+                    {isHost
+                      ? "Ta configuration est prête !"
+                      : "L'hôte a terminé la configuration !"}
+                  </h3>
 
-              <p className="text-gray-400 text-sm">
-                {isHost
-                  ? "Prépare les paramètres de ta prochaine partie."
-                  : "Merci de patienter pendant la préparation de la partie."}
-              </p>
+                  <p className="text-gray-400 text-sm mb-6">
+                    {isHost
+                      ? "Tous les paramètres sont enregistrés. Tu peux lancer la partie."
+                      : "La partie va bientôt commencer. Merci de patienter."}
+                  </p>
 
-              {isHost && (
-                <button
-                  onClick={() => navigate(`/game-room/${roomId}/configuration`)}
-                  className="mt-4 px-8 py-3 rounded-xl bg-purple-600 hover:bg-purple-500 font-semibold transition"
-                >
-                  ⚙️ Accéder à la configuration
-                </button>
+                  {isHost && (
+                    <button
+                      onClick={handleStartGame}
+                      disabled={isStartingGame}
+                      className="px-8 py-3 rounded-xl bg-green-600 hover:bg-green-500 disabled:opacity-50 font-semibold transition"
+                    >
+                      {isStartingGame ? "Lancement..." : "🚀 Lancer la partie"}
+                    </button>
+                  )}
+                </>
+              ) : (
+                <>
+                  <div className="text-3xl mb-3">⚙️</div>
+
+                  <h3 className="font-bold text-lg mb-2">
+                    {isHost
+                      ? "Tu paramètres la partie"
+                      : "L'hôte configure la partie..."}
+                  </h3>
+
+                  <p className="text-gray-400 text-sm">
+                    {isHost
+                      ? "Prépare les paramètres de ta prochaine partie."
+                      : "Merci de patienter pendant la préparation de la partie."}
+                  </p>
+                </>
               )}
             </>
           )}
+
+          {gameRoom.room.status === "IN_GAME" && (
+            <>
+              <div className="text-3xl mb-3">🎮</div>
+
+              <h3 className="font-bold text-lg mb-2">La partie a commencé !</h3>
+
+              <p className="text-gray-400 text-sm">
+                Préparation de la partie en cours...
+              </p>
+            </>
+          )}
+
+          {actionError && (
+            <div
+              role="alert"
+              className="mb-6 p-4 rounded-xl bg-red-500/10 text-red-400 text-sm"
+            >
+              {actionError}
+            </div>
+          )}
+
+          {/* Realtime error */}
+          {realtime.error && (
+            <div
+              role="alert"
+              className="mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm"
+            >
+              ⚠️ Erreur Realtime : {realtime.error}
+            </div>
+          )}
+
+          {startGameError && (
+            <div
+              role="alert"
+              className="mt-4 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm"
+            >
+              {startGameError}
+            </div>
+          )}
         </section>
-
-        {actionError && (
-          <div
-            role="alert"
-            className="mb-6 p-4 rounded-xl bg-red-500/10 text-red-400 text-sm"
-          >
-            {actionError}
-          </div>
-        )}
-
-        {/* Realtime error */}
-        {realtime.error && (
-          <div
-            role="alert"
-            className="mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm"
-          >
-            ⚠️ Erreur Realtime : {realtime.error}
-          </div>
-        )}
 
         {/* Footer actions */}
         <footer className="flex flex-col sm:flex-row items-center justify-between gap-4">

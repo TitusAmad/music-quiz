@@ -4,6 +4,8 @@ export const gameProfiles: Record<GameProfile, GameProfileConfig> = {
   manual: {
     questionCount: 20,
     timePerQuestion: 20,
+    nbrRetries: 3,
+    maxFails: 3,
 
     questionTypes: ["title", "artist", "releaseYear", "album"],
 
@@ -21,7 +23,8 @@ export const gameProfiles: Record<GameProfile, GameProfileConfig> = {
   easy: {
     questionCount: 10,
     timePerQuestion: 30,
-
+    nbrRetries: 3,
+    maxFails: 3,
     questionTypes: ["title", "artist", "album"],
 
     diversityRates: {
@@ -38,7 +41,8 @@ export const gameProfiles: Record<GameProfile, GameProfileConfig> = {
   normal: {
     questionCount: 20,
     timePerQuestion: 20,
-
+    nbrRetries: 2,
+    maxFails: 3,
     questionTypes: ["title", "artist", "releaseYear", "album"],
 
     diversityRates: {
@@ -55,6 +59,8 @@ export const gameProfiles: Record<GameProfile, GameProfileConfig> = {
   expert: {
     questionCount: 30,
     timePerQuestion: 10,
+    nbrRetries: 2,
+    maxFails: 2,
     questionTypes: ["title", "releaseYear", "album"],
 
     diversityRates: {

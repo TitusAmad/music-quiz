@@ -43,6 +43,7 @@ export default function MultiplayerSetupPage() {
 
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
+  const isConfigured = Boolean(gameRoom.room?.game_config);
 
   async function handleStartGame(config: GameConfig) {
     if (!roomId || isSaving) return;
@@ -52,8 +53,6 @@ export default function MultiplayerSetupPage() {
       setSaveError(null);
 
       await gameRoomService.saveRoomConfig(roomId, config);
-
-      console.log("Configuration enregistrée !");
     } catch (error) {
       console.error("Configuration saving error:", error);
 
@@ -118,12 +117,26 @@ export default function MultiplayerSetupPage() {
         </div>
       )}
 
-      <GameSetupForm mode="multiplayer" onSubmit={handleStartGame} />
+      {isConfigured ? (
+        <div className="max-w-2xl mx-auto bg-[#171721] border border-white/10 rounded-2xl p-8 text-center">
+          <div className="text-4xl mb-4">🎉</div>
 
-      {isSaving && (
-        <p className="text-center text-gray-400 mt-4">
-          Enregistrement de la configuration...
-        </p>
+          <h2 className="text-2xl font-bold mb-3">Configuration terminée !</h2>
+
+          <p className="text-gray-400 mb-6">
+            Ta configuration a bien été enregistrée. Tu peux retourner dans le
+            salon.
+          </p>
+
+          <button
+            onClick={() => navigate(`/game-room/${roomId}`)}
+            className="px-8 py-3 rounded-xl bg-purple-600 hover:bg-purple-500 font-semibold transition"
+          >
+            Retourner au salon
+          </button>
+        </div>
+      ) : (
+        <GameSetupForm mode="multiplayer" onSubmit={handleStartGame} />
       )}
     </main>
   );

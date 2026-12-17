@@ -3,6 +3,11 @@ interface GameHeaderProps {
   totalQuestions: number;
   score: number;
   progress: number;
+
+  username?: string;
+  consecutiveIncorrectAnswers?: number;
+  maxFails?: number;
+  showFails?: boolean;
 }
 
 export default function GameHeader({
@@ -10,12 +15,19 @@ export default function GameHeader({
   totalQuestions,
   score,
   progress,
+  username,
+  consecutiveIncorrectAnswers = 0,
+  maxFails = 0,
+  showFails = false,
 }: GameHeaderProps) {
   return (
     <header>
       <div className="flex items-end justify-between mb-3">
         <div>
+          {username && <p className="text-gray-400 text-sm mb-1">{username}</p>}
+
           <p className="text-purple-400 text-sm font-medium">QUESTION</p>
+
           <p className="text-2xl font-bold text-white">
             {questionNumber}
             <span className="text-gray-500"> / {totalQuestions}</span>
@@ -41,6 +53,15 @@ export default function GameHeader({
           style={{ width: `${progress}%` }}
         />
       </div>
+
+      {showFails && (
+        <p className="mt-3 text-sm text-gray-400">
+          Erreurs consécutives :{" "}
+          <span className="text-white font-semibold">
+            {consecutiveIncorrectAnswers}/{maxFails}
+          </span>
+        </p>
+      )}
     </header>
   );
 }

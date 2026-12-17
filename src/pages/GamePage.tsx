@@ -1,6 +1,8 @@
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useRef } from "react";
 
 import type { GameConfig } from "../features/game-setup/types/gameConfig";
+import type { AudioTrack, GamePlayerInput } from "../features/game/types/game";
+
 import { useGame } from "../features/game/hooks/useGame";
 import { useGameAudio } from "../features/game/hooks/useGameAudio";
 
@@ -11,19 +13,24 @@ import QuestionCard from "../features/game/components/QuestionCard";
 import GameResults from "../features/game/components/GameResults";
 import AudioPlayer from "../features/game/components/AudioPlayer";
 
-import type { AudioTrack } from "../features/game/types/game";
-
 const EMPTY_AUDIO_TRACKS: AudioTrack[] = [];
 
 interface GamePageProps {
   config: GameConfig;
+  players: GamePlayerInput[];
+  currentPlayerId: string;
 }
 
-export default function GamePage({ config }: GamePageProps) {
+export default function GamePage({
+  config,
+  players,
+  currentPlayerId,
+}: GamePageProps) {
   const {
     game,
     currentQuestion,
     currentAnswer,
+    currentPlayer,
     remainingTime,
     error,
     progress,
@@ -34,16 +41,24 @@ export default function GamePage({ config }: GamePageProps) {
     isReady,
     isPlaying,
     isFinished,
-    isAnswered,
     isQuestionActive,
+    isTurnFinished,
+    attemptsUsed,
+    maxAttempts,
+    hasFinishedAnswering,
     initializeGame,
     start,
     activateQuestion,
     answer,
     skip,
     next,
-    handleAudioEnded,
-  } = useGame({ config });
+  } = useGame({
+    config,
+    players,
+    currentPlayerId,
+  });
+
+  const hasAudioEnded = useRef(false);
 
   // ======================================================
   // 1. INITIALISATION
@@ -66,10 +81,6 @@ export default function GamePage({ config }: GamePageProps) {
       preloadCount: 2,
     });
 
-  // ======================================================
-  // 3. IDENTIFICATION DE LA QUESTION
-  // ======================================================
-
   const shouldPlay = isPlaying && isAudioReady;
   const stopPlayback = false;
 
@@ -85,20 +96,58 @@ export default function GamePage({ config }: GamePageProps) {
     skip();
   }, [skip]);
 
+  const lastAdvancedQuestionId = useRef<string | null>(null);
+
+  const handleNext = useCallback(() => {
+    const questionId = currentQuestion?.id;
+
+    if (!questionId || lastAdvancedQuestionId.current === questionId) {
+      return;
+    }
+
+    lastAdvancedQuestionId.current = questionId;
+    hasAudioEnded.current = false;
+
+    next();
+  }, [currentQuestion?.id, next]);
+
+  const handleAudioEnded = useCallback(() => {
+    if (config.musicPlaying !== "manual") return;
+
+    hasAudioEnded.current = true;
+
+    if (isTurnFinished) {
+      handleNext();
+    }
+  }, [config.musicPlaying, isTurnFinished, handleNext]);
+
+  useEffect(() => {
+    if (
+      !isPlaying ||
+      !isTurnFinished ||
+      !hasAudioEnded.current ||
+      config.musicPlaying !== "manual"
+    ) {
+      return;
+    }
+
+    handleNext();
+  }, [isPlaying, isTurnFinished, config.musicPlaying, handleNext]);
+
   // ======================================================
   // 5. QUESTION INDISPONIBLE
   // ======================================================
 
   useEffect(() => {
-    if (!isPlaying || isQuestionActive || isAnswered) return;
+    if (!isPlaying || isQuestionActive || isTurnFinished) return;
 
     if (isAudioUnavailable) {
       skip();
     }
-  }, [isPlaying, isQuestionActive, isAnswered, isAudioUnavailable, skip]);
+  }, [isPlaying, isQuestionActive, isTurnFinished, isAudioUnavailable, skip]);
 
   // ======================================================
-  // 6. AFFICHAGE
+  // 7. INITIALISATION EN ATTENTE
   // ======================================================
 
   if (!game) {
@@ -132,6 +181,10 @@ export default function GamePage({ config }: GamePageProps) {
     );
   }
 
+  // ======================================================
+  // 8. AFFICHAGE
+  // ======================================================
+
   return (
     <div className="max-w-3xl mx-auto px-6 py-10">
       {isReady && (
@@ -144,6 +197,7 @@ export default function GamePage({ config }: GamePageProps) {
 
       {isFinished && (
         <GameResults
+          playerId={currentPlayerId}
           score={score}
           answers={game.answers}
           totalQuestions={totalQuestions}
@@ -158,6 +212,12 @@ export default function GamePage({ config }: GamePageProps) {
             totalQuestions={totalQuestions}
             score={score}
             progress={progress}
+            username={currentPlayer?.username}
+            consecutiveIncorrectAnswers={
+              currentPlayer?.stats.consecutiveIncorrectAnswers
+            }
+            maxFails={config.maxFails}
+            showFails={config.eliminationType !== "none"}
           />
 
           <QuestionTimer
@@ -186,12 +246,31 @@ export default function GamePage({ config }: GamePageProps) {
             </p>
           )}
 
-          <QuestionCard
-            key={currentQuestion.id}
-            question={currentQuestion}
-            answer={currentAnswer}
-            onSelect={answer}
-          />
+          {!currentPlayer?.isEliminated && (
+            <QuestionCard
+              key={currentQuestion.id}
+              question={currentQuestion}
+              answer={currentAnswer}
+              stats={
+                currentPlayer?.stats ?? {
+                  score: 0,
+                  consecutiveCorrectAnswers: 0,
+                  consecutiveIncorrectAnswers: 0,
+                }
+              }
+              answerType={config.answerType}
+              attemptsUsed={attemptsUsed}
+              maxAttempts={maxAttempts}
+              hasFinishedAnswering={hasFinishedAnswering}
+              onSelect={answer}
+            />
+          )}
+
+          {currentPlayer?.isEliminated && (
+            <p className="text-red-300 font-semibold text-center">
+              Vous avez été éliminé de la partie.
+            </p>
+          )}
 
           {error && (
             <p
@@ -203,10 +282,10 @@ export default function GamePage({ config }: GamePageProps) {
             </p>
           )}
 
-          {isAnswered && config.musicPlaying === "manual" && (
+          {isTurnFinished && config.musicPlaying === "manual" && (
             <button
               type="button"
-              onClick={next}
+              onClick={handleNext}
               className="w-full px-6 py-3 rounded-xl bg-purple-500
                 font-semibold text-white hover:bg-purple-400 transition"
             >
